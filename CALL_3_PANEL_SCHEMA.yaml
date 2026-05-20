@@ -1,0 +1,1453 @@
+# CALL 3 — PANEL OUTPUT SCHEMA v1.0
+# Beat → Panel Generation — Tầng cuối trước AI Image Generation
+# Tối ưu cho Qwen Image 2512 + Manhua dọc mobile scroll
+# Tích hợp BEAT_TO_PANEL_RULES v1.0 + QWEN2512_PROMPT_RULES v1.0
+
+# ============================================================
+# TỔNG QUAN KIẾN TRÚC
+# Beat (story unit)
+#   └─► Panel Planning (BEAT_TO_PANEL_RULES)
+#         └─► Panel YAML (schema này)
+#               └─► image_gen_prompt (field lắp thẳng vào Qwen)
+#                     └─► Qwen Image 2512
+# ============================================================
+
+output_format:
+  type: "yaml_object"
+  description: >
+    Valid YAML object với top-level key `panels` chứa array panel objects.
+    Mỗi panel phải đủ thông tin để Qwen 2512 generate mà KHÔNG cần đọc beat gốc.
+    Schema được chia thành 10 nhóm field: identity, source_mapping, panel_role,
+    geometry, characters, camera, environment, text_elements, image_gen,
+    continuity, studio_decision.
+
+# ============================================================
+# FIELD DEFINITIONS
+# ============================================================
+
+fields:
+
+# ------------------------------------------------------------------
+# NHÓM 1 — IDENTITY
+# ------------------------------------------------------------------
+
+- name: panel_id
+  type: string
+  required: true
+  description: "Unique panel ID. Format: ch{NN}_p{NNN}. Ví dụ: ch01_p001"
+  validation: "Must match pattern ch\\d{2}_p\\d{3}"
+
+- name: order
+  type: integer
+  required: true
+  description: "Thứ tự tuyến tính toàn chapter, bắt đầu từ 1."
+
+- name: chapter_id
+  type: string
+  required: true
+  description: "Ví dụ: ch01"
+
+- name: page_number
+  type: integer
+  required: true
+  description: >
+    Page unit (1 page unit ≈ 1 screen height mobile).
+    Dùng để group panels theo trang khi layout.
+
+- name: panel_number_on_page
+  type: integer
+  required: true
+  description: "Vị trí panel trên page unit đó, bắt đầu từ 1."
+
+# ------------------------------------------------------------------
+# NHÓM 2 — SOURCE MAPPING
+# ------------------------------------------------------------------
+
+- name: source_mapping
+  type: object
+  required: true
+  fields:
+
+  - name: beat_ids
+    type: array[string]
+    required: true
+    description: "Một hoặc nhiều beat_id tạo ra panel này."
+
+  - name: source_segment_ids
+    type: array[string]
+    required: true
+    description: "Segment gốc (trace-back cho debug)."
+
+  - name: mapping_type
+    type: object
+    required: true
+    fields:
+    - name: primary
+      type: enum
+      required: true
+      values: [ "direct", "split", "merged", "added", "compressed" ]
+      description: >
+        direct: 1 beat → 1 panel | split: 1 beat → nhiều panel (panel này là 1 trong số đó)
+        merged: nhiều beat → 1 panel | added: panel thêm không có trong beat
+        compressed: nhiều beat rút gọn thành 1 panel nhỏ
+    - name: secondary
+      type: array[enum]
+      required: true
+      values: [ "direct", "split", "merged", "added", "compressed", "expanded", "inset" ]
+
+  - name: split_index
+    type: integer|null
+    required: true
+    description: >
+      Nếu mapping_type.primary = split: index của panel này trong chuỗi split (bắt đầu từ 1).
+      Null nếu không phải split.
+
+  - name: split_total
+    type: integer|null
+    required: true
+    description: >
+      Tổng số panels trong chuỗi split.
+      Null nếu không phải split.
+
+# ------------------------------------------------------------------
+# NHÓM 3 — PANEL ROLE
+# ------------------------------------------------------------------
+
+- name: panel_role
+  type: object
+  required: true
+  fields:
+
+  - name: primary
+    type: enum
+    required: true
+    values:
+      - establishing_shot    # Giới thiệu địa điểm / cảnh quan
+      - character_intro      # Giới thiệu nhân vật lần đầu
+      - dialogue_speaker     # Nhân vật đang nói
+      - dialogue_listener    # Nhân vật đang nghe / phản ứng
+      - reaction_shot        # Reaction sau trigger
+      - action_init          # Khởi đầu hành động
+      - action_peak          # Cao trào hành động
+      - action_result        # Hậu quả / aftermath
+      - emotion_shift        # Khoảnh khắc chuyển cảm xúc
+      - internal_thought     # Nội tâm / monologue
+      - visual_metaphor      # Panel ẩn dụ hình ảnh
+      - flashback            # Hồi tưởng
+      - transition           # Chuyển cảnh
+      - silent_beat          # Panel không có text (breathing room)
+      - impact_shot          # Impact / dramatic reveal
+      - closing_panel        # Panel kết chương
+
+  - name: secondary
+    type: array[enum]
+    required: true
+    values:
+      - establishing_shot
+      - character_intro
+      - dialogue_speaker
+      - dialogue_listener
+      - reaction_shot
+      - action_init
+      - action_peak
+      - action_result
+      - emotion_shift
+      - internal_thought
+      - visual_metaphor
+      - flashback
+      - transition
+      - silent_beat
+      - impact_shot
+      - closing_panel
+
+  - name: narrative_function
+    type: string
+    required: true
+    description: >
+      1 câu mô tả chức năng kể chuyện cụ thể của panel này.
+      Ví dụ: "Thiết lập uy quyền của Phương Nguyên qua ánh mắt lạnh"
+
+# ------------------------------------------------------------------
+# NHÓM 4 — GEOMETRY (Kích thước, layout, vị trí panel)
+# ------------------------------------------------------------------
+
+- name: geometry
+  type: object
+  required: true
+  fields:
+
+  - name: size_weight
+    type: integer
+    required: true
+    range: [1, 5]
+    description: >
+      Trọng số kích thước tương đối trên trang. 1=nhỏ nhất, 5=full bleed.
+      Tổng size_weight của các panels cùng page không nên vượt quá 10.
+
+  - name: aspect_ratio
+    type: enum
+    required: true
+    values:
+      - "9:16"     # Splash / full screen (mobile)
+      - "3:4"      # Portrait standard
+      - "4:5"      # Dialogue / character emphasis
+      - "1:1"      # Square / inset
+      - "16:9"     # Landscape (establishing wide)
+      - "2:1"      # Panoramic environment
+      - "16:5"     # Action strip
+      - "4:3"      # Slight landscape (flashback / memory)
+    description: >
+      Mapping từ PANEL-R37. Dùng để set aspect ratio khi gọi Qwen API.
+
+  - name: layout_hint
+    type: enum
+    required: true
+    values:
+      - single_splash      # Panel duy nhất chiếm toàn width
+      - vertical_stack     # Xếp dọc cùng width
+      - horizontal_split   # Cạnh nhau cùng row
+      - grid_2x2           # Lưới 2×2
+      - sequential_strip   # Strip ngang nhỏ, action nhanh
+      - full_bleed         # Toàn trang (kết chương, splash lớn)
+      - inset              # Panel nhỏ lồng vào panel khác
+
+  - name: is_inset
+    type: boolean
+    required: true
+    description: "True nếu panel này là inset của panel khác."
+
+  - name: inset_parent_panel_id
+    type: string|null
+    required: true
+    description: "panel_id của parent nếu is_inset = true. Null nếu không phải inset."
+
+  - name: inset_position
+    type: enum|null
+    required: true
+    values: [ "bottom_right", "bottom_left", "top_right", "top_left", "center" ]
+    description: "Vị trí inset trong parent panel. Null nếu không phải inset."
+
+  - name: inset_size_percent
+    type: integer|null
+    required: true
+    range: [15, 35]
+    description: "% diện tích inset so với parent. Null nếu không phải inset."
+
+  - name: border_style
+    type: enum
+    required: true
+    values:
+      - solid          # Panel thông thường
+      - dashed         # Flashback / memory
+      - wavy           # Dreamlike / hồi tưởng mờ nhạt
+      - none           # Full bleed / splash (không có border)
+      - double         # Emphasis / impact panel
+    description: "PANEL-R08: flashback PHẢI dùng dashed hoặc wavy."
+
+  - name: corner_radius
+    type: enum
+    required: true
+    values: [ "sharp", "slight", "rounded" ]
+    description: "sharp=standard | rounded=flashback/dream."
+
+# ------------------------------------------------------------------
+# NHÓM 5 — CHARACTERS (Toàn bộ thông tin nhân vật trong panel)
+# ------------------------------------------------------------------
+
+- name: characters
+  type: array
+  required: true
+  description: >
+    Khai báo tất cả nhân vật xuất hiện trong panel. Array rỗng [] chỉ khi panel
+    không có nhân vật (pure establishing / environment).
+  items:
+    type: object
+    fields:
+
+    - name: character_id
+      type: string
+      required: true
+      description: "Khớp với character_id trong beat."
+
+    - name: visible
+      type: boolean
+      required: true
+      description: "False nếu nhân vật chỉ được nhắc đến qua text, không xuất hiện hình."
+
+    - name: is_focal_character
+      type: boolean
+      required: true
+      description: "True nếu đây là nhân vật được chú ý nhất trong panel."
+
+    - name: position_in_panel
+      type: enum
+      required: true
+      values:
+        - center_foreground
+        - center_midground
+        - left_foreground
+        - left_midground
+        - right_foreground
+        - right_midground
+        - background
+        - off_frame_implied  # Chỉ thấy bóng / cánh tay / tiếng nói
+      description: "Dùng cho 180° axis enforcement (PANEL-R12)."
+
+    - name: axis_side
+      type: enum
+      required: true
+      values: [ "left", "right", "center", "n/a" ]
+      description: >
+        Phía camera của nhân vật trong scene hiện tại. BẮT BUỘC nhất quán
+        xuyên suốt cùng scene (PANEL-R12). "n/a" khi chỉ có 1 nhân vật.
+
+    - name: size_in_frame
+      type: enum
+      required: true
+      values: [ "dominant", "large", "medium", "small", "tiny" ]
+      description: >
+        dominant ≥ 60% frame | large 40-60% | medium 20-40% | small 5-20% | tiny <5%
+
+    # --- Appearance (inject vào prompt) ---
+    - name: appearance
+      type: object
+      required: true
+      fields:
+
+      - name: age_appearance
+        type: string
+        required: true
+        description: "Ví dụ: 18-year-old male appearance, youthful"
+
+      - name: face
+        type: string
+        required: true
+        description: >
+          Đặc điểm khuôn mặt ổn định. Ví dụ: sharp jawline, cold dark eyes,
+          high cheekbones, East Asian features
+
+      - name: hair
+        type: string
+        required: true
+        description: >
+          Màu + kiểu + độ dài. Ví dụ: long black hair, tied up high with jade pin,
+          loose strands framing face
+
+      - name: outfit
+        type: string
+        required: true
+        description: >
+          Mô tả từ trong ra ngoài theo QWEN Rule 19.
+          Ví dụ: white inner robe, midnight blue outer hanfu, gold belt, wide flowing sleeves
+
+      - name: accessories
+        type: string
+        required: true
+        description: "Vũ khí, trang sức, phụ kiện đặc trưng. Để empty string nếu không có."
+
+      - name: distinguishing_marks
+        type: string
+        required: true
+        description: "Sẹo, dấu tu luyện, aura đặc trưng. Để empty string nếu không có."
+
+      - name: visual_anchor
+        type: string
+        required: true
+        description: >
+          Yếu tố nhận dạng nhanh nhất từ beat.visual_anchor.
+          Artist / model AI phải thể hiện yếu tố này bằng mọi giá.
+
+    # --- Pose & Expression ---
+    - name: pose
+      type: string
+      required: true
+      description: >
+        Tư thế cụ thể tại khoảnh khắc này. Ví dụ:
+        "standing by window, one hand resting on frame, body slightly turned"
+
+    - name: gesture
+      type: string
+      required: true
+      description: >
+        Chi tiết cử chỉ tay / chi thể. Ví dụ: "right hand lightly touching collar,
+        left hand hidden in sleeve". Để empty string nếu không đặc biệt.
+
+    - name: facial_expression
+      type: string
+      required: true
+      description: >
+        Mô tả cụ thể theo QWEN Rule 06. Ví dụ:
+        "cold expressionless mask, but slight tension at the jaw"
+
+    - name: gaze_direction
+      type: enum
+      required: true
+      values:
+        - looking_at_viewer      # Nhìn thẳng vào reader
+        - looking_at_character   # Nhìn nhân vật khác trong panel
+        - looking_away           # Nhìn ra ngoài frame
+        - looking_down           # Cúi đầu
+        - looking_up             # Ngước nhìn
+        - closed_eyes            # Nhắm mắt
+        - pov_shot               # Panel là POV của nhân vật này
+
+    - name: emotion_shown
+      type: string
+      required: true
+      description: "Cảm xúc hiện ra bên ngoài (visible_emotion từ beat). Mô tả cụ thể."
+
+    - name: body_language
+      type: string
+      required: true
+      description: >
+        Ngôn ngữ cơ thể tổng thể. Ví dụ:
+        "tense shoulders, weight shifted to one side, defensive posture"
+
+    - name: consistency_notes
+      type: string
+      required: true
+      description: >
+        Ghi chú nếu có deviation so với visual_anchor beat.
+        Lý do và mô tả deviation. Empty string nếu không có deviation.
+
+# ------------------------------------------------------------------
+# NHÓM 6 — CAMERA (Góc máy và bố cục)
+# ------------------------------------------------------------------
+
+- name: camera
+  type: object
+  required: true
+  fields:
+
+  - name: shot_size
+    type: enum
+    required: true
+    values:
+      - extreme_close   # Mắt, miệng, chi tiết nhỏ
+      - close           # Khuôn mặt + vai
+      - medium_close    # Ngực trở lên
+      - medium          # Eo trở lên
+      - medium_full     # Đầu gối trở lên
+      - full_body       # Toàn thân
+      - wide            # Nhân vật + môi trường rõ
+      - extreme_wide    # Môi trường chủ đạo, nhân vật nhỏ
+      - pov             # Điểm nhìn nhân vật
+
+  - name: angle
+    type: enum
+    required: true
+    values:
+      - front           # Nhìn thẳng
+      - three_quarter   # Góc 3/4 (mặc định manhua)
+      - side            # Góc 90°
+      - back            # Sau lưng
+      - high            # Nhìn xuống (bird's eye)
+      - low             # Nhìn lên (worm's eye)
+      - overhead        # Overhead / top-down
+      - pov             # POV shot
+
+  - name: view_direction
+    type: string
+    required: true
+    description: >
+      Mô tả tiếng Anh cụ thể cho Qwen. Ví dụ:
+      "camera at eye level, slightly below chin height, facing character from left-front"
+
+  - name: focal_length_feel
+    type: enum
+    required: true
+    values:
+      - wide_lens      # 24mm feel — bóp méo, dramatic environment
+      - standard_lens  # 50mm feel — tự nhiên nhất
+      - portrait_lens  # 85mm feel — nén background, nhân vật rõ
+      - telephoto      # 200mm feel — nén không gian, isolate subject
+    description: "Không phải focal length thật sự. Là cảm giác muốn tạo ra."
+
+  - name: composition
+    type: object
+    required: true
+    fields:
+
+    - name: rule_applied
+      type: enum
+      required: true
+      values:
+        - rule_of_thirds      # Subject ở 1/3 frame
+        - centered            # Subject ở giữa (authority / confrontation)
+        - golden_ratio        # Organic balance
+        - diagonal            # Action / tension
+        - symmetrical         # Still / sacred / metaphor
+        - off_center_heavy    # Isolation / loneliness
+        - leading_lines       # Đường dẫn mắt vào subject
+
+    - name: focus_point
+      type: string
+      required: true
+      description: >
+        Điểm focal của panel. Ví dụ:
+        "Phương Nguyên's cold eyes occupying upper-right third"
+
+    - name: framing_description
+      type: string
+      required: true
+      description: >
+        Mô tả bố cục đầy đủ cho prompt. Ví dụ:
+        "subject centered at 60% frame height, slight headroom, chin slightly raised,
+        environmental context visible at edges"
+
+    - name: depth_of_field
+      type: enum
+      required: true
+      values:
+        - deep_focus      # Tất cả tầng đều rõ (establishing)
+        - medium_focus    # Subject rõ, background hơi mờ
+        - shallow_focus   # Subject rõ, background bokeh (emotion / drama)
+        - full_blur       # Toàn bộ mờ (dream / metaphor)
+
+    - name: empty_space_percent
+      type: integer
+      required: true
+      range: [0, 90]
+      description: >
+        % không gian trống trong panel. ≥40% cho isolation/grief.
+        ≥60% cho visual metaphor / abstract.
+
+    - name: reading_flow
+      type: string
+      required: true
+      description: >
+        Hướng mắt đọc trong panel (quan trọng cho manhua dọc).
+        Ví dụ: "eye enters top-left (sky), sweeps to character mid-frame,
+        exits bottom-right toward next panel"
+
+  - name: axis_break_intent
+    type: string|null
+    required: true
+    description: >
+      Null nếu không phá 180° axis. Nếu phá: ghi rõ lý do dụng ý.
+      Ví dụ: "intentional disorientation — Phương Nguyên đổi vị thế quyền lực"
+
+# ------------------------------------------------------------------
+# NHÓM 7 — ENVIRONMENT (Môi trường, ánh sáng, không gian)
+# ------------------------------------------------------------------
+
+- name: environment
+  type: object
+  required: true
+  fields:
+
+  - name: location_name
+    type: string
+    required: true
+
+  - name: location_type
+    type: enum
+    required: true
+    values: [ "interior", "exterior", "abstract", "memory", "metaphorical" ]
+
+  - name: time_of_day
+    type: enum
+    required: true
+    values: [ "dawn", "morning", "afternoon", "dusk", "night", "timeless", "unknown" ]
+
+  - name: weather
+    type: enum
+    required: true
+    values: [ "clear", "rain", "snow", "storm", "unknown" ]
+
+  - name: visible_location_details
+    type: array[string]
+    required: true
+    description: >
+      2-4 chi tiết cụ thể trong môi trường phải render.
+      Ví dụ: ["wooden window frame", "rain streaks on glass", "candlelight on wall"]
+
+  - name: props
+    type: array
+    required: true
+    items:
+      type: object
+      fields:
+      - name: prop_name
+        type: string
+        required: true
+      - name: description
+        type: string
+        required: true
+        description: "Mô tả chi tiết cho prompt."
+      - name: position_in_scene
+        type: string
+        required: true
+      - name: story_significance
+        type: string
+        required: true
+        description: "Tại sao prop này quan trọng (dùng trong studio_decision)."
+
+  - name: lighting
+    type: object
+    required: true
+    fields:
+
+    - name: primary_source
+      type: string
+      required: true
+      description: >
+        Nguồn sáng chính. Ví dụ: "single candle on desk",
+        "moonlight through window", "ambient night glow"
+
+    - name: direction
+      type: enum
+      required: true
+      values: [ "left", "right", "top", "back", "front", "ambient", "under", "none" ]
+      description: "PANEL-R27: phải nhất quán trong cùng scene."
+
+    - name: color_temperature
+      type: enum
+      required: true
+      values:
+        - warm_gold      # Nến, đèn lồng, hoàng hôn
+        - warm_amber     # Lửa, hoàng hôn muộn
+        - neutral_white  # Ban ngày, ánh sáng tự nhiên
+        - cool_blue      # Ban đêm, ánh trăng, lạnh lẽo
+        - cold_teal      # Huyền bí, nguy hiểm
+        - silver_white   # Tu luyện, năng lượng
+        - deep_crimson   # Nguy hiểm, máu, quyết tử
+        - desaturated    # Flashback, ký ức mờ nhạt
+
+    - name: shadow_intensity
+      type: enum
+      required: true
+      values: [ "none", "soft", "medium", "hard", "extreme" ]
+
+    - name: special_effects
+      type: array[string]
+      required: true
+      description: >
+        Hiệu ứng ánh sáng đặc biệt từ QWEN Rule 08.
+        Ví dụ: ["dramatic rim lighting", "volumetric light rays", "spiritual aura glow"]
+
+    - name: prompt_lighting_phrase
+      type: string
+      required: true
+      description: >
+        Cụm từ lighting tối ưu cho Qwen prompt (theo QWEN Rule 08).
+        Ví dụ: "single cold candlelight from right, deep shadows left side, dramatic chiaroscuro"
+
+  - name: color_palette
+    type: object
+    required: true
+    fields:
+
+    - name: dominant_colors
+      type: array[string]
+      required: true
+      description: "2-3 màu chủ đạo. Ví dụ: [midnight blue, dark grey, pale gold]"
+
+    - name: accent_colors
+      type: array[string]
+      required: true
+      description: "1-2 màu nhấn."
+
+    - name: mood_keyword
+      type: string
+      required: true
+      description: >
+        1-2 từ mô tả tông màu mood theo QWEN Rule 08.
+        Ví dụ: "cold melancholic", "tense high-contrast", "ethereal cyan"
+
+    - name: rendering_style
+      type: enum
+      required: true
+      values:
+        - full_color_manhua      # Manhua màu chuẩn
+        - ink_wash               # Ink wash / mực nước
+        - high_contrast_bw       # Đen trắng tương phản cao
+        - desaturated_grey       # Flashback / ký ức
+        - sepia_tone             # Hồi tưởng cổ điển
+        - monochrome_accent      # Đơn sắc + 1 màu nhấn
+        - dream_pastel           # Dream sequence
+
+  - name: atmosphere
+    type: string
+    required: true
+    description: >
+      1-2 câu mô tả cảm giác không gian. Dùng trong prompt.
+      Ví dụ: "oppressive and cold, the silence heavy with unspoken threat"
+
+  - name: depth_layers
+    type: object
+    required: true
+    description: "Ba tầng không gian theo QWEN Rule 07."
+    fields:
+    - name: foreground
+      type: string
+      required: true
+      description: "Element ở foreground. Empty string nếu không có."
+    - name: midground
+      type: string
+      required: true
+      description: "Subject / focus chính."
+    - name: background
+      type: string
+      required: true
+      description: "Background context."
+
+# ------------------------------------------------------------------
+# NHÓM 8 — TEXT ELEMENTS (Bubble, narration, SFX)
+# ------------------------------------------------------------------
+
+- name: text_elements
+  type: object
+  required: true
+  fields:
+
+  - name: has_any_text
+    type: boolean
+    required: true
+    description: "False = silent panel (PANEL-R33)."
+
+  - name: dialogue_bubbles
+    type: array
+    required: true
+    description: "Rỗng [] nếu không có dialogue."
+    items:
+      type: object
+      fields:
+      - name: bubble_id
+        type: string
+        required: true
+        description: "Format: dlg{NNN} — khớp với dialogue_id trong beat."
+      - name: speaker_character_id
+        type: string
+        required: true
+      - name: text_content
+        type: string
+        required: true
+        description: "Lời thoại nguyên văn. Đặt trong dấu nháy kép khi inject vào prompt."
+      - name: delivery
+        type: enum
+        required: true
+        values: [ "normal", "whisper", "shout", "internal", "narration_box" ]
+      - name: bubble_type
+        type: enum
+        required: true
+        values:
+          - speech_oval      # Bubble thông thường
+          - speech_jagged    # Shout / tức giận
+          - thought_cloud    # Suy nghĩ (cloud shape)
+          - thought_caption  # Caption dạng box cho internal monologue
+          - narration_box    # Box narrator
+          - whisper_dashed   # Dashed border cho whisper
+        description: >
+          BẮT BUỘC: delivery=internal KHÔNG ĐƯỢC dùng speech_oval hoặc speech_jagged.
+      - name: tail_direction
+        type: enum
+        required: true
+        values: [ "left", "right", "top", "bottom", "none" ]
+        description: "Tail bubble trỏ về phía speaker. PHẢI trỏ đúng."
+      - name: position_hint
+        type: string
+        required: true
+        description: >
+          Gợi ý vị trí bubble trong panel. Ví dụ: "upper-left, above character head"
+      - name: is_post_processing
+        type: boolean
+        required: true
+        description: >
+          True = add bubble thủ công sau gen (PANEL-R40).
+          False = thể hiện trong prompt (tỷ lệ thấp hơn nhưng có thể thử).
+
+  - name: narration_boxes
+    type: array
+    required: true
+    description: "Rỗng [] nếu không có narration."
+    items:
+      type: object
+      fields:
+      - name: box_id
+        type: string
+        required: true
+      - name: text_content
+        type: string
+        required: true
+      - name: box_type
+        type: enum
+        required: true
+        values: [ "chapter_narration", "character_thought", "time_caption", "cultural_note" ]
+      - name: position_hint
+        type: string
+        required: true
+      - name: is_post_processing
+        type: boolean
+        required: true
+
+  - name: sfx
+    type: array
+    required: true
+    description: "Sound effects. Rỗng [] nếu không có SFX."
+    items:
+      type: object
+      fields:
+      - name: sfx_text
+        type: string
+        required: true
+        description: "ALL CAPS, tiếng Anh / onomatopeia. Ví dụ: CREEAK, TAP, HUFF"
+      - name: meaning
+        type: string
+        required: true
+        description: "Giải thích sound cho context."
+      - name: visual_style
+        type: enum
+        required: true
+        values: [ "soft", "sharp", "heavy", "echo", "whisper", "impact" ]
+      - name: position_hint
+        type: string
+        required: true
+        description: "Vị trí SFX text trong panel."
+      - name: font_style_hint
+        type: enum
+        required: true
+        values:
+          - bold_brush    # To, nét cọ (impact, action)
+          - thin_sharp    # Mỏng, sắc (whisper, subtle)
+          - scattered     # Vỡ rải rác (explosion, chaos)
+          - echo_fade     # Mờ dần (echo, fading)
+      - name: is_post_processing
+        type: boolean
+        required: true
+
+  - name: text_overlay_type
+    type: enum
+    required: true
+    values: [ "none", "narration_box", "thought_bubble", "speech_bubble", "caption", "mixed" ]
+    description: >
+      Summary type cho toàn panel. Phải nhất quán với dialogue_bubbles và narrative_mode.
+      Mapping bắt buộc:
+        narration → narration_box
+        internal_monologue → thought_bubble hoặc caption
+        dialogue → speech_bubble
+        visual_metaphor → caption hoặc none
+        mixed → mixed
+
+# ------------------------------------------------------------------
+# NHÓM 9 — IMAGE GENERATION (Qwen 2512 ready)
+# ------------------------------------------------------------------
+
+- name: image_gen
+  type: object
+  required: true
+  description: >
+    Tất cả thông tin cần thiết để gọi Qwen Image 2512.
+    Field này là OUTPUT CUỐI CÙNG của schema — lắp thẳng vào API call.
+
+  fields:
+
+  - name: positive_prompt
+    type: object
+    required: true
+    description: >
+      Structured prompt theo QWEN Rule 01 + Rule 02 + PANEL-R34.
+      Thứ tự: subject → environment → detail → style.
+    fields:
+
+    - name: style_block
+      type: string
+      required: true
+      description: >
+        Block đặt ĐẦU prompt. Theo QWEN Rule 05.
+        Ví dụ: "xianxia manhua illustration, bold ink outlines, cinematic composition,
+        Chinese comic art style, detailed linework"
+
+    - name: shot_block
+      type: string
+      required: true
+      description: >
+        Shot type + angle + camera feel. Theo QWEN Rule 09.
+        Ví dụ: "close-up portrait shot, three-quarter angle, eye-level, portrait lens compression"
+
+    - name: subject_block
+      type: string
+      required: true
+      description: >
+        Mô tả nhân vật đầy đủ theo QWEN Rule 06.
+        Format: [age_gender], [face], [hair], [outfit], [accessories], [pose], [expression]
+        Nếu nhiều nhân vật: mô tả Character A trước, Character B sau.
+        Nếu không có nhân vật: để empty string và skip sang environment_block.
+
+    - name: environment_block
+      type: string
+      required: true
+      description: >
+        Bối cảnh theo QWEN Rule 07.
+        Format: Environment: [location], [time], [weather]
+                Background elements: [2-3 chi tiết]
+                Depth: [foreground], [midground], [background]
+                Atmosphere: [cảm giác]
+
+    - name: lighting_block
+      type: string
+      required: true
+      description: >
+        Ánh sáng theo QWEN Rule 08. Từ prompt_lighting_phrase trong environment.lighting.
+        Ví dụ: "Lighting: single cold candlelight from right, deep shadows on left,
+                dramatic chiaroscuro, cool blue ambient"
+
+    - name: quality_block
+      type: string
+      required: true
+      description: >
+        Quality tags + LoRA. LUÔN CÓ.
+        Ví dụ: "high detail, sharp linework, expressive brushwork, professional manhua quality,
+                <lora:co_chan_nhan_style:0.8>"
+
+    - name: lora_block
+      type: string
+      required: true
+      description: >
+        LoRA tags theo PANEL-R39. Ví dụ: "<lora:co_chan_nhan_style:0.8> <lora:phuong_nguyen:0.6>"
+        Empty string nếu không có LoRA.
+
+    - name: assembled_prompt
+      type: string
+      required: true
+      description: >
+        Prompt hoàn chỉnh đã ghép theo đúng thứ tự PANEL-R34:
+        style_block, shot_block, subject_block, environment_block, lighting_block, quality_block
+        Đây là string thực sự truyền vào Qwen API.
+        ĐỌC LẠI: mỗi block ngắn gọn ≤ 3 câu / block (QWEN Rule 03).
+
+  - name: negative_prompt
+    type: string
+    required: true
+    description: >
+      Negative prompt đầy đủ theo QWEN Rule 14 + PANEL-R35.
+      PHẢI bao gồm base negative + context-specific negatives.
+      Base bắt buộc:
+        "low quality, blurry, deformed anatomy, extra limbs, missing fingers,
+        bad hands, extra fingers, fused fingers, watermark,
+        inconsistent style, western comic style, 3D render, photorealistic,
+        duplicate characters, wrong proportions, floating limbs,
+        airbrushed, plastic skin, generic anime style, flat shading,
+        modern clothing, contemporary hairstyle, western architecture"
+      Thêm context-specific sau base.
+
+  - name: generation_params
+    type: object
+    required: true
+    description: "Qwen 2512 generation parameters."
+    fields:
+
+    - name: cfg_scale
+      type: number
+      required: true
+      description: >
+        QWEN Rule checklist:
+          Standard panel: 5.0
+          Panel có text render: 6.0–7.0
+          Cover / splash: 6.0
+          Emotion / character: 4.5–5.5
+          Action peak: 5.5–6.0
+        Range: 4.0–7.5
+
+    - name: steps
+      type: integer
+      required: true
+      description: >
+        Standard: 50
+        Cover / poster / splash: 60
+        Panel có text render: 50+
+        Range: 40–70
+
+    - name: aspect_ratio
+      type: string
+      required: true
+      description: >
+        Lấy từ geometry.aspect_ratio.
+        Qwen format: "9:16", "3:4", "16:9", v.v.
+
+    - name: seed
+      type: integer|null
+      required: true
+      description: >
+        Null = random. Integer = fixed seed theo QWEN Rule 13.
+        Dùng fixed seed khi: cùng nhân vật qua nhiều panel, series liên tục.
+        Khai báo dependency_seed_from nếu seed lấy từ panel khác.
+
+    - name: dependency_seed_from
+      type: string|null
+      required: true
+      description: >
+        panel_id mà seed được lấy từ đó để đảm bảo style consistency.
+        Null nếu không phụ thuộc seed từ panel khác.
+
+  - name: post_processing_required
+    type: array[string]
+    required: true
+    description: >
+      Các element KHÔNG gen bằng AI mà add thủ công sau (PANEL-R40).
+      Giá trị có thể: "speech_bubbles", "thought_bubbles", "narration_boxes",
+      "sfx_text", "panel_borders", "gutters", "screen_tone", "panel_number",
+      "flashback_border_overlay", "inset_border"
+
+  - name: generation_dependency_order
+    type: object
+    required: true
+    description: "PANEL-R38: thứ tự gen để đảm bảo consistency."
+    fields:
+    - name: priority
+      type: enum
+      required: true
+      values: [ "1_character_first_appearance", "2_location_first_appearance", "3_standard" ]
+      description: >
+        1 = gen trước tiên (establish visual anchor nhân vật)
+        2 = gen trước cho location mới
+        3 = gen bình thường sau priority 1 & 2
+    - name: must_generate_after
+      type: array[string]
+      required: true
+      description: >
+        List panel_ids PHẢI được gen trước panel này.
+        Rỗng [] nếu không có dependency.
+
+  - name: special_rendering_directives
+    type: array
+    required: true
+    description: >
+      Các chỉ thị render đặc biệt ngoài prompt thông thường.
+    items:
+      type: object
+      fields:
+      - name: directive_type
+        type: enum
+        required: true
+        values:
+          - flashback_visual_cue    # Dashed border, desaturated, sepia
+          - visual_metaphor_mode    # Abstract bg, silhouette character
+          - inset_composition       # Inset panel specs
+          - dual_layer_emotion      # Inner vs outer emotion
+          - motion_lines            # Direction + intensity
+          - impact_effects          # Impact visual effects
+          - spiritual_aura          # Cultivation aura effects
+          - shadow_overlay          # Hidden emotion shadow
+          - split_tone              # Half panel hai tông màu khác nhau
+      - name: description
+        type: string
+        required: true
+        description: "Mô tả cụ thể directive."
+      - name: prompt_injection
+        type: string
+        required: true
+        description: >
+          Cụm từ cụ thể inject vào assembled_prompt để thực hiện directive này.
+
+# ------------------------------------------------------------------
+# NHÓM 10 — CONTINUITY (Liên tục với panel trước/sau)
+# ------------------------------------------------------------------
+
+- name: continuity
+  type: object
+  required: true
+  fields:
+
+  - name: previous_panel_id
+    type: string|null
+    required: true
+
+  - name: next_panel_id
+    type: string|null
+    required: true
+
+  - name: same_scene_as_previous
+    type: boolean
+    required: true
+
+  - name: same_location_as_previous
+    type: boolean
+    required: true
+
+  - name: same_camera_axis_as_previous
+    type: boolean
+    required: true
+
+  - name: scene_cluster_id
+    type: integer
+    required: true
+    description: "Cluster từ beat. Panels cùng cluster là cùng scene."
+
+  - name: changed_from_previous
+    type: object
+    required: true
+    fields:
+    - name: camera
+      type: string
+      required: true
+      description: "Mô tả thay đổi camera nếu có. Empty string nếu không đổi."
+    - name: location
+      type: string
+      required: true
+      description: "Mô tả thay đổi location nếu có. Empty string nếu không đổi."
+    - name: time
+      type: string
+      required: true
+      description: "Mô tả thay đổi thời gian nếu có. Empty string nếu không đổi."
+    - name: action
+      type: string
+      required: true
+      description: "Mô tả thay đổi hành động so với panel trước. Empty string nếu không đổi."
+    - name: continuity_notes
+      type: string
+      required: true
+      description: "Ghi chú continuity bổ sung."
+
+  - name: gutter_width_hint
+    type: enum
+    required: true
+    values:
+      - standard      # Khoảng cách gutter bình thường
+      - wide          # Khoảng cách rộng hơn (time skip, transition)
+      - narrow        # Khoảng cách hẹp (cùng action liên tục)
+      - none          # Không gutter (bleed to next)
+    description: "PANEL-R11: transition beat có thể dùng wide gutter thay panel riêng."
+
+# ------------------------------------------------------------------
+# NHÓM 11 — STUDIO DECISION (Quyết định editorial)
+# ------------------------------------------------------------------
+
+- name: studio_decision
+  type: object
+  required: true
+  fields:
+
+  - name: is_added_by_studio
+    type: boolean
+    required: true
+    description: "True nếu panel không có nguồn gốc từ beat (added breathing room, etc.)."
+
+  - name: added_reason
+    type: string|null
+    required: true
+    description: "Lý do thêm nếu is_added_by_studio = true. Null nếu false."
+
+  - name: is_compressed_from_multiple_beats
+    type: boolean
+    required: true
+
+  - name: is_split_from_one_beat
+    type: boolean
+    required: true
+
+  - name: purpose
+    type: array[enum]
+    required: true
+    values:
+      - narrative       # Kể chuyện
+      - emotion         # Biểu cảm / cảm xúc
+      - tension         # Căng thẳng
+      - pacing          # Điều tiết nhịp đọc
+      - spatial_orientation  # Định hướng không gian
+      - character_intro # Giới thiệu nhân vật
+      - beauty          # Thẩm mỹ / visual wow
+      - transition      # Chuyển cảnh
+      - chapter_close   # Kết chương
+
+  - name: if_removed_reader_loses
+    type: string
+    required: true
+    description: >
+      Nếu panel bị xóa, reader mất gì? Phải đủ cụ thể để justify sự tồn tại của panel.
+
+  - name: rule_applied
+    type: array[string]
+    required: true
+    description: >
+      List PANEL-R codes đã áp dụng để tạo panel này.
+      Ví dụ: ["PANEL-R03", "PANEL-R13", "PANEL-R27"]
+
+- name: quality_notes
+  type: object
+  required: true
+  fields:
+  - name: naturalness
+    type: enum
+    required: true
+    values: [ "high", "medium", "low" ]
+  - name: strengths
+    type: array[string]
+    required: true
+  - name: weaknesses
+    type: array[string]
+    required: true
+  - name: why_this_panel_exists
+    type: string
+    required: true
+
+- name: notes
+  type: string
+  required: true
+  description: "Ghi chú tự do."
+
+# ============================================================
+# CONSTRAINTS
+# ============================================================
+
+constraints:
+
+# Identity
+- "panel_id PHẢI unique trong chapter và match pattern ch\\d{2}_p\\d{3}"
+- "order PHẢI tăng tuần tự từ 1 xuyên suốt chapter"
+
+# Characters
+- "Nếu characters rỗng [] VÀ panel_role.primary = dialogue_speaker/listener/reaction_shot → LỖI"
+- "axis_side PHẢI nhất quán cho cùng character_id xuyên suốt cùng scene_cluster_id (PANEL-R12)"
+- "Mọi nhân vật trong visual.priority.must_show của beat PHẢI xuất hiện trong characters array"
+
+# Text elements
+- "Nếu dialogue delivery = internal: bubble_type PHẢI là thought_cloud, thought_caption, hoặc narration_box — tuyệt đối không speech_oval/speech_jagged"
+- "tail_direction PHẢI trỏ về phía speaker trong panel"
+- "text_overlay_type PHẢI nhất quán với narrative_mode của beat nguồn"
+
+# Geometry
+- "is_inset = true → inset_parent_panel_id PHẢI có giá trị"
+- "border_style = dashed/wavy → panel_role PHẢI chứa flashback"
+- "size_weight = 4 hoặc 5 → panel_role PHẢI chứa closing_panel hoặc impact_shot hoặc visual_metaphor"
+- "layout_hint = full_bleed → size_weight PHẢI ≥ 4"
+
+# Image generation
+- "assembled_prompt PHẢI follow thứ tự: style_block → shot_block → subject_block → environment_block → lighting_block → quality_block"
+- "assembled_prompt PHẢI chứa ít nhất 1 manhua style keyword"
+- "negative_prompt PHẢI chứa base negative (deformed anatomy, extra fingers, etc.)"
+- "Mọi text cần render trong ảnh PHẢI được đặt trong dấu nháy kép trong assembled_prompt"
+- "cfg_scale PHẢI là 6.0 trở lên nếu panel có text render trong ảnh"
+- "Nếu panel_role.primary = closing_panel → size_weight PHẢI ≥ 4 (PANEL-R32)"
+- "Nếu panel_role.primary = visual_metaphor → is_added_by_studio PHẢI = true và location_type PHẢI là abstract hoặc metaphorical (PANEL-R04)"
+- "Nếu panel_role.primary = flashback → border_style PHẢI là dashed hoặc wavy (PANEL-R08)"
+- "post_processing_required PHẢI khai báo speech_bubbles/thought_bubbles/narration_boxes nếu có text (PANEL-R40)"
+- "must_generate_after PHẢI list đúng panel_ids cần gen trước (PANEL-R38)"
+
+# Continuity
+- "same_location_as_previous = true → environment.lighting.direction PHẢI khớp với panel trước (PANEL-R27)"
+
+# ============================================================
+# EXAMPLE OUTPUT (1 panel đầy đủ)
+# ============================================================
+
+example:
+  output: |
+    panels:
+    - panel_id: ch01_p001
+      order: 1
+      chapter_id: ch01
+      page_number: 1
+      panel_number_on_page: 1
+
+      source_mapping:
+        beat_ids:
+          - b001
+        source_segment_ids:
+          - ch01_seg_01
+        mapping_type:
+          primary: direct
+          secondary: []
+        split_index: null
+        split_total: null
+
+      panel_role:
+        primary: establishing_shot
+        secondary:
+          - visual_metaphor
+        narrative_function: >
+          Thiết lập thế giới huyền thoại và Xuân Thu Thiền như một artifact huyền bí
+          vĩ đại vượt ngoài đời thường.
+
+      geometry:
+        size_weight: 4
+        aspect_ratio: "9:16"
+        layout_hint: single_splash
+        is_inset: false
+        inset_parent_panel_id: null
+        inset_position: null
+        inset_size_percent: null
+        border_style: none
+        corner_radius: sharp
+
+      characters: []
+
+      camera:
+        shot_size: extreme_wide
+        angle: overhead
+        view_direction: "camera far above, looking straight down at the river of time from god's-eye perspective"
+        focal_length_feel: wide_lens
+        composition:
+          rule_applied: centered
+          focus_point: "Xuân Thu Thiền glowing artifact at center of river"
+          framing_description: >
+            Infinite river fills entire frame, artifact sits at golden-ratio center,
+            light radiating outward from center creating depth
+          depth_of_field: deep_focus
+          empty_space_percent: 55
+          reading_flow: >
+            Eye enters from top following river current, drawn to glowing artifact
+            at center, exits downward toward next panel
+        axis_break_intent: null
+
+      environment:
+        location_name: "Sông thời gian trong truyền thuyết"
+        location_type: abstract
+        time_of_day: timeless
+        weather: unknown
+        visible_location_details:
+          - "river of flowing light stretching to infinity"
+          - "ancient starlight embedded in the current"
+          - "time particles drifting upward like reverse-falling snow"
+        props:
+          - prop_name: "Xuân Thu Thiền"
+            description: "Glowing insect-like artifact, jade-green light, ancient runes, floating above river surface"
+            position_in_scene: "center of river, elevated slightly above waterline"
+            story_significance: "Core MacGuffin — the time-reversal artifact the entire chapter revolves around"
+        lighting:
+          primary_source: "Xuân Thu Thiền inner light + ancient cosmic glow"
+          direction: ambient
+          color_temperature: cool_blue
+          shadow_intensity: soft
+          special_effects:
+            - "ethereal cyan glow radiating from artifact"
+            - "starlight particles floating in river current"
+            - "soft volumetric light through time-stream"
+          prompt_lighting_phrase: >
+            ethereal ambient lighting, cyan-jade glow from central artifact,
+            soft starlight scattered through the current, cool teal color temperature,
+            deep space-like darkness at edges
+        color_palette:
+          dominant_colors: ["deep midnight teal", "ancient jade green", "star-white"]
+          accent_colors: ["pale gold", "void black"]
+          mood_keyword: "ethereal mythic"
+          rendering_style: full_color_manhua
+        atmosphere: >
+          Vast, timeless, sacred — a space beyond ordinary existence where the
+          laws of causality bend.
+        depth_layers:
+          foreground: "time particles and light ripples at water surface edge"
+          midground: "Xuân Thu Thiền artifact radiating light, river main body"
+          background: "infinite darkness and void at the edges of the time-river"
+
+      text_elements:
+        has_any_text: true
+        dialogue_bubbles: []
+        narration_boxes:
+          - box_id: "nar001"
+            text_content: "Trong truyền thuyết, thế giới này tồn tại một con sông thời gian..."
+            box_type: chapter_narration
+            position_hint: "top-left corner, spanning 40% panel width"
+            is_post_processing: true
+        sfx: []
+        text_overlay_type: narration_box
+
+      image_gen:
+        positive_prompt:
+          style_block: >
+            xianxia manhua illustration, bold ink outlines, cinematic composition,
+            Chinese comic art style, detailed linework, ink wash background
+          shot_block: >
+            extreme wide shot, overhead god's-eye view, wide lens perspective,
+            infinite depth, looking straight down
+          subject_block: ""
+          environment_block: >
+            Environment: mythical river of time, timeless cosmic void, no weather
+            Background elements: infinite flowing light-river, ancient jade artifact glowing, time particles drifting upward
+            Depth: light-ripples foreground, Xuân Thu Thiền artifact midground, infinite void background
+            Atmosphere: vast, timeless, sacred, beyond ordinary existence
+          lighting_block: >
+            Lighting: ethereal ambient, cyan-jade glow from central artifact,
+            soft starlight scattered through current, cool teal color temperature,
+            deep void darkness at frame edges
+          quality_block: >
+            high detail, sharp linework, expressive brushwork,
+            professional manhua quality, cinematic color grading
+          lora_block: "<lora:co_chan_nhan_style:0.8>"
+          assembled_prompt: >
+            xianxia manhua illustration, bold ink outlines, cinematic composition,
+            Chinese comic art style, detailed linework, ink wash background,
+            extreme wide shot, overhead god's-eye view, wide lens perspective, infinite depth,
+            Environment: mythical river of time, timeless cosmic void,
+            Background elements: infinite flowing light-river, ancient jade artifact glowing at center, time particles drifting upward,
+            Depth: light-ripples foreground, glowing jade artifact midground, infinite void background,
+            Atmosphere: vast timeless sacred beyond ordinary existence,
+            Lighting: ethereal ambient, cyan-jade glow from central artifact,
+            soft starlight scattered through current, cool teal color temperature,
+            deep void darkness at frame edges,
+            high detail, sharp linework, professional manhua quality, cinematic color grading,
+            <lora:co_chan_nhan_style:0.8>
+
+        negative_prompt: >
+          low quality, blurry, deformed anatomy, extra limbs, missing fingers,
+          bad hands, extra fingers, fused fingers, watermark,
+          inconsistent style, western comic style, 3D render, photorealistic,
+          duplicate characters, wrong proportions, floating limbs,
+          airbrushed, plastic skin, generic anime style, flat shading,
+          modern clothing, contemporary hairstyle, western architecture,
+          multiple people, crowd, human figures
+
+        generation_params:
+          cfg_scale: 5.0
+          steps: 50
+          aspect_ratio: "9:16"
+          seed: 1001
+          dependency_seed_from: null
+
+        post_processing_required:
+          - narration_boxes
+          - panel_borders
+
+        generation_dependency_order:
+          priority: 2_location_first_appearance
+          must_generate_after: []
+
+        special_rendering_directives:
+          - directive_type: spiritual_aura
+            description: "Xuân Thu Thiền emits jade-green spiritual glow with ancient power"
+            prompt_injection: "glowing jade artifact, spiritual energy aura, ancient runes visible, ethereal cyan light wisps"
+
+      continuity:
+        previous_panel_id: null
+        next_panel_id: ch01_p002
+        same_scene_as_previous: false
+        same_location_as_previous: false
+        same_camera_axis_as_previous: false
+        scene_cluster_id: 1
+        changed_from_previous:
+          camera: "N/A — first panel"
+          location: "N/A — first panel"
+          time: "N/A — first panel"
+          action: "N/A — first panel"
+          continuity_notes: "Opening panel — no previous context."
+        gutter_width_hint: standard
+
+      studio_decision:
+        is_added_by_studio: false
+        added_reason: null
+        is_compressed_from_multiple_beats: false
+        is_split_from_one_beat: false
+        purpose:
+          - narrative
+          - beauty
+          - spatial_orientation
+        if_removed_reader_loses: >
+          Toàn bộ thiết lập thế giới huyền thoại và sức nặng của Xuân Thu Thiền.
+          Reader không có visual anchor cho concept "sông thời gian" trước khi
+          Phương Nguyên suy nghĩ về việc đã sử dụng nó.
+        rule_applied:
+          - "PANEL-R05"
+          - "PANEL-R30"
+          - "PANEL-R33"
+
+      quality_notes:
+        naturalness: high
+        strengths:
+          - "Overhead god's-eye view tạo cảm giác vĩ mô phù hợp với tone mythic opening"
+          - "Color palette teal-jade nhất quán với aesthetic xianxia"
+        weaknesses: []
+        why_this_panel_exists: >
+          Establish visual language của sông thời gian và Xuân Thu Thiền
+          trước khi chapter đi vào nội tâm nhân vật.
+
+      notes: ""

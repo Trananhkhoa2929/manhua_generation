@@ -1,0 +1,38 @@
+# Sử dụng CUDA 12.1 với PyTorch 2.5.1
+FROM pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
+
+WORKDIR /app
+
+# Cài đặt các thư viện hệ thống cần thiết
+RUN apt-get update && apt-get install -y \
+    git \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Nâng cấp pip
+RUN pip install --no-cache-dir --upgrade pip
+
+# Cài đặt các thư viện cơ bản
+RUN pip install --no-cache-dir \
+    runpod \
+    requests \
+    accelerate \
+    transformers \
+    sentencepiece \
+    peft \
+    hf_transfer \
+    huggingface_hub \
+    pillow
+
+# Cài đặt diffusers từ main để hỗ trợ Z-Image
+RUN pip install --no-cache-dir git+https://github.com/huggingface/diffusers.git@main
+
+# Copy mã nguồn worker
+COPY worker_refine.py /app/handler.py
+
+# Biến môi trường để tăng tốc tải model
+ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+# Lệnh chạy worker
+CMD ["python", "-u", "/app/handler.py"]

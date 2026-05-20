@@ -1,0 +1,2411 @@
+adaptation_rules:
+- rule_id: rule001
+  rule_name: Chuyển dịch Ngôi kể từ Ngôi thứ ba sang Ngôi thứ nhất trong Độc thoại Cao trào
+  observed_from:
+    panel_ids:
+    - m001_p006
+    - m001_p007
+    beat_ids:
+    - b003
+    source_segment_ids:
+    - n001_s004
+    - n001_s005
+  input_condition:
+    prose_type:
+    - narration
+    - inner_thought
+    scene_condition:
+      location_type: Hồi ức quá khứ tuyệt lộ / Điểm khởi đầu thức tỉnh
+      character_count: 1
+      emotional_intensity: high
+      conflict_level: high
+      pacing_needed: normal
+    character_condition:
+      emotion: Quyết tuyệt đánh cược tính mạng, chấn động khi nhận ra chân lý
+      relationship_dynamic: Cô độc một mình đối đầu hiểm cảnh
+      hidden_intent: Kích hoạt cấm thuật liều mạng
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 3
+      typical: 2
+    recommended_panel_roles:
+    - establishing_shot
+    - reveal
+    camera_strategy:
+      first_panel: Góc rộng (Wide shot), nhìn từ dưới hất lên từ sau lưng (Back angle) dưới dạng bóng đen (Silhouette) tương
+        phản cao nhằm cô độc hóa nhân vật đứng trước vực thẳm bế tắc.
+      followup_panel: Cận trung chính diện (Medium close up / Frontal view) đập thẳng vào biểu cảm gương mặt thức tỉnh sắc
+        bén và hành vi giơ bàn tay tự chiêm nghiệm cơ thể mới.
+      reaction_panel: ''
+    character_strategy:
+      expression: Đôi mắt mở to, ánh nhìn sâu thẳm lạnh lùng già dặn, thần sắc tĩnh lặng thâm trầm đáng sợ bất chấp cơ thể
+        trẻ tuổi.
+      pose: Từ tư thế đứng yên quay lưng chuyển sang tư thế đứng thẳng chính diện xòe mở hai lòng bàn tay ngang ngực tự kiểm
+        tra.
+      gaze: Nhìn chằm chằm thẳng vào lòng bàn tay chính mình.
+      body_language: Thả lỏng đầy kiểm soát, được nâng tầm bằng luồng lửa sinh mệnh/linh khí hộ thể bùng lên xung quanh.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: establishing_shot
+      camera: wide_low_angle
+      content: Bóng lưng đen đặc của nhân vật đứng trên vách đá lở phong cách thủy mặc đen trắng bi tráng.
+      dialogue_usage: 'Chuyển lời dẫn ngôi thứ ba thành độc thoại suy nghĩ ngôi thứ nhất: ''Nếu không phải ta bị ép vào thế
+        cùng đường...'''
+      purpose: Gợi mở bối cảnh nguy nan bế tắc.
+    - panel_role: reveal
+      camera: medium_close_up_eye_level
+      content: Nhân vật phiên bản thiếu niên đầy đủ sắc màu rực rỡ xuất hiện, luồng lửa năng lượng vàng kim bốc lên quanh
+        mình.
+      dialogue_usage: 'Thu nén toàn bộ văn tự giải thích thành một câu đanh thép duy nhất trong bong bóng gai nhọn: ''Có điều,
+        giờ ta tin rồi.'''
+      purpose: Tạo cú hích cảm xúc bùng nổ, khẳng định sự kiện trọng sinh thành công mỹ mãn bằng hình ảnh.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật vàng để chuyển đổi những chương triết lý dẫn dắt nội tâm dài dòng của light novel/web novel Trung Quốc thành
+    phân cảnh truyện tranh cuốn hút, tốc độ đọc cao.
+  origin:
+    source_model: Gemini
+    cluster: 1
+    layer: adaptation_rules
+- rule_id: rule002
+  rule_name: Visual hóa các Khái niệm Lore/Exposition trừu tượng thông qua Biểu tượng minh họa cụ thể
+  observed_from:
+    panel_ids:
+    - m001_p001
+    - m001_p002
+    - m001_p004
+    beat_ids:
+    - b001
+    - b002
+    source_segment_ids:
+    - n001_s001
+    - n001_s003
+  input_condition:
+    prose_type:
+    - exposition
+    - description
+    scene_condition:
+      location_type: Không gian khái niệm / Không gian minh họa thiết lập
+      character_count: 0
+      emotional_intensity: medium
+      conflict_level: low
+      pacing_needed: slow
+    character_condition:
+      emotion: ''
+      relationship_dynamic: ''
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: false
+      has_environment_description: true
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 4
+      typical: 3
+    recommended_panel_roles:
+    - establishing_shot
+    - character_intro
+    - exposition
+    camera_strategy:
+      first_panel: Vĩ viễn cảnh (high wide shot) phác họa tinh không và dòng thác ánh sáng rực rỡ để định hình trực quan cho
+        danh từ 'Sông Thời Gian'.
+      followup_panel: Cận cảnh (Close up) thực thể báu vật trùng ve sầu bằng ngọc bích tỏa hào quang để định vị biểu tượng
+        cốt lõi.
+      reaction_panel: Khung hình trung cảnh phẫu cơ thể vô diện, vẽ vòng xoáy ma khí đồng tâm xoáy mạnh vào tim vật chủ để
+        cụ thể hóa cụm từ 'tiêu hao toàn bộ sinh mạng và tu vi làm nhiên liệu'.
+    character_strategy:
+      expression: ''
+      pose: ''
+      gaze: ''
+      body_language: ''
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: true
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: false
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: establishing_shot
+      camera: extreme_wide
+      content: Tinh bàn cổ khổng lồ và dòng sông ánh sáng trắng vắt qua vũ trụ tinh vân.
+      dialogue_usage: Băm nhỏ câu văn dài thành các bubble nhỏ phân bố rải rác.
+      purpose: Thiết lập quy mô kỳ vĩ huyền ảo của tác phẩm.
+    - panel_role: exposition
+      camera: medium_wide
+      content: Cơ thể nam tử cơ bắp đỏ lộ rõ bị vòng xoáy năng lượng đen rút tủy trên nền đá huyết tương phản gắt.
+      dialogue_usage: 'Tinh chỉnh từ ngữ văn học thành cụm từ mang tính cơ chế vật lý: ''trở thành nhiên liệu''.'
+      purpose: Đánh thẳng vào thị giác người đọc về sự tàn nhẫn, đánh đổi đẫm máu của quy luật giới tu tiên.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật bắt buộc phải dùng khi xử lý các chương Prologue mở màn mang nặng tính nhồi nhét thông tin (info-dumping)
+    của nguyên tác truyện chữ.
+  origin:
+    source_model: Gemini
+    cluster: 1
+    layer: adaptation_rules
+- rule_id: rule003
+  rule_name: Kỹ thuật 'Mắt Bão Suy Nghĩ' (Thought-Cloud Matrix) quanh Tiêu điểm Tĩnh
+  observed_from:
+    panel_ids:
+    - m001_p008
+    beat_ids:
+    - b004
+    source_segment_ids:
+    - n001_s006
+  input_condition:
+    prose_type:
+    - inner_thought
+    scene_condition:
+      location_type: Phòng kín tĩnh lặng
+      character_count: 1
+      emotional_intensity: medium
+      conflict_level: low
+      pacing_needed: slow
+    character_condition:
+      emotion: Bình thản suy tư sâu sắc về một tội ác hoặc kế hoạch vĩ đại
+      relationship_dynamic: Độc thoại cô lập
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: true
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - closeup
+    camera_strategy:
+      first_panel: Cận cảnh góc nghiêng 3/4 (Three-quarter close-up) ngang tầm mắt, giữ nhân vật ở trạng thái tĩnh, không
+        chuyển động cơ thể.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ánh mắt lãnh đạm, nhìn nghiêng sâu thẳm, nét mặt không dao động.
+      pose: Đứng yên lặng.
+      gaze: Nhìn chéo vô định vào khoảng trống.
+      body_language: Bị che bớt một phần bởi góc máy cận và các bong bóng thoại.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: false
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: true
+      show_emotion_delta: false
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: close_up_eye_level
+      content: Nhân vật đứng tĩnh lặng, xung quanh thả từ 3 đến 4 bong bóng thoại tròn bao bọc nối tiếp nhau chạy theo hình
+        chữ S hoặc vòng cung quanh tiêu điểm đầu nhân vật.
+      dialogue_usage: 'Bổ sung các từ khóa làm rõ nguyên nhân cốt lõi (ví dụ: ''Cổ phương'') để bổ khuyết thông tin ngữ cảnh.'
+      purpose: Tạo khoảng lặng cao độ (Pacing break) giúp người đọc tập trung hoàn toàn vào nội tâm nhân vật.
+  priority:
+    usefulness: high
+    confidence: high
+  reusable: true
+  notes: Rất hiệu quả khi chuyển thể các đoạn nhân vật suy ngẫm, phân tích logic, hoặc hồi tưởng thông tin không có tương
+    tác vật lý.
+  origin:
+    source_model: Gemini
+    cluster: 2
+    layer: adaptation_rules
+- rule_id: rule004
+  rule_name: Visual hóa khái niệm 'Mất mát / Trống rỗng' bằng Ảo ảnh Phai nhạt (Fading Phantom Overlay)
+  observed_from:
+    panel_ids:
+    - m001_p009
+    beat_ids:
+    - b005
+    source_segment_ids:
+    - n001_s007
+  input_condition:
+    prose_type:
+    - inner_thought
+    - narration
+    scene_condition:
+      location_type: Bối cảnh nền tối / u ám
+      character_count: 1
+      emotional_intensity: medium
+      conflict_level: high
+      pacing_needed: normal
+    character_condition:
+      emotion: Nhận ra một sự mất mát về vật chất hoặc sức mạnh
+      relationship_dynamic: ''
+      hidden_intent: Kiểm tra thực trạng tài nguyên
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 2
+      typical: 1
+    recommended_panel_roles:
+    - closeup
+    camera_strategy:
+      first_panel: Đại cận cảnh (high close-up) khóa chặt vào một bộ phận hành động cụ thể (thường là bàn tay ngửa hoặc lồng
+        ngực trống rỗng).
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Không hiển thị mặt (Off-screen face) để dồn toàn bộ sự chú ý của độc giả vào tiêu điểm vật thể.
+      pose: Giơ tay mở rộng lòng bàn tay đối diện ống kính.
+      gaze: ''
+      body_language: Cử chỉ tĩnh nhưng mang tính mở toang chứng minh sự thiếu vắng.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: extreme_close_up
+      content: Lòng bàn tay trống rỗng, vẽ đè lên một lớp layer (overlay) có độ trong suốt cao (Opacity 20-30%) hình dáng
+        của vật phẩm đã mất đang rã hạt năng lượng hoặc tan biến như làn khói.
+      dialogue_usage: Tách câu thoại phủ định làm đôi, kẹp giữa hình ảnh vật thể biến mất.
+      purpose: Biến một câu kể phủ định trừu tượng ('không mang theo') thành một sự kiện thị giác có tính tác động trực tiếp.
+  priority:
+    usefulness: extreme
+    confidence: high
+  reusable: true
+  notes: Quy luật cốt lõi trong truyện tranh kỳ ảo/huyền huyễn để thể hiện việc mất đi sức mạnh, mất đi vũ khí, hoặc các kết
+    nối linh hồn bị đứt gãy.
+  origin:
+    source_model: Gemini
+    cluster: 2
+    layer: adaptation_rules
+- rule_id: rule005
+  rule_name: Kỹ thuật Thiết kế 'Cắt cảnh Bách khoa toàn thư' (Encyclopedia Cutscene Overlay) cho Đoạn văn Thiết lập cài đặt
+  observed_from:
+    panel_ids:
+    - m001_p010
+    beat_ids:
+    - b006
+    source_segment_ids:
+    - n001_s008
+  input_condition:
+    prose_type:
+    - exposition
+    - description
+    scene_condition:
+      location_type: Khái niệm chung vĩ mô
+      character_count: 0
+      emotional_intensity: low
+      conflict_level: low
+      pacing_needed: slow
+    character_condition:
+      emotion: ''
+      relationship_dynamic: ''
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: false
+      has_environment_description: true
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - exposition
+    camera_strategy:
+      first_panel: Góc máy phẳng (Flat/Two-dimensional view) trải đều toàn bộ diện tích trang truyện dọc, loại bỏ hoàn toàn
+        bối cảnh nhân vật hiện tại để tạo không gian tri thức biệt lập.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: ''
+      pose: ''
+      gaze: ''
+      body_language: ''
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: false
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: exposition
+      camera: eye_level_flat
+      content: Sử dụng phông nền giả chất liệu cổ kính (giấy da dê loang mờ, minh văn cổ, đại sảnh tri thức) vẽ đè lên các
+        bản phác thảo hình họa chi tiết, tả thực về các khái niệm vừa được nhắc đến.
+      dialogue_usage: Sử dụng các bong bóng thoại hình ngôi sao hoặc có viền gai nhọn kéo dài (shout/burst bubble) để khẳng
+        định đây là chân lý khách quan tuyệt đối của quy luật thế giới quan.
+      purpose: Gia tăng tính trực quan sinh động cho hệ thống sức mạnh, biến đoạn text đặc chữ thành một trang thiết kế đồ
+        họa mãn nhãn.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật tối ưu cho tất cả các bộ truyện hệ thống, tiên hiệp có phân đoạn giải thích thuộc tính kỹ năng, chủng loại
+    quái vật hoặc vật phẩm huyền thoại.
+  origin:
+    source_model: Gemini
+    cluster: 3
+    layer: adaptation_rules
+- rule_id: rule006
+  rule_name: Đặc tả Đỉnh điểm Cao trào Nội tâm bằng Góc máy 'Đại Cận Cảnh Dã Tâm' (Ambitious Smirk Macro Shot)
+  observed_from:
+    panel_ids:
+    - m001_p012
+    beat_ids:
+    - b007
+    source_segment_ids:
+    - n001_s010
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Bối cảnh tối giản hóa tâm lý
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Chí khí bùng nổ, kiêu hùng bất khuất, lấy lại sự tự tin tuyệt đối sau thất bại/mất mát
+      relationship_dynamic: Độc hành ngạo nghễ
+      hidden_intent: Xác lập dã tâm nghịch thiên cải mệnh
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - reaction
+    - reveal
+    camera_strategy:
+      first_panel: Đại cận cảnh khuôn mặt (Big Close-up / high Close-up) góc máy ngang tầm mắt chính diện diện đối diện, cắt
+        chặt từ cằm đến sát đỉnh đầu để biểu cảm gương mặt nuốt trọn điểm nhìn của độc giả.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Đôi mắt ma tính mở to sắc sảo nhìn thẳng trực diện như áp bức người xem, khuôn miệng nhếch mỉm cười đầy
+        ngạo nghễ, tự tin tột độ, không có một nét lo âu.
+      pose: Giữ thế đứng thẳng kiêu hãnh (ngạo cốt).
+      gaze: Nhìn thẳng phá vỡ bức tường thứ tư (Breaking the fourth wall) đâm thẳng vào mắt độc giả.
+      body_language: Tĩnh lặng hoàn toàn, dồn toàn bộ động lực vào cơ mặt (mắt và nụ cười).
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: false
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: reaction
+      camera: extreme_close_up_frontal
+      content: Chân dung phóng đại khuôn mặt thiếu niên đang cười nhếch mép tà dị đầy dã tâm ngạo cốt trên phông nền bóng
+        tối đổ màu tương phản rực cháy (đỏ, tím, vàng).
+      dialogue_usage: Bẻ các câu văn trần thuật dài thành câu hỏi tu từ ngắn gọn, đanh thép phân bổ đối xứng ôm sát khuôn
+        mặt.
+      purpose: Tạo cú hích cảm xúc cực đại (Hype moment), khẳng định khí chất vương giả ma đầu vô song, kích thích sự phấn
+        khích tột độ của người đọc trước khi lật trang.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vàng kinh điển bậc nhất để xây dựng hình tượng nhân vật chính thuộc dòng Ma đạo (Anti-hero/Villain protagonist)
+    phản cốt, mạnh mẽ và thâm sâu.
+  origin:
+    source_model: Gemini
+    cluster: 3
+    layer: adaptation_rules
+- rule_id: rule007
+  rule_name: Kỹ thuật 'Cung điện Ký ức Đồ họa cực đoan' (Abstract Mind-Palace Inventory Page)
+  observed_from:
+    panel_ids:
+    - m001_p013
+    beat_ids:
+    - b008
+    source_segment_ids:
+    - n001_s011
+  input_condition:
+    prose_type:
+    - inner_thought
+    - exposition
+    scene_condition:
+      location_type: Không gian tư duy / Khái niệm trừu tượng
+      character_count: 1
+      emotional_intensity: medium
+      conflict_level: low
+      pacing_needed: slow
+    character_condition:
+      emotion: Lý trí liệt kê lợi thế thông tin, tính toán đại cục tương lai
+      relationship_dynamic: ''
+      hidden_intent: Lập kế hoạch độc chiếm tài nguyên tương lai
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - establishing_shot
+    - exposition
+    camera_strategy:
+      first_panel: Viễn cảnh góc cao (high Wide High Angle), sử dụng khung dọc kéo dài không biên giới để tối ưu hóa trải
+        nghiệm cuộn (infinite scroll format).
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn bỏ hoàn toàn ngũ quan để biểu thị trạng thái linh hồn/tâm thức.
+      pose: Vẽ nhân vật dưới dạng bóng ma tương phản đơn sắc (Full Silhouette) trắng tinh khiết trên nền đen (hoặc ngược lại)
+        đang bước đi cô độc.
+      gaze: ''
+      body_language: Khoan thai, thong dong thể hiện sự tự tin làm chủ tình thế.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: false
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: establishing_shot
+      camera: extreme_wide_vertical
+      content: Phông nền đen tuyền sâu thẳm. Phía trên thả các item báu vật biểu tượng phát sáng lơ lửng (rương cổ, ngọc quý).
+        Phía dưới là bóng cắt silhouette trắng của nhân vật bước đi.
+      dialogue_usage: Băm nhỏ đoạn văn liệt kê thành các cụm danh từ ngắn, thả dọc theo quỹ đạo rơi của mắt đọc từ trên xuống
+        dưới.
+      purpose: Biến một đoạn độc thoại nội tâm nhồi nhét thông tin (info-dump) khô khan thành một trang nghệ thuật đồ họa
+        giàu tính ẩn dụ, tăng chiều sâu trí tuệ cho tác phẩm.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật vàng để xử lý các phân đoạn nhân vật hệ thống/trọng sinh nhớ lại cốt truyện tương lai, liệt kê bản đồ phó
+    bản hoặc tính toán các bước đi chiến lược.
+  origin:
+    source_model: Gemini
+    cluster: 4
+    layer: adaptation_rules
+- rule_id: rule008
+  rule_name: Kỹ thuật Kích hố Thị giác bằng Góc máy 'Tượng Đài Cơ Bắp Quay Lưng' (Muscular Back Silhouette Impact Shot)
+  observed_from:
+    panel_ids:
+    - m001_p014
+    beat_ids:
+    - b009
+    source_segment_ids:
+    - n001_s012
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Không gian bùng nổ khí thế ý chí
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Bùng nổ sát khí ma tính, khẳng định sức mạnh thực chiến và dã tâm bá chủ kiên định
+      relationship_dynamic: Kiêu hùng độc tôn
+      hidden_intent: Tuyên chiến với định mệnh thiên hạ
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    - reveal
+    camera_strategy:
+      first_panel: Trung cảnh góc thấp từ sau lưng (Rear Low Angle Medium Shot), khóa chặt tiêu điểm vào phần từ thắt lưng
+        lên đến đỉnh đầu nhân vật, đẩy nhân vật chắn chính diện tâm khung hình.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Không cho thấy mặt để gia tăng độ ngầu và tính uy hiếp thần bí.
+      pose: Cởi trần nửa thân trên, gồng cứng toàn bộ hệ thống cơ vai, cơ lưng xô (Latissimus dorsi) tạo thành hình khối chữ
+        V vĩ ngạn. Hai tay buông thõng gồng cơ tay.
+      gaze: Nhìn thẳng về phía bão tố/ma khí phía trước.
+      body_language: Tóc dài hoang dại bị thổi bay hất ngang hoàn toàn sang một bên, tạo động thái chuyển động dữ dội (Dynamic
+        movement) cho một tư thế đứng tĩnh.
+    dialogue_strategy:
+      keep_original: true
+      shorten: false
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: false
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: rear_low_angle_medium
+      content: Đại cảnh đặc tả tấm lưng trần cơ bắp gồng thắt nổi khối sắc nét của nhân vật Ma đầu, tóc bay cuồng bạo trên
+        phông nền các vệt quét cọ thư pháp khói mực đen trắng cuồn cuộn dữ dội.
+      dialogue_usage: Ốp duy nhất 1 câu thoại khẳng định sức mạnh thực chiến kiếp trước vào bong bóng viền gai nhọn cực lớn
+        ở góc đối diện hướng tóc bay để cân bằng bố cục.
+      purpose: Tạo ra một khung hình chấn động thị giác tuyệt đối (Hype/Impact panel), đóng đinh hình tượng nhân vật chính
+        là một kẻ mạnh mẽ, tàn bạo, có chiều sâu thực chiến kinh hoàng, kích thích độc giả khao khát đọc chương tiếp theo.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật tối thượng để kết thúc các chương mở đầu (Prologue) hoặc kết thúc một trận chiến sinh tử, nhằm tôn vinh
+    trọn vẹn phong thái kiêu hùng bá khí của các nhân vật nam chính dòng cường giả ma đạo.
+  origin:
+    source_model: Gemini
+    cluster: 4
+    layer: adaptation_rules
+- rule_id: rule009
+  rule_name: Kỹ thuật 'Tương phản Sinh-Vật học' (Biological Contrast Matrix) thể hiện điểm nghẽn Tu vi
+  observed_from:
+    panel_ids:
+    - m001_p017
+    beat_ids:
+    - b011
+    source_segment_ids:
+    - n001_s015
+  input_condition:
+    prose_type:
+    - exposition
+    - conflict
+    scene_condition:
+      location_type: Nội quan ẩn dụ cơ thể
+      character_count: 1
+      emotional_intensity: medium
+      conflict_level: high
+      pacing_needed: normal
+    character_condition:
+      emotion: Nhìn nhận sự bất lực yếu ớt vật lý của phàm nhân, không khiếu chưa mở
+      relationship_dynamic: ''
+      hidden_intent: Khao khát thức tỉnh năng lượng bản thể
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - closeup
+    camera_strategy:
+      first_panel: Cận cảnh chính diện góc nhìn ngang tầm mắt (Close-up frontal view), khóa chặt bố cục từ thắt lưng lên cổ
+        thân người, đặt đối xứng rõ ràng ở trục trung tâm.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn mặt (Off-screen head) để tập trung 100% thị giác vào thân thể.
+      pose: Đứng sừng sững phơi bày lồng ngực trần dạng giải phẫu nội quan sơ đồ.
+      gaze: ''
+      body_language: Tĩnh lặng hoàn toàn gồng nhẹ cơ bụng.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: false
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: close_up_frontal_anatomy
+      content: Sơ đồ giải phẫu lồng ngực trần màu tối, làm nổi bật hệ thống cơ tim, mạch máu phát hào quang đỏ cam chằng chịt
+        rực sáng bên trong, chừa vùng đan điền tối đen mờ ảo biểu thị điểm nghẽn.
+      dialogue_usage: Sử dụng duy nhất 1 câu khẳng định thực trạng không khiếu chưa mở trong bong bóng viền gai lớn góc đáy.
+      purpose: Biến một câu trần thuật khô khan về cấp độ tu vi thành một hình tượng sinh học có chiều sâu ma mị và sức uy
+        hiếp thị giác cao.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Rất hiệu quả cho các phân đoạn đặc tả kinh mạch bị đứt gãy, trúng độc sâu bên trong nội tạng, hoặc khoảnh khắc đột
+    phá xem xét không khiếu của dòng tiên hiệp.
+  origin:
+    source_model: Gemini
+    cluster: 5
+    layer: adaptation_rules
+- rule_id: rule010
+  rule_name: Kỹ thuật 'Kích hố Hiểm nguy Tương phản Đồ họa cực đoan' (High-Contrast Metaphorical Splatter Shot)
+  observed_from:
+    panel_ids:
+    - m001_p018
+    beat_ids:
+    - b012
+    source_segment_ids:
+    - n001_s016
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Không gian ý chí ẩn dụ nguy hiểm dã thú
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Thực dụng tối đa, chấp nhận nguy nan hiện tại để ẩn nhẫn đưa ra mưu kế mượn lực ngoại vật
+      relationship_dynamic: Đối lập gay gắt giữa phàm nhân và mối đe dọa sinh tồn tự nhiên
+      hidden_intent: Lợi dụng cấu trúc thế lực gia tộc làm bàn đạp
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    camera_strategy:
+      first_panel: Viễn cảnh góc thấp toàn thân (Low angle full body shot), đẩy bố cục dọc kéo dài tối đa, sử dụng mảng tương
+        phản nhị phân gắt Đen - Trắng để bóp nghẹt không gian.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn bỏ toàn bộ ngũ quan dưới dạng khối bóng đen đặc sắc lẹm (Full Black Silhouette).
+      pose: Đứng sừng sững nghiêng người quay lưng xéo kiêu hãnh bộc lộ ma tính, mái tóc dày dài bị thổi hất văng bão bùng
+        sang góc phải.
+      gaze: ''
+      body_language: Giữ dáng đứng bất động tĩnh lặng hoàn toàn, tương phản với ngọn bão gió tóc bay cuồng loạn.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: low_angle_full_body_silhouette
+      content: Bóng đen toàn thân nhân vật bên phải tóc bay cuồng bạo, đan điền bùng lên điểm sáng trắng rực rỡ nứt nẻ tia
+        sét. Bên trái vẽ một con dã thú hung tợn khổng lồ (heo rừng nanh dài) lao đến bằng nét cọ thư pháp thô rách loang
+        lổ mực trắng trên phông nền đen đặc.
+      dialogue_usage: Băm nhỏ quyết sách thành 3 bubble viền gai lớn bao bọc chéo hai góc trang để ép chặt luồng đọc chạy
+        qua tâm điểm đốm sáng trắng.
+      purpose: Tạo ra một cao trào thị giác (Hype moment) đỉnh điểm bộc lộ tư duy ma đầu thực dụng khốc liệt, khép lại chương
+        dẫn nhập Prologue một cách đầy ám ảnh và lôi cuốn.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Đây là quy luật chuyển thể rất hiệu quả của các studio lớn nhằm biến những dòng suy tính chiến lược bất động của
+    truyện chữ thành những cuộc chạm trán ý chí bạo liệt đồ họa trên trang mạn họa.
+  origin:
+    source_model: Gemini
+    cluster: 5
+    layer: adaptation_rules
+- rule_id: rule011
+  rule_name: Kỹ thuật 'Vật lý hóa Ẩn dụ Không gian' (Foreground Metaphorical Framing Shot) thể hiện sự Ẩn nhẫn
+  observed_from:
+    panel_ids:
+    - m001_p021
+    beat_ids:
+    - b013
+    source_segment_ids:
+    - n001_s018
+    - n001_s019
+  input_condition:
+    prose_type:
+    - inner_thought
+    - description
+    scene_condition:
+      location_type: Không gian phòng tu luyện / Nội sảnh gian
+      character_count: 1
+      emotional_intensity: high
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Chấp nhận ẩn nhẫn kìm hãm tự do trong môi trường tù túng để tích lũy thực lực bảo hộ
+      relationship_dynamic: Đối lập mưu lược với thế lực thế tộc bao quanh
+      hidden_intent: Mượn lực tài nguyên ngoại vật ngắn hạn
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Góc nhìn xuyên qua vật thể chắn tiền cảnh (Shooting through foreground blocking structure), đặt các thanh
+        gióng dọc to màu đen đặc của lồng giam/song sắt nhà tù đập sát ống kính camera để chia cắt khung hình.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn mờ ngũ quan dưới bóng tối che phủ của mái tóc rũ nghiêng.
+      pose: Ngồi xếp bằng thiền định khoanh chân đối xứng rõ ràng (Tư thế kiên định tĩnh lặng).
+      gaze: Nhìn xuống đan điền tự quan nội quán cơ thể.
+      body_language: Hai tay buông thõng trên đùi thủ thế thu nạp linh khí hộ thể rực sáng.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: true
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: atmosphere_insert
+      camera: eye_level_foreground_framed
+      content: Vẽ các thanh dọc của gióng chuồng/lồng giam đen đặc chắn tiền cảnh; phía sau nhân vật chính đang ngồi thiền
+        định bộc phát luồng xoáy hào quang linh khí xanh trắng rực rỡ ở đan điền giữa màn đêm.
+      dialogue_usage: Ốp câu thoại khẳng định thực sách mưu lược 'chôn chân chờ thời' đè lên vị trí trung tâm song sắt.
+      purpose: Cụ thể hóa danh từ ẩn dụ văn học trần trụi ('nhà giam/lồng giam') thành một kết cấu đồ họa ba chiều có sức
+        nặng giam cầm và tính ẩn nhẫn cao độ đập vào thị giác độc giả.
+  priority:
+    usefulness: high
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vô cùng sáng tạo để xử lý các đoạn nhân vật chính dòng ẩn nhẫn, giả heo ăn hổ (hidden boss) chấp nhận nương
+    nhờ một gia tộc nhỏ yếu hoặc chịu bế quan tu luyện chờ ngày báo thù.
+  origin:
+    source_model: Gemini
+    cluster: 6
+    layer: adaptation_rules
+- rule_id: rule012
+  rule_name: Đại cảnh Kết chương tối giản bằng 'Khoảng Trống Âm Bộ Hành' (Negative Space Minimalist Ending Spread)
+  observed_from:
+    panel_ids:
+    - m001_p022
+    beat_ids:
+    - b014
+    source_segment_ids:
+    - n001_s019
+    - n001_s020
+  input_condition:
+    prose_type:
+    - inner_thought
+    - transition
+    scene_condition:
+      location_type: Địa hình hoang dã vĩ mô / Rừng núi ngọn núi
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Kiên định độc hành, hướng tầm nhìn chiến lược về tương lai gần sát nút biến cố lớn
+      relationship_dynamic: Cô độc một mình đối diện sự rộng lớn bao la của thế giới hoang vu
+      hidden_intent: Khởi động hành trình thăng tiến nghịch thiên cải mệnh
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - establishing_shot
+    - reveal
+    camera_strategy:
+      first_panel: Cực viễn cảnh góc ngang (high wide profile eye level shot), sử dụng bố cục khung dọc dọc kéo dài mở biên,
+        tối ưu hóa không gian âm trống rộng.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn bỏ hoàn toàn ngũ quan dưới dạng khối cắt bóng đen sắc lẹm toàn thân (Full Body Silhouette).
+      pose: Đang sải bước chân đi bộ hành vững chãi nghiêng người hướng sang bên phải (Hướng chuyển động lịch sử tiến lên).
+      gaze: Nhìn thẳng băng về đại lộ tương lai khuất góc phải.
+      body_language: Tà áo và mái tóc dài bay nhẹ bộc lộ động thái cất bước dứt khoát cô độc.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: establishing_shot
+      camera: extreme_wide_profile_silhouette
+      content: Đại cảnh chuyển sắc trắng xám tỏa sáng nhạt ở trung tâm. Biên cạnh mọc vệt cây khô gầy guộc nét cọ thủy mặc
+        mảnh rách rưới. Chính giữa bóng đen nhỏ bé của nhân vật đơn độc cất bước đi bộ hành sang phải.
+      dialogue_usage: Trải dọc 3 câu thoại móc xích có dấu ba chấm (...) kết thúc rơi tự do dọc trang vẽ để kích thích điểm
+        treo cảm xúc (Cliffhanger).
+      purpose: Tạo ra một khoảng trống thị giác bao la sử thi (Grand minimalist finale), cô lập nhân vật nhỏ bé để tôn vinh
+        ý chí cô độc kiên định độc hành ma đạo, đẩy sự tò mò hưng phấn của độc giả lên mức cực đại trước khi lật trang sang
+        chương mới.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vàng bắt buộc phải có để kết thúc Chương mở đầu (Prologue) hoặc kết hồi một đại phân đoạn (Arc finale) của
+    dòng truyện kiếm hiệp/tiên hiệp trường thiên, định hình phong thái sử thi cho tác phẩm.
+  origin:
+    source_model: Gemini
+    cluster: 6
+    layer: adaptation_rules
+- rule_id: rule013
+  rule_name: Kỹ thuật Phân Tách Tầng Khung Hình Hình Lục (Multi-Tier Suspense Entry Setup) khi Giới thiệu Nhân vật
+  observed_from:
+    panel_ids:
+    - m001_p024
+    - m001_p025
+    - m001_p026
+    beat_ids:
+    - b016
+    source_segment_ids:
+    - n001_s022
+  input_condition:
+    prose_type:
+    - action
+    - dialogue
+    scene_condition:
+      location_type: Cửa gian phòng / Lối ra vào phòng kín
+      character_count: 2
+      emotional_intensity: medium
+      conflict_level: low
+      pacing_needed: normal
+    character_condition:
+      emotion: Bất ngờ bước vào phòng lên tiếng hỏi han cắt ngang không gian
+      relationship_dynamic: Sự xuất hiện đột ngột của một nhân vật cốt lõi có quan hệ gần gũi
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: true
+      has_action: true
+      has_inner_thought: false
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 3
+      typical: 3
+    recommended_panel_roles:
+    - transition
+    - character_intro
+    - dialogue
+    camera_strategy:
+      first_panel: Cận cảnh hẹp vào cánh cửa (Detail/Close up shot), bắt trọn khoảnh khắc bản lề dịch chuyển khe cửa hé mở
+        vệt sáng, phối hợp SFX âm thanh viết tay đè ngang để kích thích tai đọc.
+      second_panel: Cận cảnh gương mặt (Close up frontal view) thò đầu qua khe cửa của nhân vật mới để bắt trọn diện mạo biểu
+        cảm ngơ ngác ban đầu.
+      third_panel: Trung cảnh nửa thân đứng trong sảnh (Medium shot), bộc lộ rõ tư thế hành động hình thể, đai lưng thắt quấn
+        và cử chỉ giơ tay phân trần nói lớn câu hỏi.
+    character_strategy:
+      expression: Đôi mắt mở to, đầu mày nhíu lo lắng, nét mặt rụt rè yếu thế rõ rệt, quấn băng quấn tay bám sát tạo hình.
+      pose: Thò đầu nhẹ -> Bước hẳn đứng sừng sững nghiêng góc khép nép giơ tay phân trần phân định.
+      gaze: Nhìn chằm chằm chéo góc thẳng hướng vào vùng tối nơi nhân vật chính đứng khuất bóng.
+      body_language: Cử chỉ tay giơ mở ngón hướng chéo ra trước đầy khẩu ngữ tự nhiên phân trần đối thoại.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: transition
+      camera: close_up_door
+      content: Bản lề vách cửa gỗ hé mở vệt hào quang vàng ấm, SFX 'CREEEEAK—' chèn dọc rách rưới vách.
+      dialogue_usage: Giữ im lặng hoàn toàn phần thoại chữ, nhường chỗ âm thanh tiếng động.
+      purpose: Báo hiệu chấn động không gian cắt ngang dòng tâm lý suy tư cũ.
+    - panel_role: character_intro
+      camera: close_up_face
+      content: Thiếu niên diện mạo giống main thò đầu ngơ ngác, tay quấn băng vải bám thanh cửa sổ gỗ.
+      dialogue_usage: 'Thả câu thoại gọi to ngắn gọn đanh thép ở đáy khung: ''Ca ca!''.'
+      purpose: Định vị trực quan chân dung nhân vật mới xuất hiện.
+    - panel_role: dialogue
+      camera: medium_shot_body
+      content: Nhân vật áo tím đứng trong sảnh giơ tay phân trần lo lắng nhìn về khoảng tối.
+      dialogue_usage: Sửa văn xuôi thành câu thoại khẩu ngữ gia đình tự nhiên đặt khối tròn lớn trên đỉnh đầu.
+      purpose: Phát triển mạch lời thoại giao tiếp thực tế.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật tiêu chuẩn, bài bản của mạn họa để giới thiệu một nhân vật mới đẩy cửa bước vào phòng một cách đầy nhịp
+    điệu kịch tính, scannable cao.
+  origin:
+    source_model: Gemini
+    cluster: 7
+    layer: adaptation_rules
+- rule_id: rule014
+  rule_name: Kỹ thuật Đại Cảnh Bản Đồ Ánh Sáng Đối Cực (Asymmetric Light-Contrast Panoramic Spread) khép chương
+  observed_from:
+    panel_ids:
+    - m001_p027
+    beat_ids:
+    - b017
+    source_segment_ids:
+    - n001_s023
+  input_condition:
+    prose_type:
+    - description
+    - inner_thought
+    scene_condition:
+      location_type: Toàn cảnh nội thất sảnh phòng có kết cấu kiến trúc chia cắt vách bình phong
+      character_count: 2
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Vẻ phức tạp sâu thẳm vô biên nội tâm, xa cách trầm mặc sử thi giữa hai bản thể anh em ruột
+      relationship_dynamic: Sự phân tranh đối lập ngầm sâu sắc về lý tưởng đường lối tương lai ngắn hạn/dài hạn
+      hidden_intent: Sự thấu suốt đại cục của lão quái đối mặt sự vô tri phàm tục của đứa em trai
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - establishing_shot
+    camera_strategy:
+      first_panel: Vĩ viễn cảnh bao quát góc cao dài (Panoramic Vertical Long Shot), kéo giãn tối đa tiêu cự không gian để
+        bó nhỏ hai thực thể nhân vật cách xa vạn dặm chéo góc.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Nhân vật chính khuất mờ khuất bóng hoàn toàn dưới bóng u tối mờ đen; Nhân vật phụ ngẩng cao đầu đăm chiêu
+        chắp tay nép mình cung kính dựa dẫm.
+      pose: Một người đứng sừng sững sượt nghiêng bên ô cửa mưa xanh lạnh ở trên; một người đứng khép nép chắp tay sảnh gỗ
+        vàng ấm góc dưới sảnh.
+      gaze: Ánh mắt hai nhân vật bắn chéo tia chéo góc hướng xuyên qua nhau qua vách tâm điểm trung tâm phòng.
+      body_language: Giữ tư thế tĩnh lặng tuyệt đối (Trạng thái đóng băng thời gian đóng kết đoạn), dải rèm lụa mỏng mờ uốn
+        lượn uốn bay bổng gợn sóng nghệ thuật tạo động thái động nhẹ tinh tế.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: establishing_shot
+      camera: extreme_wide_panoramic_vertical
+      content: Toàn cảnh phòng gỗ chia đôi không gian bởi cổng vòm tròn khổng lồ (Moon gate) rủ rèm lụa mỏng bay mờ ảo. Góc
+        trên Phương Nguyên đứng ô cửa sổ mưa rơi xiên sắc xanh dương lạnh; Góc dưới Phương Zheng khép nép chắp tay sảnh ấm
+        vàng.
+      dialogue_usage: Lược bỏ hoàn toàn thoại chữ giải thích kể dông dài của văn xuôi, để hình ảnh nghệ thuật tự show cảm
+        xúc (Show, Don't Tell).
+      purpose: Tạo ra một điểm nhấn thị giác khung hình chốt hạ chương truyện (Masterpiece ending spread format), visual hóa
+        trọn vẹn cụm từ 'vẻ phức tạp hiện lên trên mặt' thành một ranh giới ánh sáng đối cực ẩn dụ sâu sắc cho định mệnh rạn
+        nứt vĩnh viễn của hai anh em, kích nổ cao trào thẩm mỹ khiến độc giả hưng phấn tột cùng kết thúc chương một.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật thiết kế đồ họa rất hiệu quả bậc nhất của webtoon chuyên nghiệp để khép lại một chương truyện mang sắc thái
+    triết lý sử thi, tạo khoảng lặng vô biên ám ảnh tâm trí người xem đọc lật trang tiếp theo.
+  origin:
+    source_model: Gemini
+    cluster: 7
+    layer: adaptation_rules
+- rule_id: rule015
+  rule_name: Kỹ thuật Đặc tả Phản ứng bằng Góc máy 'Đại Cận Cảnh Toàn Nhãn' (Macro Single-Eye Focus Reaction Shot)
+  observed_from:
+    panel_ids:
+    - m001_p028
+    beat_ids:
+    - b018
+    source_segment_ids:
+    - n001_s024
+  input_condition:
+    prose_type:
+    - inner_thought
+    - reaction
+    scene_condition:
+      location_type: Gian phòng tối giản hóa phản ứng
+      character_count: 1
+      emotional_intensity: high
+      conflict_level: medium
+      pacing_needed: fast
+    character_condition:
+      emotion: Lạnh lùng thu liễm cảm xúc, tập trung cao độ đánh giá biến cố/nhân vật xuất hiện bất ngờ
+      relationship_dynamic: Sự chuyển dịch tâm lý đề phòng ranh giới
+      hidden_intent: Ẩn giấu tâm cơ nội tâm sâu thẳm
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - closeup
+    - reaction
+    camera_strategy:
+      first_panel: Đại cận cảnh cực hẹp một ô mắt (high Close-up Single Eye Macro Shot) cắt khung ngang kín, đẩy trục mắt
+        sát diện diện ống kính để nuốt trọn điểm nhìn.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Con ngươi mở to sắc lẹm, lòng tử hẹp như dao nhọn lạnh lùng, cơ mi hạ nhẹ đè khối, không gợn cảm xúc.
+      pose: Đầu bất động hoàn toàn, chỉ có nhãn cầu dịch chuyển liếc mạnh sang hướng góc có tác nhân.
+      gaze: Liếc bắn tia sắc lẹm cắt ngang màn hình.
+      body_language: Ẩn hoàn toàn thân người, dồn 100% động năng uy hiếp vào thần hồn ánh mắt.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: false
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: macro_single_eye_frontal
+      content: Đại cận cảnh ngang hẹp đặc tả ô mắt liếc sắc sảo ma tính của nhân vật trên phông nền khối bóng đổ hốc mắt đen
+        sẫm kịch tính, chèn chữ SFX hành động liếc sát mi dưới.
+      dialogue_usage: Nén câu thoại suy nghĩ thành một cụm danh từ tuyên cáo đanh thép duy nhất ghim trong bubble viền gai
+        nhọn nhỏ ở đỉnh.
+      purpose: Tạo ra một cú sốc áp lực thị giác ngắn (Visual sting panel), lột tả trực diện thần hồn lão luyện, thâm sâu
+        lạnh lùng của nhân vật phản anh hùng khi lập tức ẩn tàng tâm cơ đón nhận ngoại vật.
+  priority:
+    usefulness: high
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vàng vô cùng đắt giá của mạn họa ma đạo, gián điệp để đặc tả khoảnh khắc nhân vật ngộ ra âm mưu, liếc mắt
+    nhận diện địch thủ, hoặc thu hồi cảm xúc giả heo ăn hổ.
+  origin:
+    source_model: Gemini
+    cluster: 8
+    layer: adaptation_rules
+- rule_id: rule016
+  rule_name: Quy luật Hán Việt hóa Từ ngữ Xưng hô Gia tộc (Cultural Terminology Polishing Rule)
+  observed_from:
+    panel_ids:
+    - m001_p029
+    beat_ids:
+    - b019
+    source_segment_ids:
+    - n001_s025
+  input_condition:
+    prose_type:
+    - dialogue
+    scene_condition:
+      location_type: Bối cảnh thế gia cổ trang / Gia tộc tu tiên
+      character_count: 2
+      emotional_intensity: low
+      conflict_level: low
+      pacing_needed: normal
+    character_condition:
+      emotion: Thật thà giao tiếp quy chuẩn thế tục
+      relationship_dynamic: Quan hệ thân tộc thuộc cấu trúc gia tộc thế gia đại môn
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: true
+      has_action: false
+      has_inner_thought: false
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 2
+      typical: 1
+    recommended_panel_roles:
+    - dialogue
+    camera_strategy:
+      first_panel: Trung cảnh dọc nửa thân người (Medium shot), bộc lộ tư thế hình thể cúi đầu khép nép để đồng bộ nét thoại.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Nhíu mày rụt rè, ánh mắt nhìn lảng ái ngại phục tùng.
+      pose: Dáng đứng khom vai hơi nghiêng, giơ bàn tay mở ngón phân trần trước ngực đầy khẩu ngữ.
+      gaze: Nhìn chéo hướng xuống đất.
+      body_language: Cơ thể tĩnh nhưng khum khép nép lột tả động tác chiêu bài tự ti bẩm sinh.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: false
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: true
+      show_emotion_delta: false
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: dialogue
+      camera: medium_three_quarter_frontal
+      content: Nhân vật đứng nghiêng người khép nép giơ tay phân trần trên nền vách cửa phòng sẫm cổ kính.
+      dialogue_usage: Bẻ câu nói dài thành các bước bubble bo tròn nhỏ. Tiến hành nâng cấp từ xưng hô phàm tục văn xuôi (cậu
+        mợ) thành cụm danh từ Hán Việt cổ phong cổ kính trang trọng (Cứu phụ và Cứu mẫu).
+      purpose: Gia tăng tính đồng bộ không khí cổ phục tiên hiệp thế gia cho lời thoại mạn họa, giúp câu chữ trở nên sang
+        trọng mượt mà hơn.
+  priority:
+    usefulness: high
+    confidence: high
+    reusable: true
+  notes: Quy luật bắt buộc phải áp dụng khi tinh chỉnh dịch thuật lời thoại cho toàn bộ các dòng truyện mạn họa có bối cảnh
+    Trung Hoa cổ đại, tiên hiệp thế gia tộc để giữ vững phong vị văn hóa cốt lõi.
+  origin:
+    source_model: Gemini
+    cluster: 8
+    layer: adaptation_rules
+- rule_id: rule017
+  rule_name: Kỹ thuật 'Tiêu điểm Kiến hôi Ẩn dụ' (Symbolic Spotlight Insect Matrix) lột tả nỗi Tự ti
+  observed_from:
+    panel_ids:
+    - m001_p031
+    - m001_p032
+    beat_ids:
+    - b021
+    source_segment_ids:
+    - n001_s025
+  input_condition:
+    prose_type:
+    - inner_thought
+    - description
+    scene_condition:
+      location_type: Không gian bóng tối nội tâm / Trừu tượng hóa tâm lý
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Tự ti tột độ, cảm thấy bản thân hèn mọn, bất lực vô dụng như rác rưởi kiến hôi trước hào quang kẻ khác
+      relationship_dynamic: Sự sụp đổ giá trị cái tôi
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 2
+      typical: 2
+    recommended_panel_roles:
+    - atmosphere_insert
+    - impact_shot
+    camera_strategy:
+      first_panel: Toàn thân góc ngang tầm mắt (Full body shot), đặt nhân vật đứng cô độc dưới một vòng tròn đèn rọi spotlight
+        từ trên hất xuống giữa nền đen đặc bao quanh.
+      second_panel: Góc rộng hất từ trên cao xuống mặt sàn (High angle view), dịch chuyển nhân vật ra trung cảnh phía sau
+        ngồi thu mình bó gối; nhường tiêu điểm tiền cảnh đại cận rọi đèn rực vào một con côn trùng nhỏ cụ thể (con kiến hôi)
+        đang bò đơn độc.
+    character_strategy:
+      expression: U sầu cụp mi mắt, giấu kín ngũ quan sau lớp lọn tóc buông xõa rủ.
+      pose: Từ dáng đứng buông thõng vươn bàn tay ngửa bất lực sang tư thế ngồi khoanh chân bó gối kéo sát ngực phòng thủ
+        phòng vệ (Fetal position).
+      gaze: Nhìn chằm chằm găm thẳng vào con kiến dưới sàn mặt đất.
+      body_language: Thu người co rụt rụt rè thể hiện sự tổn thương tâm lý nặng nề.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: true
+    pacing_strategy:
+      add_silent_panel: true
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: atmosphere_insert
+      camera: eye_level_spotlight_full_body
+      content: Nhân vật đứng giơ tay ngửa vô vọng dưới luồng sáng rọi elip cô lập giữa màn đêm vô tận.
+      dialogue_usage: Giữ im lặng hoàn toàn không chữ thoại để tạo khoảng lặng dãn cảm xúc u uất.
+      purpose: Thiết lập không gian cô tịch tinh thần.
+    - panel_role: impact_shot
+      camera: high_angle_spotlight_macro_insect
+      content: Con kiến nhỏ bò cô độc dưới đèn rọi tiền cảnh; phía sau nhân vật ngồi thu mình bó gối tĩnh lặng trong bóng
+        ranh giới tối tăm nhìn xuống.
+      dialogue_usage: 'Ốp duy nhất 1 hộp trần thuật vuông chứa câu văn so sánh ẩn dụ: ''Hắn cảm thấy mình chỉ bằng một con
+        kiến hôi...'' đè bên góc.'
+      purpose: Biến đổi một từ ngữ so sánh văn học trừu tượng thành một hệ thống hình ảnh biểu tượng đồ họa có sức nặng ám
+        ảnh, chạm sâu vào tâm lý người đọc.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+  reusable: true
+  notes: Quy luật vàng rất hiệu quả của dòng webtoon mạn họa tâm lý chiều sâu để cụ thể hóa các trạng thái mặc cảm, trầm cảm,
+    tự ti hèn mọn bế tắc của các nhân vật phản diện, nhân vật phụ thế gia.
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: adaptation_rules
+- rule_id: rule018
+  rule_name: Kỹ thuật Giấu diện Đặc tả Gáy nghiêng (Rear Three-Quarter Oblique Gloomy Cut) kết đoạn
+  observed_from:
+    panel_ids:
+    - m001_p036
+    beat_ids:
+    - b023
+    source_segment_ids:
+    - n001_s027
+  input_condition:
+    prose_type:
+    - description
+    - inner_thought
+    scene_condition:
+      location_type: Bối cảnh tối giản hóa cao trào ức chế
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Tự căm ghét bản thân (Self-loathing), bế tắc ngột ngạt tột cùng, cam chịu nhẫn nhục cúi đầu dưới áp lực
+      relationship_dynamic: Độc hành chịu đựng dồn nén
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - closeup
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Cận cảnh góc nhìn nghiêng từ sau gáy hất nhẹ góc xuống (Rear three-quarter high angle close-up shot), khóa
+        chặt bả vai và ót đầu gáy nhân vật làm trung tâm chắn khung vách đứng.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Giấu kín hoàn toàn 100% diện mạo khuôn mặt thật bằng cách rủ xõa toàn bộ hệ thống lọn tóc đen dài dày xuống
+        che khuất mặt.
+      pose: Đầu cúi gằm chúi sâu thấp xuống sát lồng ngực bế tắc, hai vai khum rụt co thắt chịu đựng.
+      gaze: Nhìn cắm thẳng xuống mảng tối đất.
+      body_language: Cơ thể bất động hoàn toàn, tà vạt tóc dài rơi rủ tự nhiên gieo nhịp điệu xuôi xuống.
+    dialogue_strategy:
+      keep_original: true
+      shorten: false
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: true
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: rear_three_quarter_high_close_up
+      content: Đặc tả bả vai và ót gáy đầu cúi gằm sâu hoắm chịu đựng của nhân vật, tóc đen xõa rủ rũ che kín mặt trên nền
+        xách khói mực lốm đốm rơi bụi, rìa đáy nuốt trọn bởi mảng tối đen đặc đại cục.
+      dialogue_usage: Ốp hộp trần thuật vuông lớn chứa câu đúc kết dồn nén 'như tảng đá đè nặng... đầu cúi càng ngày càng
+        thấp...' chìm nghỉm vào mảng tối đen đáy cùng.
+      purpose: Tạo ra một điểm chốt hạ cảm xúc dồn nén ức chế cực đại (Depressive cliffhanger format), đóng chương truyện
+        bằng một hình ảnh giấu mặt đầy ám ảnh kiềm chế, khơi gợi khao khát đọc chương tiếp theo để xem sự bùng nổ nghịch chuyển.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+  reusable: true
+  notes: Quy luật đồ họa rất hiệu quả bậc nhất của các họa sĩ manhua chuyên nghiệp để kết thúc chương truyện khi nhân vật
+    chịu bất công, u uất dồn nén đỉnh điểm, triệt tiêu diện mạo show mặt thông thường để gia tăng chiều sâu thẩm mỹ nghệ thuật
+    biểu cảm.
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: adaptation_rules
+- rule_id: rule015
+  rule_name: Kỹ thuật 'Lật mặt Song diện Đạo đức giả' (Hypocritical Silhouette Preserved-Axis Reveal Matrix)
+  observed_from:
+    panel_ids:
+    - m001_p039
+    - m001_p040
+    beat_ids:
+    - b015
+    source_segment_ids:
+    - n001_s029
+  input_condition:
+    prose_type:
+    - exposition
+    scene_condition:
+      location_type: Gian sảnh gia tộc / Không gian lột trần chân tướng bản chất
+      character_count: 2
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: normal
+    character_condition:
+      emotion: Từ nụ cười hiền dịu giả tạo bề ngoài bùng nổ biến hóa thành dã tâm ma quỷ ác độc bóc lột bên trong
+      relationship_dynamic: Sự phản bội lòng tin thế gia bóc lột tài sản di sản cô nhi
+      hidden_intent: Mưu đồ cướp đoạt sạch tài vật công khai
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 2
+      typical: 2
+    recommended_panel_roles:
+    - exposition
+    - impact_shot
+    camera_strategy:
+      first_panel: Trung cảnh góc ngang tầm mắt chính diện (Frontal eye level shot), đặc tả chân dung hiền hậu, giơ tay bao
+        dung cưu mang che chở của hai nhân vật bề trên sáng sủa chính đạo.
+      second_panel: Giữ nguyên vẹn tuyệt đối 100% tọa độ đứng và trục máy camera cũ (Preserved camera axis format), cắt dọc
+        hẹp bó chặt không gian chuyển giao.
+    character_strategy:
+      expression: Từ mắt nhắm mỉm cười hiền từ mẫu tử lột mặt nạ biến đổi thành khối bóng đen đặc sắc lẹm (Full black silhouette),
+        triệt tiêu ngũ quan mắt mũi miệng, chừa độc nhất hàm răng trắng nhọn hoắt hoác miệng cười tà ác tham tàn.
+      pose: Duy trì nguyên vẹn tư thế sải tay mở ngón từ panel trên gieo hiệu ứng đóng băng khối hình thể biến chất.
+      gaze: ''
+      body_language: Sử dụng mảng khối tương phản đen sắc cạnh rợn người biểu thị ác quỷ ăn tươi nuốt sống.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: true
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: exposition
+      camera: medium_frontal_normal
+      content: Chân dung cậu mợ đứng mỉm cười hiền từ chính trực giơ tay cưu mang trên nền sáng sủa vàng ấm.
+      dialogue_usage: Ốp câu thoại trần thuật vỏ bọc 'Dưới danh nghĩa nhận nuôi...' ở đỉnh trang.
+      purpose: Đánh lừa thị giác lòng tin ban đầu.
+    - panel_role: impact_shot
+      camera: medium_frontal_preserved_axis
+      content: Giữ nguyên trục máy đứng, hai nhân vật biến thành hai bóng quỷ đen đặc sắc lẹm mang hàm răng trắng nhọn hoắt
+        cười hoác mồm tà ác trên phông nền màu đỏ máu loang lổ khói hắc khí dữ dội bão bùng.
+      dialogue_usage: Ốp câu thoại vạch trần chân tướng tội ác 'Nhằm mục đích chiếm đoạt di sản...' viền gai nhọn lớn rực
+        sáng ngay chính giữa bụng bóng quỷ.
+      purpose: Tạo cú hích chấn động thị giác tuyệt đối, lật trần bản chất ma quỷ tham tàn bóc lột của lòng phàm tu tiên khốc
+        liệt.
+  priority:
+    usefulness: high
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vàng rất hiệu quả bậc nhất của mạn họa kinh dị phản hiệp sĩ để lột trần bộ mặt đạo đức giả của các thế lực
+    phản diện thế gia thân tộc.
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: adaptation_rules
+- rule_id: rule016
+  rule_name: Kỹ thuật 'Lồng ghép Đa tầng Bản thể Xuyên không' (Transmigrator Dual-Exposure Spectral Overlay Shot)
+  observed_from:
+    panel_ids:
+    - m001_p041
+    beat_ids:
+    - b016
+    source_segment_ids:
+    - n001_s030
+  input_condition:
+    prose_type:
+    - inner_thought
+    - exposition
+    scene_condition:
+      location_type: Thư phòng học môn / Không gian ẩn dụ tư duy xuyên không Trái Đất
+      character_count: 1
+      emotional_intensity: high
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Lạnh lùng điềm tĩnh ngụy trang tự vệ, dùng tri thức thơ ca hiện đại Trái Đất mưu sinh vượt thời đại
+      relationship_dynamic: Sự biệt lập cô độc linh hồn già dặn trong bản thể cơ thể thiếu niên trẻ tuổi
+      hidden_intent: Ngụy trang giảm bớt khả năng lộ tẩy bí mật
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - reveal
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Góc máy ngang chính diện tầm mắt diện diện diện phối cảnh dọc (Panoramic vertical eye level shot), kéo
+        dài biên độ khung hình chạy dọc dọc theo màn hình cuộn dọc webtoon.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Cậu bé tiền cảnh cơ mặt đông cứng lạnh lùng vô cảm tuyệt đối, đôi mắt đen sâu trống rỗng vô hồn mím phẳng
+        môi; Bóng ma ảo ảnh phía sau cúi đầu nhẹ đăm chiêu tri thức đeo gọng kính cận phản chiếu ánh hào quang ngọc nhạt.
+      pose: Cậu bé ngồi ngay ngắn cầm bút lông thư pháp quẹt viết chữ; Bóng ma hiện đại khổng lồ dang rộng bọc vây ôm trọn
+        bả vai từ phía sau gáy.
+      gaze: Nhìn thẳng găm xuống nét bút lông giấy trắng.
+      body_language: Sử dụng kết cấu đa tầng layer lồng ghép chập thực-ảo giữa thực thể tu tiên cổ trang và ảo ảnh hiện đại
+        đồ học.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: true
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: reveal
+      camera: vertical_frontal_double_exposure
+      content: Phương Nguyên nhỏ ngồi viết thư pháp bên bàn gỗ tiền cảnh; phía sau bao phủ một bóng ma linh hồn trong suốt
+        màu xám đen khổng lồ của bản thể nam tử hiện tại đeo gọng kính cận Trái Đất trí tuệ gục đầu nhẹ, nền khói bụi mờ ảo
+        loang vệt đốm hạt tinh lân.
+      dialogue_usage: Bẻ khối văn xuôi kể dài thành chuỗi 5 ô thoại viền gai nhọn lớn thả dọc dọc chạy chéo đối xứng quanh
+        trục người để dẫn dụ mắt đọc chạy xiên qua đầu nét bút lông chữ viết.
+      purpose: Visual hóa trọn vẹn và thần bí hóa thuộc tính cốt lõi 'Người xuyên không Trái Đất mang tri thức Đường thi Tống
+        từ', giải mã nguồn gốc hai chữ thiên tài và thói quen giữ khuôn mặt lạnh lùng ngụy trang bảo vệ bản thân dưới góc
+        nhìn mỹ thuật rất hiệu quả bậc nhất.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật tối thượng có giá trị nghệ thuật và ứng dụng kinh điển bắt buộc phải dùng cho tất cả các phân đoạn hồi tưởng
+    giải mã bản thể của dòng mạn họa chuyển thể Xuyên không (Isekai/Transmigration novel) để lồng ghép nhân dạng Trái Đất
+    hiện đại và cơ thể dị giới cổ trang.
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: adaptation_rules
+- rule_id: rule017
+  rule_name: Kỹ thuật Kích hố Khép chương bằng 'Tiền cảnh Bàn tay Khổng lồ Đè nén' (Metaphorical Foreground Suppressive Hand
+    Impact Shot)
+  observed_from:
+    panel_ids:
+    - m001_p044
+    beat_ids:
+    - b017
+    source_segment_ids:
+    - n001_s032
+  input_condition:
+    prose_type:
+    - foreshadowing
+    - conflict
+    scene_condition:
+      location_type: Không gian ý chí ma đạo đàn áp bế tắc
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Thù hận phóng phát dồn nén kiếp trước, ghen tị điên cuồng lộ diện dã tâm phản cốt làm khó dễ chèn ép ca ca
+        ruột thịt
+      relationship_dynamic: Sự bùng nổ rạn nứt đỉnh điểm cốt nhục tương lai dưới danh nghĩa đào tạo tư chất Giáp đẳng
+      hidden_intent: Đè nén nghiền nát sự hiện diện của anh trai lớn
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    - suspense_beat
+    camera_strategy:
+      first_panel: Cận cảnh góc thấp nhìn xuyên thấu vật cản bóp méo phối cảnh (Through-the-hand low angle close-up distortion
+        format), đẩy một bàn tay khổng lồ năm ngón gân guốc sần sùi chiếm trọn 50% diện tích tiền cảnh rọi gắt từ góc trên
+        phải quắp xuống đè nén.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Chân mày nhíu gắt gao điên cuồng thù hận, một mắt mở to sắc lẹm ánh lòng tử hẹp màu đen tàn độc dã tâm trừng
+        trừng đâm xuyên qua ống kính diện diện, nửa mặt khuất bóng tối.
+      pose: Đầu giữ tĩnh ẩn hiện khuất lấp phía sau cấu trúc các ngón tay khổng lồ đè xuống.
+      gaze: Trừng mắt hung bạo uy hiếp nhìn thẳng phá vỡ bức tường thứ tư đâm vào mắt người xem (Vị trí Phương Nguyên gánh
+        chịu).
+      body_language: Bộc phát sát khí ma đạo thô bạo bao quanh hình thể khối sẫm màu.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: close_up_low_angle_foreground_hand_suppression
+      content: Đại cảnh bàn tay khổng lồ gân guốc sần sùi góc phải tiền cảnh cấu quắp đè nặng xuống; sau kẽ ngón tay lộ khuôn
+        mặt thù hận đố kỵ trừng mắt sắc lẹm của Phương Chính trưởng thành kiếp trước, nền đêm đen đặc ma khí khói đen thư
+        pháp cuồn cuộn dữ dội bão bùng loang vệt vết máu.
+      dialogue_usage: 'Thu gọn nén vế câu dông dài thành duy nhất 1 câu vị ngữ viết tay phông phá cách màu đỏ tươi rực sáng
+        lấp lánh đặt trong bubble viền gai nhọn chốt hạ cô lập ở mảng đen tuyền đáy cùng trang: ''...ĐỂ CHÈN ÉP TA''.'
+      purpose: Tạo ra một cao trào thị giác chấn động ám ảnh tột đỉnh khép chương truyện (Depressive cliffhanger layout format),
+        thiết lập mối đe dọa sinh tồn phản cốt khốc liệt của đứa em trai Giáp đẳng tương lai, tạo lực treo cảm xúc cực đại
+        ép buộc độc giả phải cuồng nhiệt khao khát đọc lật mở bấm cuộn sang Chương 2 lập tức để theo dõi tiếp hành trình nghịch
+        thiên cải mệnh của ma đầu.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật thiết kế đồ họa làm chương kết thúc (Ending spread pattern) tối thượng kinh điển của toàn bộ ngành công
+    nghiệp mạn họa webtoon truyện tranh mạng để tạo điểm treo kịch tính đỉnh phong (Cliffhanger format) cho các tác phẩm anti-hero
+    ma đạo tu tiên đại thế gia.
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: adaptation_rules
+- rule_id: rule019
+  rule_name: Kỹ thuật Minh họa Ẩn dụ Hình thú Đối cực (Mythological Beast Contrast Splash Art Pattern)
+  observed_from:
+    panel_ids:
+    - m001_p048
+    beat_ids:
+    - b025
+    source_segment_ids:
+    - n001_s034
+  input_condition:
+    prose_type:
+    - inner_thought
+    - description
+    scene_condition:
+      location_type: Không gian ẩn dụ triết lý / Thư họa khái niệm cổ thư
+      character_count: 0
+      emotional_intensity: high
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Ẩn dụ về sự thăng tiến đỉnh phong của đối thủ và sự sa ngã thảm khốc quay đầu cắm đất của bản thân kiếp trước
+      relationship_dynamic: Sự phân cấp đối cực rạch ròi số phận số mệnh
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - exposition
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Góc máy phẳng hai chiều nghệ thuật trang trí (Two-dimensional decorative flat view format), sử dụng khung
+        dọc dọc ôm trọn mảng kết cấu giấy vẽ cổ thư.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: ''
+      pose: ''
+      gaze: ''
+      body_language: ''
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: false
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: exposition
+      camera: eye_level_flat_art
+      content: Sử dụng phông nền giả chất liệu cổ kính giấy da dê úa loang vết ố thư pháp. Phần trên vẽ một con linh thú tối
+        cao thăng thiên vượt mây (Thanh Long phun lửa vươn vuốt); Phần dưới vẽ một con linh thú đối cực bị gãy cánh rách rưới
+        quay đầu chúc mỏ cắm thẳng lao mạnh xuống đất trần trụi bế tắc (Hỏa Phụng Hoàng rệu rã bốc cháy).
+      dialogue_usage: Sử dụng các khối bong bóng thoại viền răng cưa nhọn dài tỏa năng lượng sấm truyền quy luật ghim song
+        song bên rìa thân linh thú.
+      purpose: Thay thế các dòng so sánh văn học trừu tượng thành một điểm nhấn thị giác tranh họa ẩn dụ đồ họa giàu chiều
+        sâu thẩm mỹ sử thi tiên hiệp hoang sơ, gia tăng tối đa tính nghệ thuật trực quan cho tác phẩm mạn họa mạng.
+  priority:
+    usefulness: high
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vô cùng đắt giá của các dòng mạn họa tu tiên cao cấp để biểu đạt các triết lý vĩ mô về long-phượng tương
+    tranh, quy luật thế giới quan trớ trêu hoặc ranh giới số mệnh của hai nhân vật đối cực.
+  origin:
+    source_model: Gemini
+    cluster: 11
+    layer: adaptation_rules
+- rule_id: rule020
+  rule_name: Kỹ thuật Kích nổ Cao trào Khép chương bằng 'Đơn thoại Chữ đỏ xé toạc Màn đêm' (Absolute Single-Word Red-Text
+    Cliffhanger Bullet Pattern)
+  observed_from:
+    panel_ids:
+    - m001_p050
+    beat_ids:
+    - b025
+    source_segment_ids:
+    - n001_s034
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Không gian bùng nổ sát ý ma tính tối giản
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Bùng nổ nỗi oán hận ngút trời dồn nén tích tụ kiếp trước, sát ý ma đầu độc tôn đanh thép dứt khoát kết chương
+        thách thức định mệnh
+      relationship_dynamic: Độc hành kiêu hùng nghịch thiên
+      hidden_intent: Xác lập quyết tâm giẫm nát nghiền nát mọi chèn ép bất công kiếp này
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    - reveal
+    camera_strategy:
+      first_panel: Đại cận cảnh góc mặt chính diện trực diện diện diện diện diện sát hốc mắt (Macro frontal eye level gaze
+        distortion format), bó khung ngang hẹp đè nặng áp lực thị giác cực đoan.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Đôi mắt trợn to căng gắt gao sắc lẹm như dao nhọn, lòng tử tử thu hẹp dữ dội đầy sát khí khát máu hoang
+        dại, đầu chân mày nhíu gắt gao u tối đổ bóng khối sẫm màu đỏ tía tà môn.
+      pose: Cơ mặt gồng gắt gao dồn toàn bộ động lực căm hờn uy hiếp vào nhãn cầu.
+      gaze: Trừng trừng trừng mắt nhìn thẳng phá vỡ bức tường thứ tư đâm xuyên qua lăng kính găm diện diện thẳng vào mắt độc
+        giả đầy lực sát thương.
+      body_language: Ẩn hoàn toàn thân người áo quần, dồn nén năng lượng bão táp nội tâm.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: macro_frontal_eye_extreme_close_up
+      content: Phần trên đặc tả đôi mắt trừng to gân guốc căm hờn bạo liệt rực lửa ma tính của nhân vật chính diện hốc mắt
+        chìm sâu bóng tối Chiaroscuro kịch tính. Phần dưới chuyển giao bóp nghẹt thành màn đêm đen đặc bao trùm vô tận.
+      dialogue_usage: 'Nén thu gọn sạch bách chuỗi câu văn trần thuật lý do dài dòng dông dài của văn xuôi thành duy nhất
+        1 từ khẳng định đanh thép viết tay phông phá cách gân guốc, tô màu đỏ tươi rực sáng phát quang đầy bạo lực khát máu
+        đặt cô lập trong bubble viền năng lượng phát sáng dày ở mảng đen đáy cùng: ''CÓ!''.'
+      purpose: Tạo ra một cú dứt chương bùng nổ kịch tính tột đỉnh (Grand finale bullet pattern), visual hóa trọn vẹn nỗi
+        oán hận thấu xương tủy số phận bất công thành một vụ nổ sát khí ma đạo đen-đỏ kinh thiên động địa, thiết lập lực treo
+        cảm xúc cao trào cực đại (Cliffhanger format), bóp nghẹt tim người xem và ép buộc độc giả phát điên thèm khát bấm
+        lật mở cuộn sang Chương 2 ngay lập tức.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật tối thượng, kinh điển và có sức nặng bùng nổ cảm xúc cao nhất của toàn ngành công nghiệp mạn họa webtoon
+    mạng để kết chương mở đầu (Prologue chapter ending) hoặc chốt hạ một biến cố nghịch chuyển sinh tử của dòng nhân vật chính
+    Ma đầu quái kiệt phản anh hùng cường giả.
+  origin:
+    source_model: Gemini
+    cluster: 11
+    layer: adaptation_rules
+- rule_id: rule019
+  rule_name: Kỹ thuật Ẩn dụ Ngụ ngôn Tự nhiên Hoang dã (Symbolic Natural Predator-Prey Montage Pattern)
+  observed_from:
+    panel_ids:
+    - m001_p052
+    beat_ids:
+    - b027
+    source_segment_ids:
+    - n001_s036
+  input_condition:
+    prose_type:
+    - inner_thought
+    - exposition
+    scene_condition:
+      location_type: Không gian trừu tượng hóa triết lý sinh tồn khốc liệt
+      character_count: 0
+      emotional_intensity: high
+      conflict_level: high
+      pacing_needed: normal
+    character_condition:
+      emotion: ''
+      relationship_dynamic: ''
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - exposition
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Góc máy chính diện diện diện trực diện phẳng đồ họa (Frontal nature view), phác họa một ô khung hình hình
+        học biệt lập đặt giữa khoảng trống nền tối cuộn dọc dọc.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: ''
+      pose: ''
+      gaze: ''
+      body_language: ''
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: false
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: exposition
+      camera: frontal_nature_macro
+      content: Vẽ một mạng nhện khổng lồ giăng tơ dày đặc chằng chịt chi tiết phản hào quang lân tinh nhạt; chính giữa dính
+        bẫy một con côn trùng nhỏ/bướm đêm phát sáng xanh lục bảo đang bất lực giãy giụa, phía trên là con nhện đen to lớn
+        gớm ghiếc mang nhiều mắt nhỏ phát sáng tà độc đang từ từ rình rập siết chặt tước đoạt sinh cơ.
+      dialogue_usage: Sử dụng các đại bubble viền gai nhọn dài tỏa năng lượng sấm truyền ghim dọc dọc bao quanh rìa vách khung.
+      purpose: Thay thế chuỗi giải thích triết lý trần thuật khô khan dài dòng của văn xuôi thành một ngụ ngôn tự nhiên hoang
+        dã có tính tác động tâm lý cực mạnh, đánh thẳng vào nhận thức của độc giả về sự tàn bạo, nhẫn tâm tất yếu của quy
+        luật giới sinh tồn tu tiên.
+  priority:
+    usefulness: high
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vô cùng sáng tạo độc đáo của các đạo diễn manhua webtoon chuyên nghiệp để biểu đạt quy luật 'cá lớn nuốt
+    cá bé', 'nhược nhục cường thực' mà không cần dùng đến các phân cảnh cơ bắp chặt chém tầm thường.
+  origin:
+    source_model: Gemini
+    cluster: 12
+    layer: adaptation_rules
+- rule_id: rule020
+  rule_name: Đại cảnh Hype Kết chương Sử thi bằng 'Biển Xác Người và Hào quang Độc tôn' (Epic Vertical Split Masterpiece Prologue
+    Finale Spread)
+  observed_from:
+    panel_ids:
+    - m001_p053
+    beat_ids:
+    - b028
+    source_segment_ids:
+    - n001_s037
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Không gian ý chí vĩ mô / Phối cảnh bối cảnh sử thi hoành tráng
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Dã tâm bùng cháy ngút trời ngạo cốt, chí khí cự ma độc tôn sấm truyền, sẵn sàng lấy cả thiên hạ làm địch, chấp
+        nhận cô độc độc hành sát kiếp
+      relationship_dynamic: Độc hành tối cao tuyên chiến với định mệnh vĩ mô
+      hidden_intent: Nghiền nát bóp nghẹt mọi chèn ép rào cản để trùng kích trường sinh
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    - reveal
+    camera_strategy:
+      first_panel: Góc nhìn chính diện diện diện ngang tầm mắt tầm rộng dài (Panoramic Frontal Epic Long Shot), kéo giãn tối
+        đa biên độ khung hình chạy dọc dọc nuốt trọn màn hình cuộn webtoon.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Gương mặt trẻ tuổi thanh tú đông cứng tĩnh mịch nghiêm nghị tuyệt đối, đôi mắt đen sâu hoắm mở to sắc bén
+        thâm trầm phát ma lực áp bức nhìn thẳng trực diện ống kính phá vỡ bức tường thứ tư đâm xuyên tâm người xem.
+      pose: Đứng sừng sững chính diện tâm điểm dưới, hai vai mở rộng kiêu hùng uy nghiêm ngạo cốt bất khuất, bàn tay mở nhẹ
+        điều khiển ma khí khí kình cuộn trào.
+      gaze: Nhìn thẳng găm diện diện diện diện trực diện diện diện diện phá vỡ bức tường thứ tư.
+      body_language: Xung quanh thân hình bùng lên các lớp gợn sóng luồng linh khí hộ thể màu tím sẫm dữ dội bão bùng phát
+        quang rực cháy sắc lẹm.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: epic_panoramic_vertical_frontal_long
+      content: 'Đại cảnh dọc dài: Phần nửa trên phác họa biển xác người phàm khỏa thân gầy guộc tàn sát dẫm đạp chém giết
+        lẫn nhau đầy máu tươi thủy mặc hoang sơ, các cánh tay vươn dài bất lực hướng lên ngôi sao bốn cánh khổng lồ phát hào
+        quang trắng rực rỡ lơ lửng đỉnh trời cao (Đại đạo trường sinh). Phần nửa dưới đặc tả chân dung Phương Nguyên hiện
+        tại ngẩng đầu kiêu hùng bộc phát luồng linh khí ngọn lửa tím sẫm cuồn cuộn ma tính rực sáng rách không gian bóng tối
+        đặc bao quanh.'
+      dialogue_usage: Băm khối độc thoại thành chuỗi đại bubble viền gai lớn xếp lớp dọc dọc uốn lượn chạy dài vuốt mép trang,
+        khối chữ đáy chứa lời tuyên cáo 'trên đời đều là địch... sát kiếp trùng trùng' ghim chặt vào luồng hào quang tím.
+      purpose: Tạo ra một điểm nhấn thị giác khung hình chốt hạ khép màn toàn bộ chương mở đầu (Grand Masterpiece Prologue
+        Cliffhanger format), dùng hình tượng biển người dẫm đạp hướng về ngôi sao đại đạo để cụ thể hóa mục tiêu tối thượng
+        vĩ đại, đối cực với chân dung rực lửa hào quang tím ma tính của Phương Nguyên nhìn thẳng bộc lộ khí chất vô song Ma
+        đầu quái kiệt, kích nổ cao trào hưng phấn thẩm mỹ tối thượng, tạo lực treo cảm xúc cực đại ép buộc người đọc phải
+        điên cuồng khao khát đọc lật mở sang Chương 2 lập tức theo dõi hành trình nghịch thiên.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật thiết kế đồ họa làm chương kết thúc sử thi hoành tráng bậc nhất của ngành công nghiệp webtoon mạng để tôn
+    vinh trọn vẹn phong thái kiêu hùng, dã tâm ngút trời của dòng nhân vật phản anh hùng Ma đạo cường giả tôn tôn.
+  origin:
+    source_model: Gemini
+    cluster: 12
+    layer: adaptation_rules
+- rule_id: rule019
+  rule_name: Kỹ thuật 'Tượng đài Độc hành Núi thây' (Epic Backshot Mountain-of-Bodies Composition Format) mở cao trào
+  observed_from:
+    panel_ids:
+    - m001_p054
+    beat_ids:
+    - b026
+    source_segment_ids:
+    - n001_s033
+  input_condition:
+    prose_type:
+    - inner_thought
+    - character_development
+    scene_condition:
+      location_type: Không gian ý chí tâm tưởng Ma đạo vĩ mô
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: low
+      pacing_needed: slow
+    character_condition:
+      emotion: Ý chí kiên định độc tôn tối cao, tà ma không thỏa hiệp, xem nhẹ phục thù phàm tục tầm thường
+      relationship_dynamic: Độc hành sử thi quay lưng lại nhân gian
+      hidden_intent: Xác lập dã tâm cầu đại đạo trường sinh
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 1
+      max: 1
+      typical: 1
+    recommended_panel_roles:
+    - impact_shot
+    - atmosphere_insert
+    camera_strategy:
+      first_panel: Viễn cảnh góc thấp hất mạnh từ dưới chân lên dọc (Rear low angle vertical panoramic view), khóa chặt bóng
+        lưng toàn thân nhân vật chính chắn trục dọc trung tâm làm tiêu điểm gầm thét vĩ ngạn.
+      followup_panel: ''
+      reaction_panel: ''
+    character_strategy:
+      expression: Ẩn mặt hoàn toàn (Backshot view) để gia tăng độ ngầu sử thi vương giả.
+      pose: Sải bước chân kiên định bộ hành bước dọc ngược dốc lên hướng đỉnh núi hoang vô tận.
+      gaze: Nhìn thẳng tiến về đại lộ dã tâm phía trước.
+      body_language: Mái tóc bạc trắng hoang dại bị gió đại ngàn thổi hất tung cuồng loạn tung bay sang hai rìa, tà áo rộng
+        bay phấp phới gợn sóng nghệ thuật mảnh rách viền.
+    dialogue_strategy:
+      keep_original: false
+      shorten: true
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: true
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: impact_shot
+      camera: rear_low_angle_vertical_panoramic
+      content: Bóng lưng Ma hoàng tóc trắng bay cuồng hoang sải chân đi bộ hành ngược dốc trên một ngọn núi chất chồng chằng
+        chịt thây xác người phàm khỏa thân rỉ máu đỏ tươi loang vết cọ thư pháp dữ dội, nền trời xám mờ loang lổ vết mực rơi.
+      dialogue_usage: Ốp duy nhất 1 đại câu tuyên cáo triết học đanh thép vào khối bubble viền gai lớn chìm trong mảng bóng
+        tối đen đặc bao phủ đáy trang, phối hợp phông chữ đỏ 'ĐÃ ĐỊNH TRƯỚC SÁT KIẾP...' chạy lề đỉnh cửa gáy.
+      purpose: Tạo ra một cú hích thị giác chấn động sử thi hoành tráng (Grand intro milestone vertical layout format), phơi
+        bày trọn vẹn phong thái vương giả cuồng ngạo, tư duy thực dụng Ma đạo độc tôn bất hoại của nhân vật chính dòng anti-hero,
+        kích thích khao khát đọc cuộn của độc giả lên đỉnh phong.
+  priority:
+    usefulness: high
+    confidence: extreme
+  reusable: true
+  notes: Quy luật vàng vô cùng đắt giá để mở đầu hoặc kết màn cho một đại chương triết học độc thoại nội tâm của các thủ lĩnh
+    phe Ma đạo cường giả tôn vinh.
+  origin:
+    source_model: Gemini
+    cluster: 13
+    layer: adaptation_rules
+- rule_id: rule020
+  rule_name: Kỹ thuật 'Trần truồng giữa Bão tuyết' (Metaphorical Naked-in-Snow Suppressive Matrix) kết chương
+  observed_from:
+    panel_ids:
+    - m001_p056
+    - m001_p057
+    beat_ids:
+    - b028
+    source_segment_ids:
+    - n001_s035
+    - n001_s036
+  input_condition:
+    prose_type:
+    - inner_thought
+    - description
+    scene_condition:
+      location_type: Không gian hoang dã ảo giác bão tuyết ẩn dụ tâm lý
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: slow
+    character_condition:
+      emotion: Kinh hãi sụp đổ tinh thần sâu sắc, bất lực thảm hại nhục nhã, cảm giác bị tước đoạt cởi trần phơi bày sạch
+        bách bí mật nội tâm trước uy lực đối thủ
+      relationship_dynamic: Sự khuất phục cam chịu áp bức tuyệt đối trước nhãn quan cự ma lão quái
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: false
+      has_inner_thought: true
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 2
+      typical: 2
+    recommended_panel_roles:
+    - suspense_beat
+    - reveal
+    camera_strategy:
+      first_panel: 'Cắt ngang tầng dọc chẻ đôi trục (Suppressive layer split format): ô trên chân dung hoảng hốt rụt vai nạn
+        nhân; ô dưới đại cận mắt trừng vệt sát khí hồng ngoại sắc như lưỡi dao kèm chữ SFX ''GLANCE'' đè cắt viền đen.'
+      second_panel: Trung viễn cảnh toàn thân góc ngang tầm mắt diện diện (Oblique frontal view), sải dọc dài biên độ trang
+        cuộn dọc webtoon.
+      reaction_panel: ''
+    character_strategy:
+      expression: Gương mặt sững sờ ngơ ngác thất thần vô vọng hoảng loạn tột độ, hai mắt mở to tròn xoe run rẩy nhìn vô định
+        khoảng trống sương tuyết, hé mỏ môi rên rỉ đóng băng.
+      pose: Bị tước đoạt lột trần cởi trần hoàn toàn nửa thân trên phơi bày lồng ngực gầy sáng tương phản, sải chân sững sờ
+        bước đi vô vọng giữa bão tuyết.
+      gaze: Trừng mắt thất thần đối diện lăng kính ống kính (Sự sụp đổ lớp phòng thủ nội tâm).
+      body_language: Hai bả vai co thắt rụt rè khum khép nép buông xuôi, tay gồng run rẩy, tóc dài bay loạn hỗn loạn xõa ngang
+        mặt gáy gieo động thái bão táp.
+    dialogue_strategy:
+      keep_original: true
+      shorten: false
+      split: true
+      move_to_next_panel: false
+      convert_to_narration: true
+    pacing_strategy:
+      add_silent_panel: false
+      add_reaction_panel: true
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: true
+      show_emotion_delta: true
+      maintain_location_context: false
+  output_pattern:
+    example_sequence:
+    - panel_role: suspense_beat
+      camera: suppressive_layer_split_frontal
+      content: Ô trên Phương Chính hoảng hốt nép mình rụt vai; ô dưới đại cận nhãn cầu mắt trừng vệt sát khí đỏ gân guốc sắc
+        bén của Phương Nguyên liếc ngang uy hiếp kèm chữ SFX 'GLANCE' chéo.
+      dialogue_usage: Giữ lặng hoàn toàn chữ thoại nhường chỗ cho lực va chạm thanh âm đồ họa.
+      purpose: Kích nổ đòn roi uy hiếp tinh thần ban đầu.
+    - panel_role: reveal
+      camera: oblique_frontal_medium_wide
+      content: Phương Chính ảo ảnh tinh thần cởi trần trần truồng gồng mình run rẩy đứng bất lực giữa ngọn bão tuyết rơi trắng
+        xóa cuộn xoáy bụi băng dày đặc điên cuồng trên nền trời mờ xám lạnh, mảng bóng tối đen đặc nuốt trọn đáy chân sảnh.
+      dialogue_usage: Băm câu văn so sánh dài thành hai dải chữ phông viết thư pháp chạy dọc đối xứng chéo góc ôm đầu và vai
+        nhân vật, vế chốt hạ 'Cứ như xuyên thủng nội tâm...' chìm nghỉm vào mảng tối đáy cùng.
+      purpose: Tạo ra một cú chốt hạ kết chương đỉnh điểm ngạt thở (Masterpiece narrative cliffhanger format), cụ thể hóa
+        rõ ràng từ ngữ ví von ẩn dụ văn học ('người trần truồng trong tuyết lạnh') thành một kết cấu đồ họa ba chiều có chiều
+        sâu bế tắc, bóp nghẹt tâm trí người xem, ép buộc độc giả phát điên thèm khát bấm lật mở lướt đọc sang Chương 2 lập
+        tức theo dõi mạch truyện tu luyện thực tế.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+  reusable: true
+  notes: Quy luật tối thượng kinh điển bậc nhất của các họa sĩ manhua lớn nhằm biểu đạt trạng thái bị nhìn thấu, sụp đổ tinh
+    thần, khuất phục hoàn toàn của các nhân vật phụ, đối thủ trước thần uy áp bức linh hồn của nhân vật chính anti-hero lão
+    luyện.
+  origin:
+    source_model: Gemini
+    cluster: 13
+    layer: adaptation_rules
+- rule_id: rule019
+  rule_name: Kỹ thuật Visual hóa Hành vi Rút lui bằng 'Phối cảnh Hành lang Hút sâu Vô tận' (Infinite Deep-Perspective Hallway
+    Sprint Pattern) kết chương
+  observed_from:
+    panel_ids:
+    - m001_p059
+    - m001_p060
+    beat_ids:
+    - b030
+    source_segment_ids:
+    - n001_s038
+  input_condition:
+    prose_type:
+    - action
+    - transition
+    scene_condition:
+      location_type: Hành lang gỗ dài / Lối đi nội thất thế gia tộc dài nối tiếp
+      character_count: 1
+      emotional_intensity: extreme
+      conflict_level: high
+      pacing_needed: fast
+    character_condition:
+      emotion: Kinh hoàng tột đỉnh, hoảng loạn hoảng sợ sụp đổ dũng khí, cắm đầu điên cuồng tháo chạy chạy trốn trốn thoát
+        khỏi quái vật/áp lực sát ý
+      relationship_dynamic: Sự bị áp chế khuất phục hoàn toàn tinh thần tinh lực trước uy thế kẻ mạnh
+      hidden_intent: ''
+    text_condition:
+      has_dialogue: false
+      has_action: true
+      has_inner_thought: false
+      has_environment_description: false
+  comic_strategy:
+    panel_count_suggestion:
+      min: 2
+      max: 2
+      typical: 2
+    recommended_panel_roles:
+    - closeup
+    - establishing_shot
+    camera_strategy:
+      first_panel: Cận cảnh góc nghiêng từ sau bả vai (Rear three-quarter close-up shot), đặc tả nhân vật cúi đầu sầu thảm
+        hoảng hốt, giơ bàn tay bấu bám nhẹ vào vách tường gỗ tiền cảnh có chữ SFX 'TAP' nhỏ nghiêng để gieo khoảng nghỉ ức
+        chế dồn nén tinh thần.
+      second_panel: Cực viễn cảnh góc thấp toàn thân dọc dài bao quát (high wide vertical panoramic shot format), sử dụng
+        kỹ thuật dựng phối cảnh tuyến tính một điểm tụ (Linear single-point perspective format) kéo các hàng cột gỗ xà nhà
+        chạy dọc dài hun hút vô tận nuốt trọn tâm mắt.
+    character_strategy:
+      expression: Giấu mặt cúi gằm cắm thẳng xuống đất phàm trần, cơ mặt hoảng loạn thất thần run rẩy.
+      pose: Cơ thể gập mạnh lao nghiêng về phía trước gồng mình sải chân chạy trốn điên cuồng vội vã ở mảng đáy cùng khung
+        dọc.
+      gaze: Nhìn cắm găm xuống thềm sàn gỗ tháo chạy.
+      body_language: Hai tay vung vẩy gấp gáp nhịp chạy, tà váy áo trường bào xòe vệt bay vút hất ra sau biểu thị xung lực
+        tốc độ dồn dập.
+    dialogue_strategy:
+      keep_original: false
+      shorten: false
+      split: false
+      move_to_next_panel: false
+      convert_to_narration: false
+    pacing_strategy:
+      add_silent_panel: true
+      add_reaction_panel: false
+      add_atmosphere_panel: true
+      compress_text: false
+    continuity_strategy:
+      keep_camera_axis: false
+      preserve_character_positions: false
+      show_emotion_delta: true
+      maintain_location_context: true
+  output_pattern:
+    example_sequence:
+    - panel_role: closeup
+      camera: three_quarter_rear_close_up
+      content: Nhân vật cúi gằm mặt hoảng lo lắng ái ngại, tay quấn băng vải bấu nhẹ thanh gỗ vách sảnh tiền cảnh kèm chữ
+        sfx 'TAP' nhỏ mờ.
+      dialogue_usage: Giữ im lặng hoàn toàn không chữ thoại chữ kể để cô lập nỗi đau mặc cảm dồn nén.
+      purpose: Tạo khoảng lặng tích tụ kịch tính dồn ức chế.
+    - panel_role: establishing_shot
+      camera: extreme_wide_panoramic_vertical_hallway
+      content: Toàn cảnh dọc dài dãy hành lang sơn trại u tối ngập tràn tông màu xanh lam dương đậm rùng rợn, các hàng cột
+        trụ xà gỗ chạy dọc dài hút sâu vô tận ba chiều, bóng dáng nhân vật nhỏ bé ở đáy sảnh đang cắm đầu điên cuồng chạy
+        trốn sải chân ra góc.
+      dialogue_usage: Lược bỏ hoàn toàn thoại chữ giải thích kể suông, thả chuỗi 3 chữ SFX hiệu ứng thở dốc hổn hển viết tay
+        phông thô ráp 'HUFF', 'HUFF', 'HUFF' xếp thẳng hàng dọc dọc rơi dọc tâm hành lang.
+      purpose: Tạo ra một cú kết chương sử thi hoành tráng bùng nổ đồ họa thị giác (Masterpiece vertical split finale spread
+        layout format), cụ thể hóa rõ ràng hành vi trở ra ngắn ngủi của văn xuôi thành một cuộc trốn chạy hoảng sợ kịch tính
+        tột bực, visual hóa sức mạnh áp bức sát ý kinh thiên động địa đè nén của main, thiết lập lực treo Cliffhanger cảm
+        xúc đỉnh phong ám ảnh bóp nghẹt tim độc giả lật mở đọc Chương 2 ngay lập tức.
+  priority:
+    usefulness: extreme
+    confidence: extreme
+    reusable: true
+  notes: Quy luật vàng tối thượng, bài bản bậc nhất của nghệ thuật dựng truyện mạn họa mạng webtoon để kết thúc một chương
+    truyện dẫn nhập bằng phối cảnh kiến trúc ba chiều hoành tráng sử thi, tôn vinh gián tiếp uy áp thần vĩ của nhân vật chính
+    anti-hero thông qua nỗi hoảng loạn trốn chạy bế tắc của kẻ yếu.
+  origin:
+    source_model: Gemini
+    cluster: 14
+    layer: adaptation_rules

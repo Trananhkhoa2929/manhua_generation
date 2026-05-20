@@ -1,0 +1,30 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system deps for training
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git wget build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install PyTorch + training deps
+RUN pip install --no-cache-dir \
+    torch torchvision --index-url https://download.pytorch.org/whl/cu121
+RUN pip install --no-cache-dir \
+    runpod \
+    accelerate \
+    transformers \
+    safetensors \
+    Pillow \
+    toml \
+    xformers \
+    bitsandbytes
+
+# Clone kohya_ss for SDXL LoRA training
+RUN git clone --depth 1 https://github.com/kohya-ss/sd-scripts.git /workspace/sd-scripts && \
+    cd /workspace/sd-scripts && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY worker_lora_trainer.py /app/worker_lora_trainer.py
+
+CMD ["python", "/app/worker_lora_trainer.py"]

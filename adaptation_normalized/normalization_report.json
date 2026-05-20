@@ -1,0 +1,309 @@
+{
+  "source": "Gemini_analysis",
+  "crosscheck_source": "chatGPT_analysis",
+  "output_dir": "adaptation_normalized",
+  "counts": {
+    "source_segments": 44,
+    "beats": 36,
+    "panels": 60,
+    "dialogue_mappings": 49,
+    "adaptation_rules": 28,
+    "images": 42
+  },
+  "duplicate_panel_ids": [],
+  "missing_or_unmatched_panel_images": [
+    {
+      "panel_id": "m001_p001",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p002",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p003",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p004",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p005",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p006",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p007",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p008",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p009",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p010",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p011",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p012",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p013",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p014",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p015",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p016",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p017",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p018",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p019",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p020",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p021",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p022",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p023",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p024",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p025",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p026",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p027",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p028",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p029",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p030",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p031",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p032",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p033",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p034",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p035",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p036",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p037",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p038",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p039",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p040",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p041",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p042",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p043",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p044",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p045",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p046",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p047",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p048",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p049",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p050",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p051",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p052",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p053",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p054",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p055",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p056",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p057",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p058",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p059",
+      "manhua_image": ""
+    },
+    {
+      "panel_id": "m001_p060",
+      "manhua_image": ""
+    }
+  ],
+  "original_panel_id_first_map": {
+    "m001_p001": "m001_p001",
+    "m001_p002": "m001_p002",
+    "m001_p003": "m001_p003",
+    "m001_p004": "m001_p004",
+    "m001_p005": "m001_p005",
+    "m001_p006": "m001_p006",
+    "m001_p007": "m001_p007",
+    "m001_p008": "m001_p008",
+    "m001_p009": "m001_p009",
+    "m001_p010": "m001_p010",
+    "m001_p011": "m001_p011",
+    "m001_p012": "m001_p012",
+    "m001_p013": "m001_p013",
+    "m001_p014": "m001_p014",
+    "m001_p015": "m001_p015",
+    "m001_p016": "m001_p016",
+    "m001_p017": "m001_p017",
+    "m001_p018": "m001_p018",
+    "m001_p019": "m001_p019",
+    "m001_p020": "m001_p020",
+    "m001_p021": "m001_p021",
+    "m001_p022": "m001_p022",
+    "m001_p023": "m001_p023",
+    "m001_p024": "m001_p024",
+    "m001_p025": "m001_p025",
+    "m001_p026": "m001_p026",
+    "m001_p027": "m001_p027",
+    "m001_p028": "m001_p028",
+    "m001_p029": "m001_p029",
+    "m001_p030": "m001_p030",
+    "m001_p031": "m001_p031",
+    "m001_p032": "m001_p032",
+    "m001_p033": "m001_p033",
+    "m001_p034": "m001_p034",
+    "m001_p035": "m001_p035",
+    "m001_p036": "m001_p036",
+    "m001_p037": "m001_p044",
+    "m001_p038": "m001_p045",
+    "m001_p039": "m001_p046",
+    "m001_p040": "m001_p047",
+    "m001_p041": "m001_p048",
+    "m001_p042": "m001_p049",
+    "m001_p043": "m001_p050",
+    "m001_p044": "m001_p051",
+    "m001_p045": "m001_p052",
+    "m001_p046": "m001_p053",
+    "m001_p047": "m001_p057",
+    "m001_p048": "m001_p058",
+    "m001_p049": "m001_p059",
+    "m001_p050": "m001_p060"
+  },
+  "warnings": []
+}

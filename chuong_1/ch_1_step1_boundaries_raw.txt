@@ -1,0 +1,66 @@
+[
+{
+"id": "ch01_seg_01",
+"text_vi": "Trong truyền thuyết, thế giới này tồn tại một con sông thời gian, lưu chuyển chống đỡ thế giới này. Mà sử dụng sức mạnh của Xuân Thu Thiền, có thể ngược dòng lên trên, trở lại lúc trước.\n\nĐối với lời đồn này, thế nhân nhiều cách nói xôn xao. Rất nhiều người cũng không tin, có vài người thì nửa tin nửa ngờ.\n\nDường như không ai thật sự tin tưởng.\n\nBởi vì mỗi một lần sử dụng Xuân Thu Thiền, đều phải trả giá sinh mạng, hiến tế toàn bộ thân thể cùng tất cả tu vi, làm sức mạnh điều động.\n\nCái giá này thật sự quá đắt, càng khiến cho không ai chấp nhận được chính là - trả giá sinh mạng cũng không biết kết quả như thế nào.\n\nCho dù có người đạt được Xuân Thu Thiền, cũng không dám rảnh rỗi sử dụng lung tung.\n\nNgộ nhỡ tin đồn là giả, chỉ là âm mưu thì sao?\n\nNếu không phải Phương Nguyên cùng đường, cũng sẽ không sử dụng nó như vậy."
+},
+{
+"id": "ch01_seg_02",
+"text_vi": "Chẳng qua hiện tại, Phương Nguyên đã triệt triệt để để tin tưởng.\n\nBởi vì sự thật như sắt thép xảy ra trước mắt, không thể nào phản bác. Hắn thật sự sống lại!\n\n"Nhưng mà đáng tiếc con Cổ tốt này, lúc trước thật phải mất sức chín trâu hai hổ, giết hại hơn mười vạn người, làm cho người người oán trách, trăm cay nghìn đắng mới luyện chế được..." Phương Nguyên trong lòng thầm than thở, tuy rằng sống lại, nhưng mà cũng không mang theo Xuân Thu Thiền."
+},
+{
+"id": "ch01_seg_03",
+"text_vi": "Con người là linh hồn vạn vật, Cổ là tinh hoa thiên địa.\n\nCổ vô cùng quái lạ, nhiều đếm không xuể. Có Cổ dùng một lần hoặc là hai ba lần, sẽ hoàn toàn tiêu tán. Mà có Cổ, chỉ cần không sử dụng quá độ, là có thể sử dụng lặp đi lặp lại được.\n\nCó lẽ Xuân Thu Thiền chính là cái loại Cổ trùng tiêu hao chỉ có thể sử dụng một lần này."
+},
+{
+"id": "ch01_seg_04",
+"text_vi": ""Chẳng qua cho dù là không có, cũng có thể lại luyện chế một con. Kiếp trước ta có thể luyện chế, chẳng lẽ kiếp này thì không thể sao?" Sau khi than tiếc, trong lòng Phương Nguyên lại không khỏi dâng lên một hồi chí khí hào hùng.\n\nBản thân có thể sống lại, tổn thất Xuân Thu Thiền hoàn toàn có thể chấp nhận được."
+},
+{
+"id": "ch01_seg_05",
+"text_vi": "Hơn nữa hắn còn mang trân bảo, cũng không phải hai bàn tay trắng.\n\nCái trân bảo này, chính là hai trăm năm trí nhớ cùng kinh nghiệm của hắn.\n\nTrong trí nhớ của hắn tồn tại rất nhiều kho tàng, hiện giờ vẫn chưa có người nào mở ra. Còn có một đám sự kiện lớn, khiến hắn có thể dễ dàng nắm giữ dòng chảy lịch sử. Còn có vô số con người, có một số là tiền bối ẩn tu, có một số là thiên tuấn kì tài, có vài người thậm chí còn chưa sinh ra. Còn có từng trải việc khổ tu nặng nhọc, kinh nghiệm chiến đấu phong phú trong năm trăm năm qua.\n\nCó những cái này, không thể nghi ngờ là nắm giữ đại cục cùng tiên cơ. Chỉ cần làm thật tốt, tung hoành nhân gian, tái hiện hào quang cự ma kiêu hùng, hoàn toàn không thành vấn đề, thậm chí có thể tiến thêm một bước, trùng kích vào cảnh giới cao hơn!"
+},
+{
+"id": "ch01_seg_06",
+"text_vi": ""Như vậy nên làm như thế nào đây..." Phương Nguyên vô cùng trí, nhanh chóng chỉnh lại tâm trạng, nhìn mưa đêm ngoài cửa sổ bắt đầu suy nghĩ.\n\nNghĩ vậy, đã cảm thấy ngổn ngang trăm mối.\n\nSuy tư một lát, đầu mày hắn càng nhăn càng sâu.\n\nThời gian năm trăm năm, thật sự có hơi dài. Chưa nói đến chuyện trí nhớ đã mơ hồ, không nhớ nổi. Cho dù mật địa kho tàng, cơ duyên tiên sư nhớ rõ rất nhiều, nhưng phần lớn không phải cách xa vạn dặm, thì cũng là cần ở riêng một thời gian mới có thể mở ra."
+},
+{
+"id": "ch01_seg_07",
+"text_vi": ""Mấu chốt hàng đầu vẫn là tu vi. Mình hiện giờ nguyên hải chưa mở, còn chưa bước lên con đường tu hành Cổ sư, vốn là một phàm nhân! Phải mau chóng tu hành, tăng trưởng tu vi, cản đầu lịch sử, dốc sức chiếm trước tiên cơ, giành giật chỗ tốt."\n\nHơn nữa rất nhiều kho tàng bí mật, tu vi không đủ, cho dù chiếm được cũng không tiêu hóa được. Ngược lại là khoai lang phỏng tay, hoài bích có tội.\n\nNan đề thứ nhất hiện ra trước mặt Phương Nguyên, chính là tu vi.\n\nNhất định phải nhanh chóng nâng cao tu vi, nếu như chậm chạp giống như đời trước thì như người ta nói, món Hoàng Hoa cũng đã lạnh*.\n\n(*Đại ý là quá muộn. Hoàng Hoa là một món ăn đưa ra cuối bữa ăn, món này cũng đã lạnh tức là đã quá muộn.)"
+},
+{
+"id": "ch01_seg_08",
+"text_vi": ""Muốn nhanh chóng nâng cao tu vi, nhất định phải mượn tài nguyên của gia tộc. Lấy tình huống của ta hiện tại, vốn không có khả năng đi lại trong núi rừng nguy cơ trùng trùng, một con lợn rừng bình thường cũng có thể lấy tính mạng của ta. Nếu có thể đạt đến tu vi Cổ sư tam chuyển, thì còn có năng lực tự bảo vệ cơ bản, tại đây trên thế giới này trèo non lội suối."\n\nLấy ánh mắt của một cự phách ma đạo trui rèn qua năm trăm năm mà xem, Thanh Mao Sơn thật sự rất nhỏ, Cổ Nguyệt sơn trại càng như cái nhà giam.\n\nNhưng mà nhà giam giam cầm tự do, phòng giam kiên cố cũng thường đại biểu cho sự an toàn nào đó.\n\n"Hừ, trong vòng thời gian ngắn, tạm thời ở trong nhà giam này chơi quyền cước vậy. Chỉ cần tấn thăng Cổ sư tam chuyển, thì rời khỏi vùng núi rừng hoang vu này. Nhưng mà cũng may, ngày mai chính là Khai Khiếu Đại Điển, ngay sau đó là có thể chính thức bắt đầu tu hành Cổ sư.""
+},
+{
+"id": "ch01_seg_09",
+"text_vi": "Vừa nghĩ đến Khai Khiếu Đại Điển, kí ức đã phủ đầy bụi từ lâu trong đáy lòng Phương Nguyên bắt đầu hiện lên.\n\n"Tư chất sao..." Nhìn ra ngoài cửa sổ, hắn không khỏi cười khẩy ba tiếng."
+},
+{
+"id": "ch01_seg_10",
+"text_vi": "Đúng lúc này, cửa phòng bị đẩy nhẹ ra, một thiếu niên đi vào.\n\n"Ca ca, ngươi sao lại đứng bên cửa sổ đang mưa?"\n\nThiếu niên này dáng người gầy gò, so với Phương Nguyên thấp hơn một chút, khuôn mặt cực kỳ giống Phương Nguyên.\n\nPhương Nguyên quay đầu nhìn thiếu niên này, trên mặt hiện ra vẻ phức tạp.\n\n"Là ngươi sao, đệ đệ song sinh của ta." Hắn hơi hơi nhướng mày, vẻ mặt khôi phục lạnh lùng như trước.\n\nPhương Chính cúi đầu, nhìn mũi chân của mình, đây là động tác chiêu bài của hắn: "Nhìn thấy cửa sổ của ca ca chưa đóng, muốn lặng lẽ đi vào đóng lại. Ngày mai sẽ là Khai Khiếu Đại Điển, ca ca ngươi khuya như vậy còn chưa nghỉ ngơi, cậu mợ biết rồi e rằng sẽ lo lắng.""
+},
+{
+"id": "ch01_seg_11",
+"text_vi": "Hắn cũng không thấy lạ với sự lạnh lùng của Phương Nguyên, cũng do từ nhỏ đến lớn, ca ca của hắn luôn luôn như vậy.\n\nCó đôi khi hắn lại nghĩ, có lẽ thiên tài chính là không giống thường nhân như vậy đi. Tuy rằng có tướng mạo cực kì giống ca ca, nhưng mình lại tầm thường giống như một con kiến hôi.\n\nCùng từ trong bụng mẹ sinh ra, vì sao trời cao lại bất công như thế. Trao cho ca ca tài hoa như kim cương, mà mình lại bình thường như hòn đá.\n\nMỗi người bên cạnh, nhắc đến mình, cũng sẽ nói "Đây là đệ đệ của Phương Nguyên."\n\nCậu mợ cũng thường dạy mình, học hỏi ca ca ngươi.\n\nThậm chí bản thân có đôi khi soi gương, nhìn khuôn mặt này của mình, cũng cảm thấy hơi đáng ghét!\n\nNhững ý niệm này đã có từ rất nhiều năm, tích lũy tháng ngày đặt ở sâu trong nội tâm. Như là một tảng đá lớn đè nặng trong lòng, mấy năm nay đầu của Phương Chính cúi xuống càng ngày càng thấp, cũng càng thêm trầm mặc ít nói."
+},
+{
+"id": "ch01_seg_12",
+"text_vi": ""Lo lắng..." Nghĩ đến cậu mợ, trong lòng Phương Nguyên âm thầm cười nhạo.\n\nHắn nhớ rất rõ, cha mẹ hắn bởi vì một lần nhiệm vụ gia tộc, mà cùng lúc ngã xuống. Lúc ba tuổi, cùng với đệ đệ trở thành cô nhi.\n\nCậu mợ dựa vào danh nghĩa nuôi dưỡng, công khai mà chiếm đoạt di sản cha mẹ, hơn nữa đối đãi khắc nghiệt với mình cùng đệ đệ.\n\nVốn là người xuyên qua, còn tính giấu tài. Nhưng cuộc sống gian khổ, khiến Phương Nguyên không thể không lựa chọn thể hiện ra "tài hoa" khác hẳn thường nhân.\n\nCái gọi là thiên tài, thật chẳng qua lý trí linh hồn trưởng thành, cùng với Đường thi Tống từ lưu danh muôn đời trên địa cầu thôi.\n\nChính là ra tay một chút như vậy, cũng bị kinh hãi gọi là thiên nhân, được khắp nơi quan tâm. Dưới áp lực từ bên ngoài, cũng khiến Phương Nguyên nhỏ tuổi không thể không lựa chọn vẻ mặt lạnh lùng, ngụy trang bảo vệ bản thân, giảm bớt khả năng lộ tẩy.\n\nLâu ngày, lạnh lùng ngược lại trở thành biểu cảm thói quen của mình.\n\nCứ như vậy, cậu mợ không bao giờ khắc nghiệt với mình cùng đệ đệ nữa, theo tuổi càng lớn, tiền đồ càng được xem trọng, đãi ngộ cũng gia tăng theo.\n\nCó điều đây cũng không phải là yêu thương, mà là một loại đầu tư."
+},
+{
+"id": "ch01_seg_13",
+"text_vi": "Nực cười đứa em trai này, lại không thấy rõ chân tướng, không chỉ bị cậu mợ che giấu, còn chôn giấu oán hận với mình. Đừng nhìn hắn thành thật ngoan ngoãn như bây giờ, trong trí nhớ sau khi được kiểm nghiệm ra tư chất Giáp đẳng về sau, được gia tộc mạnh mẽ đào tạo, thù hận ghen tị che giấu bên trong phóng ra, cũng không ít lần làm khó dễ, chèn ép với chính ca ca của hắn.\n\nVề phần tư chất của mình thì...\n\nHa ha, cao nhất chỉ là một Bính đẳng mà thôi.\n\nVận mệnh luôn thích đùa giỡn.\n\nMột thai song bào, tư chất ca ca chỉ là Bính đẳng, lại độc hưởng cái danh thiên tài mười mấy năm. Đệ đệ không có tiếng tăm gì, ngược lại có thiên tư Giáp đẳng.\n\nHiểu ra kết quả, khiến cho tộc nhân mở rộng tầm mắt. Cũng khiến cho tình cảnh đãi ngộ của hai huynh đệ, hoàn toàn đảo lộn.\n\nĐệ đệ như ngọa long thăng thiên, ca ca lại như tiểu phụng hoàng rơi xuống đất.\n\nSau đó, là nhiều lần khó dễ đến từ đệ đệ, cậu mợ lạnh nhạt, tộc nhân khinh thị."
+},
+{
+"id": "ch01_seg_14",
+"text_vi": "Hận sao?\n\nPhương Nguyên kiếp trước từng hận, hận tư chất bản thân không đủ, hận gia tộc vô tình, hận số phận bất công.\n\nNhưng hiện tại, lấy từng trải năm trăm năm nhân sinh của hắn, một lần nữa xem lại đoạn đường đã qua này, trong lòng không gợn sóng, không sợ hãi, không chút thù hận.\n\nPhẫn hận cái gì đây?\n\nĐổi góc nhìn suy xét một chút, hắn cũng có thể hiểu được đệ đệ, cậu mợ, cùng với cường địch chính phái năm trăm năm sau vây công hắn.\n\nMạnh được yếu thua, người thích nghi thì sinh tồn, vốn là bản chất của thế gian này.\n\nHuống chi người có chí hướng riêng, cũng vì tranh đoạt một đường thiên cơ, chèn ép sát phạt lẫn nhau có gì khó hiểu đâu?"
+},
+{
+"id": "ch01_seg_15",
+"text_vi": "Trải qua năm trăm năm, đã sớm làm cho hắn nhìn thấu tất cả điều này, trong lòng chỉ có đại đạo trường sinh.\n\nNếu có người ngăn cản theo đuổi này của hắn, mặc kệ là ai, đơn giản là ngươi chết ta sống mà thôi.\n\nDã tâm trong lòng quá lớn, bước trên con đường này, thì đã định trước trên đời đều là địch, đã định trước độc lai độc vãng, đã định trước sát kiếp trùng trùng điệp điệp.\n\nĐây là giác ngộ cô đọng năm trăm năm nhân sinh.\n\n"Báo thù không phải dự định của ta, con đường tà ma cũng chưa bao giờ có hai chữ thỏa hiệp." Nghĩ đến đây, Phương Nguyên không khỏi bật cười. Quay đầu lại, nhàn nhạt nhìn đệ đệ này một cái, nói: "Ngươi lui ra đi.""
+},
+{
+"id": "ch01_seg_16",
+"text_vi": "Phương Chính trong lòng sợ hãi, cảm giác ánh mắt ca ca giống như lưỡi dao lạnh lẽo lại sắc bén, cứ như xuyên thủng đến chỗ sâu nhất trong nội tâm hắn.\n\nDưới ánh mắt này, hắn như người trần truồng trong tuyết lạnh, không có bí mật gì đáng nói đến.\n\n"Vậy ngày mai gặp, ca ca" Lập tức không dám nói nhiều, Phương Chính từ từ đóng cửa phòng, thưa dạ trở ra."
+}
+]

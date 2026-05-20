@@ -1,0 +1,30 @@
+FROM pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    git \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --upgrade pip
+
+RUN pip install --no-cache-dir \
+    runpod \
+    requests \
+    accelerate \
+    transformers \
+    sentencepiece \
+    peft \
+    hf_transfer \
+    huggingface_hub \
+    pillow
+
+RUN pip install --no-cache-dir git+https://github.com/huggingface/diffusers.git@main
+
+COPY worker_zimage_turbo.py /app/handler.py
+
+ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+CMD ["python", "-u", "/app/handler.py"]

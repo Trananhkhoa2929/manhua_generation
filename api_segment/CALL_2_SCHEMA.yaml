@@ -1,0 +1,226 @@
+# CALL 2 — OUTPUT SCHEMA  
+# Định nghĩa cấu trúc JSON output cho Attribute Enrichment
+# Không chứa data, chỉ structure/template
+
+output_format:
+  type: "json_array"
+  description: "Valid JSON array containing enriched segments with 30+ attributes"
+
+fields:
+- name: "id"
+  type: "string"
+  required: true
+
+- name: "chapter_id"
+  type: "string"
+  required: true
+
+- name: "segment_index"
+  type: "integer"
+  required: true
+
+- name: "text_vi"
+  type: "string"
+  required: true
+
+- name: "word_count"
+  type: "integer"
+  required: true
+
+- name: "narrative_mode"
+  type: "enum"
+  required: true
+  values: [ "narration", "internal_monologue", "dialogue", "action", "flashback", "mixed" ]
+
+- name: "has_dialogue"
+  type: "boolean"
+  required: true
+
+- name: "has_flashback"
+  type: "boolean"
+  required: true
+
+- name: "has_inner_monologue"
+  type: "boolean"
+  required: true
+
+- name: "focus_character"
+  type: "string"
+  required: true
+  description: "Primary character being focused on"
+
+- name: "characters_present"
+  type: "array"
+  required: true
+  description: "List of all characters appearing in this segment"
+  items:
+    type: "object"
+    fields:
+    - name: "name"
+      type: "string"
+      required: true
+    - name: "role"
+      type: "enum"
+      required: true
+      values: [ "protagonist", "antagonist", "supporting", "antagonist_background", "narrator_voice" ]
+
+- name: "pov"
+  type: "enum"
+  required: true
+  values: [ "first_person", "close_third", "omniscient" ]
+
+- name: "location"
+  type: "object"
+  required: true
+  description: "Physical or abstract location/setting of segment"
+  fields:
+  - name: "name"
+    type: "string"
+    required: true
+  - name: "type"
+    type: "enum"
+    required: true
+    values: [ "interior", "exterior", "abstract" ]
+  - name: "time_of_day"
+    type: "enum"
+    required: true
+    values: [ "dawn", "morning", "afternoon", "dusk", "night", "unknown" ]
+  - name: "weather"
+    type: "enum"
+    required: true
+    values: [ "clear", "rain", "snow", "storm", "unknown" ]
+  - name: "atmosphere"
+    type: "string"
+    required: false
+
+- name: "emotional_tone"
+  type: "enum"
+  required: true
+  values: [ "resolve", "melancholic", "cold_contempt", "rage", "grief", "tension", "awe", "pride", "warmth", "dread", "neutral_expository", "playful" ]
+
+- name: "emotional_intensity"
+  type: "integer"
+  required: true
+  range: [ 1, 10 ]
+  description: "Intensity of emotional tone (1=subtle, 10=overwhelming)"
+
+- name: "tone_shift"
+  type: "boolean"
+  required: true
+
+- name: "tone_start"
+  type: "string"
+  required: false
+
+- name: "tone_end"
+  type: "string"
+  required: false
+
+- name: "visual_complexity"
+  type: "enum"
+  required: true
+  values: [ "low", "medium", "high" ]
+  description: "Visual complexity level for panel generation"
+
+- name: "key_visual"
+  type: "string"
+  required: true
+  description: "Main visual element/action to depict"
+
+- name: "suggested_beat_count"
+  type: "integer"
+  required: true
+  range: [ 1, 6 ]
+  description: "Minimum number of dramatic/action beats to split this segment into before panel generation"
+
+- name: "suggested_panel_count"
+  type: "integer"
+  required: true
+  range: [ 2, 8 ]
+  description: "Estimated total physical comic panels for this segment; usually 1 beat maps to 1.5-2.5 panels"
+
+- name: "text_density"
+  type: "enum"
+  required: true
+  values: [ "low", "medium", "high" ]
+
+- name: "prev_segment_id"
+  type: "string|null"
+  required: true
+
+- name: "next_segment_id"
+  type: "string|null"
+  required: true
+
+- name: "transition_in"
+  type: "enum|null"
+  required: true
+  values: [ "continuation", "cut", "flashback_enter", "flashback_exit", "scene_change", "character_enter", "time_skip" ]
+
+- name: "transition_out"
+  type: "enum|null"
+  required: true
+  values: [ "continuation", "cut", "flashback_enter", "flashback_exit", "scene_change", "character_enter", "time_skip" ]
+
+- name: "tags"
+  type: "array"
+  required: true
+  description: "Contextual tags (e.g., action_sequence, revelation, quiet_moment)"
+
+- name: "special_notes"
+  type: "string"
+  required: false
+  description: "Any special notes for panel/animation team"
+
+constraints:
+- "Each segment MUST have all required fields"
+- "Enum values MUST match exactly (lowercase, underscores)"
+- "suggested_beat_count MUST be the number of dramatic/action beats before panel generation"
+- "suggested_panel_count MUST be >= suggested_beat_count"
+- "Use pacing ratio: 1 beat should usually map to 1.5-2.5 panels"
+- "Output MUST be a valid JSON array wrapped in [ ]"
+- "NO markdown code blocks, NO explanations"
+- "Output MUST be ONLY the JSON array, nothing else"
+
+example:
+  output: |
+    [
+      {
+        "id": "ch01_seg_01",
+        "chapter_id": "ch01",
+        "segment_index": 1,
+        "text_vi": "...",
+        "word_count": 142,
+        "narrative_mode": "internal_monologue",
+        "has_dialogue": false,
+        "has_flashback": true,
+        "has_inner_monologue": true,
+        "focus_character": "Xuân Thu Thiền",
+        "characters_present": [
+          {"name": "Xuân Thu Thiền", "role": "supporting"},
+          {"name": "Phương Nguyên", "role": "protagonist"}
+        ],
+        "pov": "close_third",
+        "location": {
+          "name": "Sacred Peak",
+          "type": "exterior",
+          "time_of_day": "unknown",
+          "weather": "unknown",
+          "atmosphere": "revelatory, supernatural"
+        },
+        "emotional_tone": "awe",
+        "emotional_intensity": 8,
+        "tone_shift": false,
+        "visual_complexity": "high",
+        "key_visual": "Xuân Thu Thiền's resurrection glow",
+        "suggested_beat_count": 2,
+        "suggested_panel_count": 4,
+        "text_density": "high",
+        "prev_segment_id": null,
+        "next_segment_id": "ch01_seg_02",
+        "transition_in": null,
+        "transition_out": "continuation",
+        "tags": ["revelation", "action_sequence", "emotional_peak"],
+        "special_notes": "Need glowing aura effect, 3 thought bubbles for inner conflict"
+      }
+    ]

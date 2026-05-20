@@ -1,0 +1,2015 @@
+beats:
+- beat_id: b001
+  order: 1
+  source_segment_ids:
+  - n001_s001
+  beat_summary: Xây dựng bối cảnh vũ trụ huyền ảo về Sông Thời Gian và báu vật thần thoại Xuân Thu Thiền.
+  beat_type:
+    primary: establishing
+    secondary:
+    - atmosphere
+  story_purpose: introduce_location
+  characters: []
+  location:
+    name: Hư không thần thoại
+    spatial_change: false
+    relevant_details:
+    - La bàn khắc chữ Hán cổ
+    - Dòng thác ánh sáng
+  time:
+    current_time: Thời đại truyền thuyết
+    duration: long
+    pacing: slow
+  conflict:
+    exists: false
+    type: informational
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Dòng sông ánh sáng cuộn chảy
+    - Con ve sầu ngọc bích phát sáng xanh
+    should_show:
+    - Tinh bàn thời gian cổ xưa
+    optional_show:
+    - Bụi tinh vân lấp lánh
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần những đại cảnh thị giác hoành tráng để định vị đây là truyện tiên hiệp/huyền huyễn cao cấp.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 1
+    layer: beats
+- beat_id: b002
+  order: 2
+  source_segment_ids:
+  - n001_s002
+  - n001_s003
+  beat_summary: Phơi bày sự hoài nghi của người đời thông qua việc mô tả cái giá tàn khốc khi sử dụng thực tế.
+  beat_type:
+    primary: exposition
+    secondary:
+    - tension
+  story_purpose: provide_information
+  characters: []
+  location:
+    name: Không gian thế tục bàn tán và Hang động hiến tế ma đạo
+    spatial_change: true
+    relevant_details:
+    - Bóng dáng người phàm thì thầm
+    - Hình ảnh cơ thể bị bào mòn lõi năng lượng
+  time:
+    current_time: Quá khứ vô định
+    duration: short
+    pacing: normal
+  conflict:
+    exists: true
+    type: informational
+    description: Sự xung đột giữa ham muốn đảo ngược thời gian và nỗi sợ hãi cái giá mất mạng cùng thuyết âm mưu lừa bịp.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Hai phàm nhân vô diện thì thào
+    - Lồng ngực nam tử bị vòng xoáy đen rút cạn tu vi
+    should_show:
+    - Phông nền đỏ máu tà mị
+    optional_show:
+    - Bóng mây xám
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 3
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Biến những dòng văn mô tả khô khan thành hình ảnh có tác động mạnh tới tâm lý người đọc.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 1
+    layer: beats
+- beat_id: b003
+  order: 3
+  source_segment_ids:
+  - n001_s004
+  - n001_s005
+  beat_summary: Phương Nguyên lâm đường cùng buộc phải đánh cược mạng sống, kết quả hồi sinh thành công về quá khứ đầy ngoạn
+    mục.
+  beat_type:
+    primary: reveal
+    secondary:
+    - action
+    - emotional_shift
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Sống sót / Thực chứng kết quả trọng sinh
+    emotion_start: Quyết tuyệt đánh cược đường cùng
+    emotion_end: Lạnh lùng, thức tỉnh, tự tin nắm bắt định mệnh
+    visible_emotion: Thần thái thâm trầm, sắc bén, ngạo nghễ nhìn nhận thực tế
+    hidden_emotion: Một chút chấn động ngầm khi nhận ra mình thực sự sống lại
+    action: Giơ đôi tay thiếu niên lên tự chiêm nghiệm, ngắm nhìn ngọn lửa sinh mệnh mới bùng lên
+    body_language: Đứng sừng sững chính diện giữa luồng linh khí hộ thể màu vàng
+  location:
+    name: Vách núi đen trắng (Quá khứ) chuyển sang Gia tộc học đường (Hiện tại)
+    spatial_change: true
+    relevant_details:
+    - Bóng lưng thủy mặc đen trắng của Ma hoàng
+    - Tạo hình thiếu niên 15 tuổi đầy màu sắc rực rỡ
+  time:
+    current_time: Điểm khởi đầu hiện tại (Năm Phương Nguyên 15 tuổi)
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: 'Sự chuyển hóa tư duy nội tâm của Phương Nguyên: Từ việc ''buộc phải vội vã sử dụng vì cùng đường'' sang
+      ''sự thật sắt thép xảy ra trước mắt - đã sống lại''.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng lưng Phương Nguyên trên vách đá đứng trước truy binh
+    - Cận cảnh Phương Nguyên thiếu niên nhìn đôi bàn tay mình
+    should_show:
+    - Luồng lửa linh khí vàng óng quanh người
+    optional_show:
+    - Trường bào xanh lục đậm viền chữ vạn cổ xưa
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đây là điểm nổ cao trào của toàn bộ Prologue để chính thức dẫn dắt độc giả bước vào hành trình trả thù của ma
+      đầu.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 1
+    layer: beats
+- beat_id: b004
+  order: 4
+  source_segment_ids:
+  - n001_s006
+  beat_summary: Phương Nguyên nhìn lại thực tại, nội tâm tiếc nuối món chí bảo và thản nhiên nhớ lại việc từng thảm sát mười
+    vạn người để luyện chế nó.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - atmosphere
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: speaker
+    goal: Đánh giá lại tài sản và thực lực hiện tại sau khi trọng sinh.
+    emotion_start: Tỉnh táo
+    emotion_end: Trầm lắng, tiếc nuối của một ma đầu
+    visible_emotion: Thần thái lạnh lùng, tĩnh lặng như nước
+    hidden_emotion: Sự tiếc nuối công sức tu vi kiếp trước
+    action: Đứng bất động suy nghĩ giữa không gian học đường
+    body_language: Đứng thẳng, tóc xõa dài, bao quanh là tiếng mưa rơi rả rích
+  location:
+    name: Học đường sảnh
+    spatial_change: false
+    relevant_details:
+    - Khung cửa gỗ cổ trang
+    - Thời tiết đổ mưa
+  time:
+    current_time: Thời điểm hiện tại
+    duration: short
+    pacing: slow
+  conflict:
+    exists: false
+    type: internal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cận cảnh gương mặt thiếu niên Phương Nguyên với ánh mắt sâu thẳm
+    should_show:
+    - Bối cảnh căn phòng u tối đổ bóng xanh dương
+    optional_show:
+    - Chữ SFX mưa rơi tak tak
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần một panel tĩnh đặc tả cận mặt để độc giả lắng lại, cảm nhận chiều sâu tâm lý và sự tàn nhẫn của nhân vật.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 2
+    layer: beats
+- beat_id: b005
+  order: 5
+  source_segment_ids:
+  - n001_s007
+  beat_summary: Phương Nguyên xòe tay kiểm tra và nhận định Xuân Thu Thiền không được mang theo bên người kiếp này.
+  beat_type:
+    primary: reaction
+    secondary:
+    - reveal
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Xác nhận sự tồn tại của Xuân Thu Thiền trên cơ thể hiện tại.
+    emotion_start: Tiếc nuối
+    emotion_end: Chấp nhận thực tại trắng tay
+    visible_emotion: Hành động giơ tay dứt khoát nhưng trống rỗng
+    hidden_emotion: Sự thất vọng ngầm
+    action: Xòe ngửa lòng bàn tay ra trước mắt để nhìn ngắm
+    body_language: Cánh tay giơ lên, các ngón tay mở rộng
+  location:
+    name: Học đường sảnh
+    spatial_change: false
+    relevant_details:
+    - Lòng bàn tay trống rỗng không có thực thể cổ trùng
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: normal
+  conflict:
+    exists: true
+    type: informational
+    description: Sự mâu thuẫn giữa kết quả mong muốn (mang theo Tiên Cổ để làm bá chủ) và thực tế trước mắt (không thấy tăm
+      hơi Cổ đâu).
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cận cảnh lòng bàn tay của Phương Nguyên
+    - Ảo ảnh ve sầu trong suốt mờ ảo đang tan rã
+    should_show:
+    - Những vệt mưa rơi thẳng đứng làm phông nền
+    optional_show:
+    - 'Dòng chữ ẩn hiện trong bóng tối: GU ARE THE ESSENCE OF HEAVEN AND EARTH'
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Hình ảnh bàn tay trống rỗng hoặc ảo ảnh tan rã là biểu tượng rõ ràng cho cụm từ 'không mang theo'.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 2
+    layer: beats
+- beat_id: b006
+  order: 6
+  source_segment_ids:
+  - n001_s008
+  beat_summary: Cung cấp kiến thức nền tảng mang tính hệ thống về các chủng loại Cổ trùng trong thiên địa dưới dạng tranh
+    minh họa minh văn.
+  beat_type:
+    primary: exposition
+    secondary:
+    - atmosphere
+  story_purpose: provide_information
+  characters: []
+  location:
+    name: Không gian minh văn bách khoa
+    spatial_change: true
+    relevant_details:
+    - Tranh vẽ các loài Cổ kỳ dị như đóa hoa, sâu bọ hung tợn
+  time:
+    current_time: Vô định
+    duration: long
+    pacing: slow
+  conflict:
+    exists: false
+    type: informational
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Nền giấy da dê cổ kính
+    - Hình ảnh Cổ trùng mang con mắt lớn có cánh
+    should_show:
+    - Đóa hoa hồng đen gai góc tà mị
+    optional_show:
+    - Các vệt mực loang lổ vết máu cũ
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Giúp trực quan hóa và làm giảm sự khô khan cho đoạn văn giới thiệu khái niệm cài đặt hệ thống (Info-dump).
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 3
+    layer: beats
+- beat_id: b007
+  order: 7
+  source_segment_ids:
+  - n001_s009
+  - n001_s010
+  beat_summary: Phương Nguyên suy luận logic về Xuân Thu Thiền, từ đó rũ bỏ nuối tiếc, vực dậy dã tâm kiêu hùng muốn tự tay
+    nghịch thiên luyện Cổ lại từ đầu.
+  beat_type:
+    primary: emotional_shift
+    secondary:
+    - reveal
+    - internal_thought
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Xác lập mục tiêu chiến lược và củng cố ý chí kiên định kiếp này.
+    emotion_start: Trầm lắng hoài nghi
+    emotion_end: Chí khí ngút trời, ngạo nghễ, đầy dã tâm bá chủ
+    visible_emotion: Nụ cười mỉm tự tin sắc sảo, đôi mắt ma tính tỏa ra ánh nhìn áp bức
+    hidden_emotion: Ý chí kiên định thép nguội không gì phá vỡ
+    action: Cười ngạo nghễ bộc lộ bản lĩnh Ma hoàng
+    body_language: Gương mặt bất động nhìn thẳng, biểu cảm cơ mặt giãn ra đầy thách thức
+  location:
+    name: Học đường gian phòng
+    spatial_change: false
+    relevant_details:
+    - Phông nền tối chuyển màu đỏ tím rực rỡ thể hiện dã tâm bùng cháy
+  time:
+    current_time: Hiện tại
+    duration: short
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: Sự chiến thắng của ý chí tự lực cánh sinh ('ta tự luyện chế lại') đối với sự hụt hẫng khách quan ('không
+      đem theo bảo vật').
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cận cảnh gương mặt Phương Nguyên cười nhếch mép ngạo nghễ
+    - Hình ảnh con ve sầu tan biến thành đốm sáng nhỏ ở ô phụ
+    should_show:
+    - Ánh sáng tương phản đỏ tía bốc lên quanh nhân vật
+    optional_show:
+    - Đôi mắt đen sâu thẳm sắc bén
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Sự thay đổi biểu cảm từ lạnh lùng sang cười tự tin là điểm đắt giá để khẳng định khí chất vô song của nhân vật
+      chính.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 3
+    layer: beats
+- beat_id: b008
+  order: 8
+  source_segment_ids:
+  - n001_s011
+  beat_summary: Phương Nguyên phân tích lợi thế thông tin tối thượng của mình bao gồm các kho tàng báu vật, dòng chảy lịch
+    sử và danh sách thiên kiêu tương lai.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - exposition
+  story_purpose: provide_information
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: observer
+    goal: Xác định các lợi thế thông tin (Ký ức) để lập kế hoạch chiếm đoạt tiên cơ.
+    emotion_start: Điềm tĩnh
+    emotion_end: Lý trí, tự tin
+    visible_emotion: Không hiển thị (Dưới dạng bóng silhouette trắng ẩn dụ)
+    hidden_emotion: Sự tính toán lạnh lùng của một kẻ nắm giữ tương lai
+    action: Hình dung về kho tàng ký ức trong não bộ
+    body_language: Bóng lưng trắng xóa quay mặt bước vào khoảng không đen tối
+  location:
+    name: Cung điện ký ức (Ẩn dụ)
+    spatial_change: true
+    relevant_details:
+    - Rương báu lơ lửng
+    - Hình vẽ bóng ma đen trắng
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: slow
+  conflict:
+    exists: false
+    type: informational
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Chiếc rương gỗ cổ kính mở nắp cùng trang sức vàng ngọc phát sáng
+    - Bóng silhouette trắng của Phương Nguyên tóc dài
+    should_show:
+    - Phông nền đen tuyền loang lổ vệt mực
+    optional_show:
+    - Các đốm sáng nhỏ quanh rương báu
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần một trang dọc dài mang tính biểu đạt đồ họa cao để phân tách các tầng thông tin về ký ức.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 4
+    layer: beats
+- beat_id: b009
+  order: 9
+  source_segment_ids:
+  - n001_s012
+  beat_summary: Phương Nguyên bộc lộ dã tâm tối cao dựa trên nền tảng 500 năm chiến đấu và khổ tu thực chiến để trùng kích
+    thiên hạ.
+  beat_type:
+    primary: character_development
+    secondary:
+    - reveal
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Kích hoạt ý chí kiên định độc hành ma đạo để chuẩn bị bước vào cuộc chiến sinh tồn thực tế.
+    emotion_start: Tự tin lý trí
+    emotion_end: Hào khí ngút trời, cuồng ngạo, dã tâm ma đầu đỉnh phong
+    visible_emotion: Tấm lưng cơ bắp gồng cứng, tóc bay cuồng loạn thể hiện sức chiến đấu kinh hoàng
+    hidden_emotion: Ý chí sắt đá muốn bước lên rất hiệu quả nhất của thế giới
+    action: Gồng mình bộc phát khí thế cự ma
+    body_language: Quay lưng về phía màn hình, hai tay buông xuôi, bả vai và cơ lưng co thắt mạnh mẽ
+  location:
+    name: Không gian ý chí Ma đạo (Ẩn dụ)
+    spatial_change: false
+    relevant_details:
+    - Các luồng hắc khí cuồn cuộn xung quanh cơ thể
+  time:
+    current_time: Hiện tại
+    duration: short
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: 'Lời khẳng định đanh thép chống lại mọi nghịch cảnh: Có thực chiến 500 năm, ta sẽ nghiền nát tất cả để lên
+      đỉnh.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Đại cận cảnh tấm lưng trần cơ bắp cuồn cuộn của nam tử
+    - Mái tóc đen dài bay xõa tung hoang dại sang bên phải
+    should_show:
+    - Phông nền khói mực đen trắng cuộn trào sắc nét
+    optional_show:
+    - Đai thắt lưng da bản lớn màu tím sẫm
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đây là cú chốt hạ thị giác cực mạnh (Impact Panel) để kết thúc chương 1, tạo ấn tượng không thể phai mờ về hình
+      tượng 'Cự ma kiêu hùng'.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 4
+    layer: beats
+- beat_id: b010
+  order: 10
+  source_segment_ids:
+  - n001_s013
+  beat_summary: Phương Nguyên thu liễm chí khí hào hùng, đưa tay chống cằm suy nghĩ nghiêm túc về những khó khăn thực tế trước
+    mắt.
+  beat_type:
+    primary: reaction
+    secondary:
+    - internal_thought
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Trấn tĩnh tinh thần, bắt đầu hoạch định bước đi đầu tiên sau khi trọng sinh.
+    emotion_start: Hào hùng cuồng ngạo
+    emotion_end: Trầm lắng, tập trung lý trí ở mức độ cao nhất
+    visible_emotion: Đầu mày nhíu chặt, sắc diện nghiêm nghị đăm chiêu
+    hidden_emotion: Sự tính toán chuẩn xác và lạnh lùng của một lão quái vật
+    action: Đưa tay lên chống cằm trầm ngâm
+    body_language: Đứng tĩnh lặng nửa người, ngón tay co lại đặt dưới cằm suy nghĩ
+  location:
+    name: Học đường gian phòng
+    spatial_change: false
+    relevant_details:
+    - Song cửa gỗ mờ tối phía sau
+  time:
+    current_time: Hiện tại
+    duration: short
+    pacing: slow
+  conflict:
+    exists: false
+    type: internal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cận cảnh Phương Nguyên chống cằm suy nghĩ nghiêng nghiêng góc mặt sắc sảo
+    should_show:
+    - Hiệu ứng bóng tối bao quanh căn phòng
+    optional_show:
+    - Bong bóng thoại bo góc mượt mà
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tạo nhịp đệm chuyển từ trạng thái hưng phấn sang trạng thái phân tích logic của một bộ não chiến lược.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 5
+    layer: beats
+- beat_id: b011
+  order: 11
+  source_segment_ids:
+  - n001_s014
+  - n001_s015
+  beat_summary: Phương Nguyên mổ xẻ những chướng ngại vật khách quan bao gồm khoảng cách địa lý của các kho tàng và việc bản
+    thân chưa hề khai mở không khiếu.
+  beat_type:
+    primary: exposition
+    secondary:
+    - tension
+  story_purpose: provide_information
+  characters: []
+  location:
+    name: Bản đồ thế giới quan và Giải phẫu nội thể học quan
+    spatial_change: true
+    relevant_details:
+    - Đường mũi tên đỏ băng qua núi đồi
+    - X-quang lồng ngực và mạch máu đỏ rực rỡ
+  time:
+    current_time: Không gian tư duy khái niệm
+    duration: long
+    pacing: normal
+  conflict:
+    exists: true
+    type: informational
+    description: Sự mâu thuẫn khốc liệt giữa kho kiến thức đồ sộ trong đầu và hiện trạng phàm nhân vô lực, không khiếu chưa
+      mở trên thực tế cơ thể.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bản đồ cổ nét đứt đỏ uốn lượn xuyên núi
+    - Lồng ngực nam tử phơi bày mạch máu đỏ rực hiển thị cấu trúc tu luyện
+    should_show:
+    - Các dấu X màu đỏ nổi bật biểu thị ranh giới hiểm nguy
+    optional_show:
+    - Không khiếu u tối ở đan điền
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Băm nhỏ thông tin cài đặt lore thành các biểu tượng thị giác có tính tương phản cực cao để độc giả dễ hấp thụ.
+  notes: Studio ghép 2 phân đoạn này vào chung một trang cuộn rất mượt mà.
+  origin:
+    source_model: Gemini
+    cluster: 5
+    layer: beats
+- beat_id: b012
+  order: 12
+  source_segment_ids:
+  - n001_s016
+  beat_summary: Phương Nguyên tự nhận định mình hiện tại yếu hơn cả lợn rừng, từ đó đưa ra quyết sách bắt buộc phải ẩn nhẫn
+    lợi dụng tài nguyên của gia tộc để đạt Tam chuyển.
+  beat_type:
+    primary: reveal
+    secondary:
+    - character_development
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: 'Định hình con đường đi ngắn hạn: Mượn lực gia tộc.'
+    emotion_start: Nhìn nhận yếu kém thực tế
+    emotion_end: Kiên định, quyết đoán, sẵn sàng lợi dụng ngoại vật
+    visible_emotion: Không có diện mạo cụ thể (Dưới dạng bóng đen ma mị tóc bay)
+    hidden_emotion: Tâm lý thực dụng tối tăm của một đại ma đầu hành sự bất chấp
+    action: Lập lời tuyên cáo chiến lược nội tâm
+    body_language: Bóng lưng đen đặc sừng sững, đan điền tỏa sáng trắng rực rỡ
+  location:
+    name: Không gian ma đạo tương phản ẩn dụ
+    spatial_change: false
+    relevant_details:
+    - Hình vẽ lợn rừng nanh nhọn hung bạo bên trái
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: Sự chấp nhận hạ mình lợi dụng gia tộc (nơi hắn ghét bỏ hoặc sẽ quay lưng) để đổi lấy sự sinh tồn và tài nguyên
+      thăng tiến ngắn hạn.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Con lợn rừng thủy mặc hung dữ nanh nhọn hoắt
+    - Bóng đen ma hoàng sừng sững có điểm sáng trắng rực rỡ ở eo bụng
+    should_show:
+    - Các vệt mực trắng đen loang lổ như khói độc bão bùng
+    optional_show:
+    - Mái tóc đen dài bay cuồng loạn
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đóng lại chuỗi suy nghĩ triết lý bằng một quyết định hành động mang tính cốt lõi cho toàn bộ hồi 1 của tác phẩm.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 5
+    layer: beats
+- beat_id: b013
+  order: 13
+  source_segment_ids:
+  - n001_s017
+  - n001_s018
+  beat_summary: Phương Nguyên nhìn nhận sơn trại bằng nhãn quan vĩ mô của một cự phách Ma đạo, phân tích tính chất lồng giam
+    bảo hộ của nơi này.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - atmosphere
+  story_purpose: provide_information
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Định vị lại giá trị an toàn tạm thời của gia tộc để đưa ra sách lược ẩn nhẫn.
+    emotion_start: Lý trí mưu lược
+    emotion_end: Ẩn nhẫn trầm mặc
+    visible_emotion: Diện mạo thản nhiên, lạnh lùng lãnh đạm
+    hidden_emotion: Sự khinh miệt sâu sắc đối với sơn trại nhỏ bé
+    action: Ngồi xếp bằng thiền định suy ngẫm
+    body_language: Tư thế ngồi kiên định, hai tay buông thõng trên đùi, quanh thân bọc linh khí xanh mờ
+  location:
+    name: Học đường nội phòng / Không gian lồng giam ẩn dụ
+    spatial_change: true
+    relevant_details:
+    - Khung song sắt nhà tù màu đen che chắn trước màn hình
+  time:
+    current_time: Hiện tại đêm
+    duration: long
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự chấp nhận tạm thời bị kìm hãm tự do trong 'lồng giam' gia tộc để đổi lấy sự an toàn tuyệt đối khi còn
+      yếu phàm nhân.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng người trắng silhouette uốn lượn trên nền đen kịt
+    - Phương Nguyên ngồi thiền định phía sau song sắt nhà tù ẩn dụ
+    should_show:
+    - Gương mặt cận nghiêng lãnh đạm của Phương Nguyên thiếu niên
+    optional_show:
+    - Luồng linh khí xoáy nhẹ ở ngực màu xanh
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần những panel mang tính biểu tượng đồ họa cao (như song sắt lồng giam) để cụ thể hóa khái niệm triết lý 'nhà
+      giam an toàn'.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 6
+    layer: beats
+- beat_id: b014
+  order: 14
+  source_segment_ids:
+  - n001_s019
+  - n001_s020
+  beat_summary: Phương Nguyên đặt mục tiêu Tam chuyển để rời núi và hướng tầm nhìn về sự kiện Khai Khiếu Đại Diển ngày mai.
+  beat_type:
+    primary: reveal
+    secondary:
+    - transition
+    - internal_thought
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Xác lập mốc giới hạn thăng tiến (Tam chuyển) và bước ngoặt khởi đầu (Khai khiếu).
+    emotion_start: Ẩn nhẫn chịu đựng
+    emotion_end: Kiên định bước vào con đường Cổ sư đầy thách thức
+    visible_emotion: Bóng lưng cô độc bước đi vững chãi
+    hidden_emotion: Ý chí ma đầu ngút trời thách thức toàn bộ ngọn núi hoang vu
+    action: Cất bước bộ hành xuyên qua địa hình hoang dã ý chí
+    body_language: Dáng đi thẳng thừng, tà áo bay nhẹ theo bước di chuyển hướng về phía trước
+  location:
+    name: Ngọn núi hoang vu hoang vắng
+    spatial_change: true
+    relevant_details:
+    - Địa hình đá vách trần trụi
+    - Các cành cây khô nhọn rách rưới ở biên cạnh
+  time:
+    current_time: Điểm chuyển giao tương lai gần (Ngày mai)
+    duration: short
+    pacing: normal
+  conflict:
+    exists: true
+    type: external
+    description: Sự đối lập giữa một phàm nhân đơn độc bước đi và sự bao la hiểm trở của ngọn núi hoang vu cần phải vượt qua
+      bằng thực lực Cổ sư.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng silhouette đen nhỏ bé của Phương Nguyên bước đi chính giữa đại cảnh dọc dài
+    - Rặng núi đá trần trụi và cây khô mọc hai bên vách
+    should_show:
+    - Các khối bong bóng thoại viền gai lớn xếp dọc rơi tự do
+    optional_show:
+    - Vết đất nứt nẻ dưới chân
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đại cảnh kết thúc chương (Ending spread) cần độ thoáng lớn và tính biểu tượng cao để khơi gợi sự tò mò tối đa
+      cho người xem lật sang chương mới.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 6
+    layer: beats
+- beat_id: b015
+  order: 15
+  source_segment_ids:
+  - n001_s021
+  beat_summary: Phương Nguyên nhìn mưa đêm, mỉa mai suy ngẫm về hệ thống 'tư chất' bẩm sinh trước thềm Khai Khiếu Đại Điển.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - reaction
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Xem nhẹ và mỉa mai định kiến quy chuẩn của thế giới phàm tục.
+    emotion_start: Trầm lắng
+    emotion_end: Khinh miệt mỉa mai
+    visible_emotion: Nụ cười thoáng qua, gương mặt nghiêng trầm tĩnh
+    hidden_emotion: Sự thấu suốt định mệnh của một lão quái vật 500 năm
+    action: Nhìn ra ngoài cửa sổ
+    body_language: Đứng bất động bên cửa sổ, tay buông thõng
+  location:
+    name: Bên cửa sổ phòng
+    spatial_change: false
+    relevant_details:
+    - Song cửa gỗ
+    - Mưa đêm
+  time:
+    current_time: Đêm
+    duration: short
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự đối lập giữa nỗi sợ tư chất phàm tục kiếp trước và sự coi thường ngoại vật kiếp này.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Gương mặt góc nghiêu sắc sảo của Phương Nguyên và bong bóng thoại tâm lý
+    should_show:
+    - Bối cảnh phòng tối trầm lắng tông màu xanh sẫm
+    optional_show:
+    - Vệt mưa rơi ngoài cửa sổ
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần một khung tĩnh đặc tả để bộc lộ rõ tư duy mỉa mai của main trước khi có nhân vật khác phá vỡ không gian.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 7
+    layer: beats
+- beat_id: b016
+  order: 16
+  source_segment_ids:
+  - n001_s022
+  beat_summary: Âm thanh cửa mở cắt ngang dòng suy nghĩ, Cổ Nguyệt Phương Chính thò đầu vào và lên tiếng hỏi han anh trai.
+  beat_type:
+    primary: reveal
+    secondary:
+    - dialogue
+    - action
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Tìm kiếm anh trai, thể hiện sự quan tâm ngây thơ bẩm sinh.
+    emotion_start: Bình thường
+    emotion_end: Thắc mắc, hơi lo lắng
+    visible_emotion: Khuôn mặt ngơ ngác, giọng nói gọi to
+    hidden_emotion: Sự dựa dẫm vô thức vào người anh trai tài hoa (kiếp này chưa bộc lộ rạn nứt)
+    action: Đẩy cửa vào phòng
+    body_language: Tay đẩy cánh cửa gỗ, bước chân khép nép nhẹ nhàng
+  location:
+    name: Cửa phòng gỗ
+    spatial_change: true
+    relevant_details:
+    - Cánh cửa gỗ cổ trang
+    - Bản lề phát ra tiếng động
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: false
+    type: interpersonal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Hành động cửa phòng mở ra kèm SFX phát ra tiếng động
+    - Gương mặt giống Phương Nguyên của Phương Chính thò vào
+    should_show:
+    - Ánh sáng vàng ấm rực hắt ra từ khe cửa
+    optional_show:
+    - Băng vải quấn quanh tay của Phương Chính
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tiếng cửa mở và hành động bước vào cần được tách panel để tạo nhịp kịch tính chuyển đổi bối cảnh.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 7
+    layer: beats
+- beat_id: b017
+  order: 17
+  source_segment_ids:
+  - n001_s023
+  beat_summary: Phương Chính bước hẳn vào phòng hỏi han; Phương Nguyên quay đầu nhìn lại đứa em trai song sinh với ánh mắt
+    đầy phức tạp xa xăm.
+  beat_type:
+    primary: atmosphere
+    secondary:
+    - reaction
+  story_purpose: clarify_relation
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: observer
+    goal: Đánh giá lại người em trai – kẻ từng là nỗi đau và là kẻ thù kiếp trước.
+    emotion_start: Lạnh lùng
+    emotion_end: Phức tạp, thâm trầm trầm mặc
+    visible_emotion: Ánh mắt sâu sắc bén không đổi, tư thế tĩnh quay đầu nhìn khách quan
+    hidden_emotion: Sự cân nhắc giữa tình thân kiếp này và thù hận kiếp trước
+    action: Quay đầu nhìn Phương Chính
+    body_language: Đứng bên vách cửa sổ tối, tà áo rũ nhẹ nhìn về vùng sáng
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: speaker
+    goal: Nhắc nhở anh trai tránh xa cửa sổ ướt mưa.
+    emotion_start: Thắc mắc
+    emotion_end: Quan tâm ngây ngô
+    visible_emotion: Tư thế khép nép đứng trong sảnh phòng
+    hidden_emotion: ''
+    action: Nói lời hỏi han anh trai
+    body_language: Đứng chắp tay nhẹ phía trước, dáng người hơi gầy
+  location:
+    name: Toàn cảnh phòng học đường
+    spatial_change: false
+    relevant_details:
+    - Vách ngăn hình vòm cung tròn trung tâm phòng
+    - Rèm che mờ ảo
+  time:
+    current_time: Hiện tại đêm
+    duration: short
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự xung đột ngầm trong tâm lý Phương Nguyên khi đối diện với Phương Chính thời thiếu niên ngây thơ.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Toàn cảnh đại sảnh phòng chia cắt hai vùng sáng tối
+    - Phương Chính đứng nói chuyện và Phương Nguyên đứng nhìn lại
+    should_show:
+    - Kết cấu nội thất gỗ cổ kính phong cách Trung Hoa cổ đại
+    optional_show:
+    - Các vệt mưa rơi mờ nhạt ngoài ô cửa tròn
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Sử dụng đại cảnh góc rộng để phân tách khoảng cách vật lý và tâm lý của hai nhân vật cốt lõi.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 7
+    layer: beats
+- beat_id: b018
+  order: 18
+  source_segment_ids:
+  - n001_s024
+  beat_summary: Phương Nguyên liếc mắt nhìn Phương Chính, lập tức thu hồi toàn bộ cảm xúc phức tạp để trở lại trạng thái lạnh
+    lùng ma đạo.
+  beat_type:
+    primary: reaction
+    secondary:
+    - internal_thought
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Giấu kín tâm cơ nội tâm, thiết lập trạng thái đề phòng lạnh nhạt.
+    emotion_start: Phức tạp xa xăm
+    emotion_end: Lạnh lùng, thấu suốt như băng tuyết
+    visible_emotion: Ánh mắt mở to liếc nhìn sắc lẹm, cơ mặt bất động
+    hidden_emotion: Sự phân tích bản chất của người em trai song sinh
+    action: Liếc mắt nhìn Phương Chính
+    body_language: Đầu giữ tĩnh, nhãn cầu dịch chuyển liếc mạnh sang góc
+  location:
+    name: Gian phòng học đường
+    spatial_change: false
+    relevant_details: []
+  time:
+    current_time: Hiện tại đêm
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: false
+    type: internal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Đại cận cảnh (Macro shot) đôi mắt đen sâu thẳm sắc bén của Phương Nguyên
+    should_show:
+    - Chữ hiệu ứng SFX GLANCE thể hiện hành động liếc nhìn
+    optional_show:
+    - Khối bóng đổ tối mờ quanh hốc mắt
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần một khung hình cận chi tiết (Detail panel) để nhấn mạnh sự chuyển đổi tâm lý từ 'phức tạp' sang 'lạnh lùng
+      thường nhật' của main.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 8
+    layer: beats
+- beat_id: b019
+  order: 19
+  source_segment_ids:
+  - n001_s025
+  beat_summary: Phương Chính rụt rè chắp tay đứng phân trần lý do đóng cửa sổ và nhắc nhở anh trai ngủ sớm kẻo cậu mợ lo lắng.
+  beat_type:
+    primary: dialogue
+    secondary:
+    - action
+  story_purpose: clarify_relation
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: speaker
+    goal: Giải thích hành động tránh bị hiểu lầm và thể hiện sự quan tâm gia đình phàm tục.
+    emotion_start: Rụt rè
+    emotion_end: Lo lắng, chân thành
+    visible_emotion: Đầu mày hơi nhíu, ánh mắt nhìn xuống ái ngại, dáng đứng khép nép
+    hidden_emotion: Sự tự ti vô thức khi đứng trước người anh trai luôn được coi là thiên tài
+    action: Nói lời giải thích hỏi han
+    body_language: Đứng hơi khum vai, bàn tay phải giơ mở nhẹ trước ngực để phân trần
+  - character_id: char_phuong_nguyen
+    role_in_beat: listener
+    goal: Lắng nghe một cách khách quan, thu thập dữ liệu thực tại.
+    emotion_start: Lạnh lùng
+    emotion_end: Điềm tĩnh lặng thấu
+    visible_emotion: Đứng im lặng đón nghe thoại
+    hidden_emotion: ''
+    action: Lắng nghe
+    body_language: Đứng khuất bóng tối
+  location:
+    name: Gian phòng học đường
+    spatial_change: false
+    relevant_details:
+    - Cửa sổ gỗ chạm khắc phía sau
+  time:
+    current_time: Hiện tại
+    duration: short
+    pacing: normal
+  conflict:
+    exists: true
+    type: interpersonal
+    description: 'Sự chênh lệch tâm lý sâu sắc: Người em trai đầy rụt rè, quan tâm tới quy chuẩn gia tộc phàm nhân đối lập
+      với người anh mang linh hồn đại ma đầu vĩ mô.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Phương Chính đứng nghiêng người khép nép, tay giơ phân trần
+    - Chuỗi bong bóng thoại tròn xếp dọc thể hiện lời giải thích dồn dập
+    should_show:
+    - Kết cấu song cửa gỗ cổ kính làm phông nền phía sau
+    optional_show:
+    - Băng vải quấn cổ tay trắng của Phương Chính
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tách chuỗi câu thoại dài thành các bước bubble phân bổ dọc khung hình để người đọc quét mắt cuộn nhịp nhàng.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 8
+    layer: beats
+- beat_id: b020
+  order: 20
+  source_segment_ids:
+  - n001_s024
+  beat_summary: Phương Chính hồi tưởng lại tuổi thơ, nơi hắn luôn chấp nhận sự cô độc bẩm sinh của anh trai như một đặc quyền
+    của thiên tài.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - atmosphere
+  story_purpose: provide_information
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Giải thích lý do bản thân không bất ngờ trước thái độ lạnh nhạt của anh trai.
+    emotion_start: Bình thường
+    emotion_end: Mơ hồ hoài niệm
+    visible_emotion: Hình ảnh cậu bé chạy theo bóng lưng anh
+    hidden_emotion: Sự xa cách tích tụ
+    action: Hồi tưởng về thời thơ ấu
+    body_language: Chạy vươn tay về phía trước
+  location:
+    name: Hành lang ký ức
+    spatial_change: true
+    relevant_details: []
+  time:
+    current_time: Quá khứ tuổi thơ
+    duration: long
+    pacing: slow
+  conflict:
+    exists: false
+    type: internal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng dáng Phương Chính nhỏ chạy đuổi theo Phương Nguyên lớn hơn phía trước
+    should_show:
+    - Các hộp thoại trần thuật chạy dọc xếp lớp
+    optional_show:
+    - Nền gradient xám đen
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tái hiện nền tảng tâm lý kéo dài từ nhỏ đến lớn của hai anh em.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: beats
+- beat_id: b021
+  order: 21
+  source_segment_ids:
+  - n001_s025
+  beat_summary: Phương Chính đối diện với mặc cảm hèn mọn, tự ví mình như một con kiến hôi bất lực dưới ánh hào quang của
+    anh trai.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - emotional_shift
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Bộc lộ sự tự ti thảm hại trong tâm thức.
+    emotion_start: Hoài niệm
+    emotion_end: Tuyệt vọng, tự ti hèn mọn
+    visible_emotion: Dáng đứng lạc lõng, cúi đầu nhìn con kiến dưới luồng sáng spotlight
+    hidden_emotion: Sự suy sụp tinh thần
+    action: Đứng nhìn con kiến bò
+    body_language: Vươn tay bất lực, sau đó thu người nhìn xuống đất
+  location:
+    name: Vực thẳm nội tâm
+    spatial_change: false
+    relevant_details:
+    - Vòng tròn ánh sáng đơn độc
+    - Con kiến nhỏ
+  time:
+    current_time: Thực tại tâm lý
+    duration: instant
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự mâu thuẫn giữa ngoại hình song sinh giống hệt nhau và giá trị bản thân bị coi như rác rưởi.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cảnh Phương Chính nhỏ bé đứng dưới luồng sáng rọi thẳng, nhìn xuống con kiến hôi chân thực
+    should_show:
+    - Hộp thoại 'Hắn cảm thấy mình chỉ bằng một con kiến hôi...'
+    optional_show:
+    - Bóng tối dày đặc bao quanh
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần hình ảnh biểu tượng con kiến hôi để khắc sâu từ ngữ ẩn dụ của nguyên tác vào thị giác độc giả.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: beats
+- beat_id: b022
+  order: 22
+  source_segment_ids:
+  - n001_s026
+  beat_summary: Phương Chính oán hận trời cao bất công khi ban cho anh trai tư chất kim cương còn mình chỉ là sỏi đá ven đường.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - reveal
+  story_purpose: clarify_relation
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: observer
+    goal: Oán trách sự thiên vị của số phận.
+    emotion_start: Tuyệt vọng
+    emotion_end: Oán hận, ghen tị ngầm
+    visible_emotion: Gương mặt đau khổ lúc nhỏ khi đứng nhìn anh trai tỏa sáng
+    hidden_emotion: Nỗi đau bị ngó lơ
+    action: Nhìn lại cảnh bộc lộ tư chất lúc nhỏ
+    body_language: Tay ôm ngực đau đớn
+  location:
+    name: Không gian ký ức lập tộc
+    spatial_change: true
+    relevant_details:
+    - Hai hài nhi sơ sinh
+    - Bóng tộc trưởng khen ngợi Phương Nguyên
+  time:
+    current_time: Quá khứ
+    duration: short
+    pacing: normal
+  conflict:
+    exists: true
+    type: internal
+    description: Sự ghen tị bộc phát khi nhận ra sự phân cấp giai cấp đối xử ngay từ khi sinh ra.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Hình ảnh hai hài nhi sơ sinh (một bé khóc lớn với SFX AAAGH!)
+    - Cảnh Phương Nguyên nhỏ được bề trên đặt tay xoa đầu khen ngợi khi Phương Chính đứng u sầu kế bên
+    should_show:
+    - Hộp thoại triết lý về kim cương và hòn đá
+    optional_show:
+    - Tà áo xanh của Phương Nguyên
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: 'Tái hiện nguồn gốc của nỗi hận: Sự phân biệt đối xử của gia tộc thế gia từ thuở sơ sinh.'
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: beats
+- beat_id: b023
+  order: 23
+  source_segment_ids:
+  - n001_s027
+  beat_summary: Áp lực dư luận biến thành tảng đá đè nặng, khiến Phương Chính tự căm ghét gương mặt mình, dần chìm vào u uất
+    và cúi đầu cam chịu.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - atmosphere
+    - tension
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Chịu đựng áp lực tinh thần và tự giam hãm bản thân trong im lặng.
+    emotion_start: Ghen tị
+    emotion_end: Tự căm ghét bản thân (Self-loathing), trầm cảm u uất
+    visible_emotion: Đầu cúi gằm, tóc xõa che nửa mặt u tối
+    hidden_emotion: Sự bế tắc muốn bùng nổ
+    action: Cúi đầu im lặng
+    body_language: Quay lưng hoặc quay nghiêng nửa người, đầu chúi thấp xuống, vai buông thõng bất lực
+  location:
+    name: Không gian thực tại sảnh tối
+    spatial_change: true
+    relevant_details:
+    - Bóng đám đông vô diện xì xầm
+  time:
+    current_time: Hiện tại tâm lý tích lũy
+    duration: long
+    pacing: slow
+  conflict:
+    exists: true
+    type: external
+    description: Sự đè nén của dư luận xã hội ('Đệ đệ của Phương Nguyên') triệt tiêu hoàn toàn bản sắc cá nhân của Phương
+      Chính.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Đám đông bóng xám vô diện thì thầm với bong bóng thoại 'Ồ, là đệ đệ của Phương Nguyên...'
+    - Cận cảnh góc nghiêng đầu cúi gằm u tối của Phương Chính
+    should_show:
+    - Chữ hiệu ứng CHATTER mờ ảo quanh đám đông
+    optional_show:
+    - Các vệt mực loang lổ trên phông nền
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Khép lại chuỗi phân tích tâm lý bằng hình ảnh dồn nén đỉnh điểm (Cúi đầu, ít nói), chuẩn bị cho bước ngoặt bùng
+      nổ ở lễ khai khiếu ngày mai.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 9
+    layer: beats
+- beat_id: b015
+  order: 15
+  source_segment_ids:
+  - n001_s028
+  - n001_s029
+  beat_summary: Phương Nguyên bóc trần thảm cảnh gia đình năm 3 tuổi và lột mặt nạ cướp đoạt tài sản ma quỷ độc ác của cậu
+    mợ dưới danh nghĩa nhận nuôi.
+  beat_type:
+    primary: reveal
+    secondary:
+    - internal_thought
+    - tension
+  story_purpose: provide_information
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Giải mã bản chất giả tạo của mối quan hệ huyết thống hiện tại.
+    emotion_start: Lãnh đạm
+    emotion_end: Khinh miệt sâu sắc
+    visible_emotion: Nụ cười mỉm nhắm mắt cười nhạo nhạt nhòa
+    hidden_emotion: Ý thức cảnh giác tuyệt đối trước kẻ thù gia tộc
+    action: Hồi tưởng thảm kịch cha mẹ qua đời và sự bóc lột của cậu mợ
+    body_language: Đứng tĩnh lặng trong sảnh gỗ phòng
+  location:
+    name: Chiến trường hoang dã và Gian sảnh cậu mợ
+    spatial_change: true
+    relevant_details:
+    - Máu tươi loang lổ
+    - Hàm răng quỷ trắng xóa trên nền đỏ
+  time:
+    current_time: Quá khứ năm 3 tuổi và thời thơ ấu
+    duration: long
+    pacing: normal
+  conflict:
+    exists: true
+    type: external
+    description: 'Sự xung đột giai cấp tài sản sâu sắc: Cậu mợ công khai chiếm đoạt di sản của cô nhi và đối xử hà khắc.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Xác cha mẹ chết đầy máu
+    - Cậu mợ biến thành bóng đen ma quỷ cười toe toét sắc lẹm trên nền đỏ gắt
+    should_show:
+    - Phương Nguyên nhắm mắt cười khẩy ở ô phụ trên
+    optional_show:
+    - Các vết hắc khí văng loang
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 3
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Sự chuyển dịch tạo hình cậu mợ từ hiền hậu sang bóng quỷ đỏ là rất hiệu quả nghệ thuật biểu đạt lòng tham con
+      người.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: beats
+- beat_id: b016
+  order: 16
+  source_segment_ids:
+  - n001_s030
+  beat_summary: Phương Nguyên tiết lộ bí mật bản thể là người xuyên không mang tri thức Trái Đất, buộc phải đeo mặt nạ lạnh
+    lùng để sinh tồn trước áp lực dư luận.
+  beat_type:
+    primary: reveal
+    secondary:
+    - character_development
+    - atmosphere
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Làm rõ nguồn gốc của hai chữ 'thiên tài' bấy lâu nay người đời sùng bái.
+    emotion_start: Khinh miệt
+    emotion_end: Điềm tĩnh lý trí tuyệt đối
+    visible_emotion: Gương mặt nhỏ tuổi lạnh lùng vô cảm ngồi viết thư pháp
+    hidden_emotion: Tư duy trưởng thành của một linh hồn già dặn từ Trái Đất
+    action: Hiển lộ tài hoa văn thơ mưu sinh
+    body_language: Ngồi ngay ngắn cầm bút lông, sau lưng có bóng linh hồn đeo kính hiện đại bao bọc
+  location:
+    name: Thư phòng ẩn dụ xuyên không
+    spatial_change: true
+    relevant_details:
+    - Bóng nam tử đeo kính hiện đại
+    - Bút lông thư pháp
+  time:
+    current_time: Thời niên thiếu thời đại trước
+    duration: long
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự mâu thuẫn giữa mong muốn 'ẩn nhẫn giấu tài' và áp lực 'cuộc sống gian khổ khốn khó' buộc phải lộ diện.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng ma linh hồn hiện đại đeo kính đứng sau lưng Phương Nguyên nhỏ tuổi đang viết chữ
+    should_show:
+    - Dòng chữ trần thuật giải thích bản chất Đường thi Tống từ
+    optional_show:
+    - Các đốm sáng trắng nhạt nhòa nền
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đây là đại cảnh rất đắt giá khẳng định thuộc tính người xuyên không, tạo nét chấm phá huyền bí độc đáo cho art
+      style.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: beats
+- beat_id: b017
+  order: 17
+  source_segment_ids:
+  - n001_s031
+  - n001_s032
+  beat_summary: Phương Nguyên vạch rõ bản chất đãi ngộ tốt thực chất chỉ là một vụ đầu tư kinh tế của cậu mợ, đồng thời dự
+    đoán sự chèn ép thù hận từ Phương Chính tương lai.
+  beat_type:
+    primary: foreshadowing
+    secondary:
+    - conflict
+    - reveal
+  story_purpose: build_tension
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Đón đầu hiểm họa từ người em trai ruột thịt và định hình tâm lý không khoan nhượng.
+    emotion_start: Điềm tĩnh
+    emotion_end: Lạnh lùng, khinh miệt thách thức định mệnh
+    visible_emotion: Cận mặt nghiêng thâm trầm, ánh mắt lạnh lẽo nhìn bàn tay khổng lồ đè nén xuống
+    hidden_emotion: Ý chí Ma đạo lạnh lùng chuẩn bị nghiền nát mọi chèn ép tương lai
+    action: Đọc vị sự đố kỵ ngầm của Phương Chính
+    body_language: Hiển thị bàn tay khổng lồ tiền cảnh che phủ mặt Phương Chính u tối
+  location:
+    name: Không gian đàn áp tâm thức
+    spatial_change: true
+    relevant_details:
+    - Bàn tay khổng lồ đè xuống
+    - Chữ đỏ rực rỡ '...ĐỂ CHÈN ÉP TA'
+  time:
+    current_time: Hiện tại dịch chuyển dự báo tương lai kiếp trước
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: true
+    type: interpersonal
+    description: 'Sự rạn nứt vĩnh viễn của tình cốt nhục: Đứa em trai ngu muội bị lợi dụng sẽ dùng tư chất Giáp đẳng để điên
+      cuồng làm khó dễ, chèn ép ca ca.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Đại cận cảnh bàn tay khổng lồ tiền cảnh xòe rộng che phủ góc nhìn
+    - Gương mặt Phương Chính đố kỵ nhìn qua kẽ tay
+    - Dòng chữ đỏ thẫm chốt đáy
+    should_show:
+    - Cảnh cậu mợ dắt tay Phương Chính đi trước bỏ rơi Phương Nguyên đơn độc
+    optional_show:
+    - Bóng tối bao phủ hoàn toàn nền
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 3
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cú chốt hạ bằng bàn tay khổng lồ đè nén và chữ đỏ tạo hiệu ứng Cliffhanger kinh điển, kết thúc rõ ràng chương
+      truyện dẫn nhập.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 10
+    layer: beats
+- beat_id: b024
+  order: 24
+  source_segment_ids:
+  - n001_s033
+  beat_summary: Phương Nguyên nhìn nhận lại thực tế trớ trêu của kiếp trước khi buổi lễ khai khiếu phơi bày tư chất Bính đẳng
+    hèn mọn của hắn và tôn vinh tư chất Giáp đẳng của Phương Chính.
+  beat_type:
+    primary: reveal
+    secondary:
+    - internal_thought
+    - transition
+  story_purpose: provide_information
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Mổ xẻ nguyên nhân dẫn đến tấn bi kịch bị chèn ép ở kiếp trước.
+    emotion_start: Lý trí điềm tĩnh
+    emotion_end: Mỉa mai định mệnh
+    visible_emotion: Bóng lưng quay lại cô độc, gương mặt nhỏ tuổi trầm mặc đứng trong mảng tối
+    hidden_emotion: Sự thấu suốt bản chất bất công của thế gian
+    action: Hồi tưởng về bước ngoặt lật ngược vị thế của hai anh em
+    body_language: Đứng bất động quay lưng về phía camera
+  location:
+    name: Cung điện tâm thức / Sảnh Khai khiếu kiếp trước
+    spatial_change: true
+    relevant_details:
+    - Bàn tay bề trên kéo Phương Chính đi về vùng sáng
+  time:
+    current_time: Hiện tại lồng ghép hồi ức
+    duration: long
+    pacing: normal
+  conflict:
+    exists: true
+    type: informational
+    description: 'Sự trớ trêu của vận mệnh: Kẻ hưởng danh thiên tài mười mấy năm hóa ra chỉ là phế vật Bính đẳng, còn kẻ vô
+      danh lại là chân mệnh thiên kiêu Giáp đẳng.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng lưng tóc dài cô đơn của Phương Nguyên ở khung đầu
+    - 'Cảnh cắt chia đôi: Phương Nguyên nhỏ đứng cô độc trong tối bên trái, Phương Chính cười tươi được dắt đi bên phải'
+    should_show:
+    - Các khối bong bóng thoại oval răng cưa nhỏ rải rác dọc trang
+    optional_show:
+    - Mảng tối đen tuyền ngăn cách
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 3
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Cần cấu trúc cuộn dọc băm nhỏ lời kể để lột tả trọn vẹn cú lật ngược tình thế (Vị trí đảo chiều) của hai anh em.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 11
+    layer: beats
+- beat_id: b025
+  order: 25
+  source_segment_ids:
+  - n001_s034
+  beat_summary: Bùng nổ hào khí và sát ý Ma đạo khi Phương Nguyên dứt khoát thừa nhận nỗi oán hận định mệnh kiếp trước, biến
+    nó thành động lực nghịch thiên cải mệnh kiếp này.
+  beat_type:
+    primary: reveal
+    secondary:
+    - emotional_shift
+    - tension
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Giải phóng dồn nén nội tâm, tuyên cáo ý chí phục thù kết chương.
+    emotion_start: Mỉa mai trầm lắng
+    emotion_end: Sát khí ngút trời, căm hờn bạo liệt, kiên định ma tính
+    visible_emotion: Đôi mắt trợn to sắc lẹm rực lửa căm hờn, cơ mặt gồng gắt
+    hidden_emotion: Ý chí sắt đá quyết tâm giẫm nát mọi chèn ép kiếp này
+    action: Tuyên cáo câu trả lời nội tâm đanh thép
+    body_language: Đại cận cảnh đặc tả cơ diện mặt biến đổi kịch tính
+  location:
+    name: Không gian ma tính bùng nổ
+    spatial_change: true
+    relevant_details:
+    - Tranh minh họa Phi Long và Phượng Hoàng rơi
+    - Bong bóng chữ thoại màu đỏ 'CÓ!'
+  time:
+    current_time: Hiện tại thời điểm dứt chương
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: Sự thừa nhận thẳng thắn nỗi oán hận số phận bất công để lấy đó làm bàn đạp biến kiếp này thành cuộc tàn sát.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Tranh Thanh Long ngậm lửa bay lên và Hỏa Phụng Hoàng gãy cánh rơi thẳng xuống đất
+    - Đại cận cảnh chính diện đôi mắt căm hờn trợn to của Phương Nguyên
+    - Chữ thoại viết tay màu đỏ tươi rực sáng 'CÓ!' ở đáy cùng
+    should_show:
+    - Luồng hắc khí thư pháp cuồn cuộn cuồng bạo
+    optional_show:
+    - Các mảng màu đỏ tía tà mị quanh hốc mắt
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 3
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đây là cấu trúc làm Cliffhanger (điểm treo cao trào) mẫu mực để kết thúc toàn bộ Chương 1 mạn họa.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 11
+    layer: beats
+- beat_id: b026
+  order: 26
+  source_segment_ids:
+  - n001_s035
+  beat_summary: Phương Nguyên khoanh tay đứng lặng dưới mưa đêm, rũ bỏ hoàn toàn mọi oán hận phàm tục nhờ nhãn quan 500 năm
+    thấu suốt động cơ của kẻ thù.
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - reaction
+    - atmosphere
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Triệt tiêu sự thù hận vô ích, nâng tầm tư duy lên góc nhìn biện chứng khách quan.
+    emotion_start: Trầm lắng
+    emotion_end: Bình thản tuyệt đối, không gợn sóng
+    visible_emotion: Gương mặt thản nhiên lãnh đạm, ánh mắt tĩnh lặng như nước lặng
+    hidden_emotion: Sự thấu suốt nhân sinh tối cao
+    action: Đứng khoanh tay trước ngực nhìn mưa suy ngẫm
+    body_language: Tư thế đứng thẳng kiên định, hai tay khoanh chặt đầy phòng thủ và kiểm soát
+  location:
+    name: Học đường gian phòng
+    spatial_change: false
+    relevant_details:
+    - Song cửa sổ gỗ cổ kính đổ bóng tối
+  time:
+    current_time: Hiện tại đêm mưa
+    duration: short
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự chiến thắng của lý trí 500 năm trước những kích động thù hận phàm tục tầm thường.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cận cảnh Phương Nguyên khoanh tay đứng trầm mặc với ánh mắt thâm trầm
+    should_show:
+    - Những vệt mưa rơi trắng xóa xiên vẹo ngoài song cửa gỗ
+    optional_show:
+    - Hào quang xanh lạnh từ cửa sổ hắt vào phòng
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tạo khoảng lặng triết học cao độ trước khi bộc lộ triết lý tàn khốc ở các beat sau.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 12
+    layer: beats
+- beat_id: b027
+  order: 27
+  source_segment_ids:
+  - n001_s036
+  beat_summary: Visual hóa quy luật tàn khốc 'Mạnh được yếu thua' của thế giới thông qua hình tượng ẩn dụ một con nhện khổng
+    lồ đang săn bắt con bướm trên mạng nhện.
+  beat_type:
+    primary: exposition
+    secondary:
+    - atmosphere
+    - tension
+  story_purpose: provide_information
+  characters: []
+  location:
+    name: Không gian mạng nhện ẩn dụ
+    spatial_change: true
+    relevant_details:
+    - Tơ nhện dày đặc chằng chịt, con nhện đen mang nhiều mắt nhỏ phát sáng
+  time:
+    current_time: Vô định tư duy
+    duration: instant
+    pacing: normal
+  conflict:
+    exists: true
+    type: external
+    description: 'Quy luật sinh học khốc liệt không thể đảo ngược: Kẻ mạnh ăn thịt kẻ yếu để sinh tồn.'
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Con nhện đen gớm ghiếc đang áp sát con bướm phát sáng xanh dính trên mạng nhện
+    should_show:
+    - Hình ảnh mờ nhạt của cậu mợ và kẻ thù lồng ghép ở ô phụ trên
+    optional_show:
+    - Các sợi tơ nhện phản chiếu ánh lân tinh nhạt
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Biến đổi các từ ngữ lý thuyết ('Nhược nhục cường thực') thành hình ảnh ngụ ngôn có tác động mạnh mẽ đến tư duy
+      độc giả.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 12
+    layer: beats
+- beat_id: b028
+  order: 28
+  source_segment_ids:
+  - n001_s037
+  beat_summary: Phương Nguyên tuyên cáo dã tâm 'Đại đạo trường sinh', sẵn sàng biến cả thế gian thành địch thủ và dấn thân
+    vào con đường độc hành sát kiếp trùng trùng.
+  beat_type:
+    primary: reveal
+    secondary:
+    - character_development
+    - tension
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Khẳng định ý chí độc tôn Ma đạo, tuyên chiến với định mệnh khốc liệt.
+    emotion_start: Điềm tĩnh
+    emotion_end: Dã tâm bùng cháy ngút trời, lạnh lùng tột đỉnh
+    visible_emotion: Ánh mắt sắc bén thâm trầm, luồng linh khí tím sẫm bao phủ cơ thể rực rỡ
+    hidden_emotion: Ý chí sắt đá bất khuất không gì lay chuyển nổi
+    action: Bộc phát khí thế cự ma nội tâm kết chương
+    body_language: Đứng sừng sững diện diện diện, tay giơ nhẹ tích tụ năng lượng tím sẫm ma tính
+  location:
+    name: Không gian ý chí Ma đạo
+    spatial_change: true
+    relevant_details:
+    - Biển người tranh đoạt ngã xuống dưới chân, ngôi sao bốn cánh phát sáng rực rỡ trên đỉnh trời
+  time:
+    current_time: Thời điểm dứt chương 1
+    duration: short
+    pacing: fast
+  conflict:
+    exists: true
+    type: external
+    description: Cuộc chiến độc hành chống lại toàn bộ thế giới quy luật của một đại ma đầu cầu trường sinh.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Hình vẽ phàm nhân vươn tay vật lộn đẫm máu hướng về ngôi sao sáng
+    - Cận cảnh Phương Nguyên bộc phát linh khí tím ma mị đầy dã tâm kiêu hùng
+    should_show:
+    - Các khối bong bóng thoại viền gai nhọn lớn xếp dọc chạy thẳng đứng
+    optional_show:
+    - Những vệt hắc khí xé rách phông nền
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đây là cú chốt hạ cao trào sử thi (Grand finale split) bắt buộc phải đẩy tối đa mỹ thuật để làm Cliffhanger.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 12
+    layer: beats
+- beat_id: b026
+  order: 26
+  source_segment_ids:
+  - n001_s033
+  beat_summary: 'Phương Nguyên xác lập tối cao ý chí: Đi con đường Ma đạo cốt lõi không thỏa hiệp, rũ bỏ chấp niệm phục thù
+    tầm thường.'
+  beat_type:
+    primary: internal_thought
+    secondary:
+    - atmosphere
+    - reveal
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Xác định rõ bản chất đường lối tu luyện độc hành.
+    emotion_start: Điềm tĩnh lý trí
+    emotion_end: Cuồng ngạo, kiên định sắt đá tối cao
+    visible_emotion: Bóng lưng vĩ ngạn tóc trắng cất bước đi bộ hành đơn độc vượt núi thây xương máu
+    hidden_emotion: Ý chí Ma đạo độc tôn bất hoại
+    action: Sải bước tiến lên rất hiệu quả tu luyện trong tâm tưởng
+    body_language: Dáng đi sừng sững quay lưng kiêu hùng
+  location:
+    name: Núi thây ý chí
+    spatial_change: true
+    relevant_details:
+    - Máu tươi văng tung tóe loang lổ nền giấy trắng
+  time:
+    current_time: Không gian tâm thức
+    duration: long
+    pacing: slow
+  conflict:
+    exists: false
+    type: internal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Bóng lưng Phương Nguyên cất bước đi bộ dọc núi thây rỉ máu rực rỡ
+    - Khối chữ thoại bản nền đen gai lớn chốt hạ đáy trang
+    should_show:
+    - Chữ viết phông đỏ 'ĐÃ ĐỊNH TRƯỚC SÁT KIẾP...' ở đỉnh khung
+    optional_show:
+    - Vệt khói hắc khí văng
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Đại cảnh dọc dài mang tính biểu tượng triết học tối cao định vị phong thái cho cả bộ truyện mạn họa.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 13
+    layer: beats
+- beat_id: b027
+  order: 27
+  source_segment_ids:
+  - n001_s034
+  beat_summary: Phương Nguyên quay mặt lạnh nhạt ra lệnh đuổi Phương Chính bước ra khỏi phòng tu luyện bế quan.
+  beat_type:
+    primary: action
+    secondary:
+    - dialogue
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_phuong_nguyen
+    role_in_beat: active
+    goal: Cắt ngang giao tiếp, giữ khoảng không bế quan.
+    emotion_start: Ma tính cuồng ngạo
+    emotion_end: Lạnh nhạt lãnh đạm thường nhật
+    visible_emotion: Gương mặt quay nghiêng thản nhiên phát lệnh, ánh mắt sắc sảo nhạt
+    hidden_emotion: Sự xem thường tột độ sự vô tri phàm phu
+    action: Nói lời hạ lệnh đuổi người
+    body_language: Quay mặt ra sau bả vai trái nhìn chéo
+  location:
+    name: Học đường gian phòng
+    spatial_change: false
+    relevant_details: []
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: true
+    type: interpersonal
+    description: Sự lạnh nhạt dứt khoát của người anh cắt đứt hoàn toàn mong muốn phân trần gia tộc của người em phàm tục.
+  dialogue:
+  - dialogue_id: dlg034
+    speaker: Phương Nguyên
+    listener:
+    - Cổ Nguyệt Phương Chính
+    text: NGƯỜI LUI RA ĐI.
+    intent: Hạ lệnh đuổi người ngắn gọn dứt khoát
+    should_be_preserved: true
+    can_be_shortened: false
+    can_be_split: false
+  visual_priority:
+    must_show:
+    - Cận cảnh khuôn mặt Phương Nguyên quay nghiêng bình thản phát ngôn
+    - Bong bóng thoại 'Người lui ra đi.' đặt đỉnh khung
+    should_show:
+    - Họa tiết song cửa gỗ cổ sẫm nền phòng
+    optional_show:
+    - Bóng mái tóc rủ mượt
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tách khung chân dung phát lệnh để tạo thế dứt khoát, cắt đứt mạch lải nhải của Phương Chính trang trước.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 13
+    layer: beats
+- beat_id: b028
+  order: 28
+  source_segment_ids:
+  - n001_s035
+  - n001_s036
+  beat_summary: Phương Chính gánh chịu áp lực ánh mắt sắc lẹm như dao nhọn của Phương Nguyên, rơi vào ảo ảnh tinh thần thấy
+    mình trần truồng đóng băng giữa bão tuyết hoang dã bế tắc.
+  beat_type:
+    primary: reaction
+    secondary:
+    - tension
+    - emotional_shift
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Chịu đựng áp lực sát ý và cố gắng tiếp nhận cú sốc tinh thần.
+    emotion_start: Lo lắng phân trần
+    emotion_end: Kinh hãi sụp đổ, hoảng hốt bàng hoàng, cảm giác phơi bày vô vọng
+    visible_emotion: Cơ thể cởi trần run rẩy đứng chính diện giữa bão tuyết trắng, mắt trợn to hoảng hốt
+    hidden_emotion: Sự hoảng sợ tột độ tận sâu lõi tâm hồn trước uy lực của lão quái
+    action: Rơi vào trạng thái ảo ảnh đóng băng tinh thần
+    body_language: Hai vai khum buông xuôi, tay gồng run rẩy chân sải bước bất lực
+  location:
+    name: Gian phòng phòng sảnh chuyển chập Bão tuyết hoang dã ẩn dụ
+    spatial_change: true
+    relevant_details:
+    - Vòng xoáy gió tuyết mịt mù trắng xóa
+    - Đôi mắt trừng to vệt hồng ngoại của Phương Nguyên
+  time:
+    current_time: Thực tại chập ảo giác tâm lý
+    duration: short
+    pacing: slow
+  conflict:
+    exists: true
+    type: internal
+    description: Sự sụp đổ hoàn toàn lớp phòng vệ bí mật nội tâm của Phương Chính trước ánh nhìn thấu suốt sắc bén của anh
+      trai.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Đại cận cảnh ô mắt trừng sắc lẹm kèm chữ SFX GLANCE
+    - Hình thể thiếu niên cởi trần đứng bất lực gồng mình giữa vòng xoáy bão tuyết trắng mịt mù
+    - Dòng chữ trần thuật đỏ rực chạy dọc hai đầu khung dọc
+    should_show:
+    - Gương mặt hốt hoảng ái ngại của Phương Chính ở ô khung phụ nhỏ góc trên
+    optional_show:
+    - Chữ viết tay tiếng anh HUH? nhỏ nhỏ bên vai
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Màn bùng nổ áp lực tinh thần này cần được kéo giãn tối đa bằng khung hình ẩn dụ bão tuyết để gia tăng sắc thái
+      kịch tính khép đóng Chương 1.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 13
+    layer: beats
+- beat_id: b029
+  order: 29
+  source_segment_ids:
+  - n001_s038
+  beat_summary: Phương Chính kinh hãi nói lời từ biệt ngắn ngủi, từ từ khép cánh cửa gỗ phòng lại để tháo lui khỏi tầm áp
+    bức của anh trai.
+  beat_type:
+    primary: dialogue
+    secondary:
+    - action
+  story_purpose: advance_plot
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Lập tức kết thúc giao tiếp để rút lui an toàn.
+    emotion_start: Kinh hãi sụp đổ
+    emotion_end: Hoảng sợ, khép nép phục tùng
+    visible_emotion: Diện mạo bàng hoàng ái ngại, giọng thoại ngập ngừng
+    hidden_emotion: Nỗi sợ ám ảnh tâm lý sâu sắc
+    action: Nói lời chào và khép cửa phòng
+    body_language: Bàn tay vịn thanh mép cửa kéo khép lại nhẹ nhàng tránh gây động
+  location:
+    name: Ngạch cửa phòng học đường
+    spatial_change: false
+    relevant_details:
+    - Cửa gỗ ô vuông song thưa
+  time:
+    current_time: Hiện tại
+    duration: instant
+    pacing: fast
+  conflict:
+    exists: false
+    type: interpersonal
+    description: ''
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Cánh cửa gỗ đang khép lại có SFX Creeeak-
+    - Bong bóng thoại gợn sóng 'Vậy ngày mai gặp, ca ca...'
+    should_show:
+    - Bàn tay quấn băng vải bám mép cửa
+    optional_show:
+    - Ánh sáng vàng lọt qua khe
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 1
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: Tạo nhịp đóng cắt không gian biệt lập giữa hai nhân vật.
+  notes: ''
+  origin:
+    source_model: Gemini
+    cluster: 14
+    layer: beats
+- beat_id: b030
+  order: 30
+  source_segment_ids:
+  - n001_s038
+  beat_summary: Phương Chính bước ra hành lang u tối, cúi gằm đầu u sầu chạm tường, sau đó điên cuồng chạy trốn dọc dãy hành
+    lang sâu hút trong hoảng loạn.
+  beat_type:
+    primary: action
+    secondary:
+    - atmosphere
+    - reaction
+  story_purpose: show_emotion
+  characters:
+  - character_id: char_co_nguyet_phuong_chinh
+    role_in_beat: active
+    goal: Trốn chạy thật nhanh khỏi vùng áp lực sát ý của Phương Nguyên.
+    emotion_start: Hoảng sợ khép nép
+    emotion_end: Kinh hoàng, hoảng loạn tột độ, bế tắc tinh thần
+    visible_emotion: Dáng người chạy gấp gập về trước, gương mặt nghiêng u uất khuất bóng tối
+    hidden_emotion: Sự sụp đổ hoàn toàn dũng khí phàm phu
+    action: Chạy trốn vội vã dọc hành lang hành lang sơn trại
+    body_language: Cúi đầu sâu, một tay bám vách vách gỗ (SFX TAP), sau đó sải chân chạy gấp gáp (SFX HUFF HUFF)
+  location:
+    name: Hành lang gỗ sơn trại u tối
+    spatial_change: true
+    relevant_details:
+    - Các dãy cửa phòng gỗ chạy dọc hút sâu vô tận
+    - Cột nhà sẫm màu
+  time:
+    current_time: Hiện tại đêm
+    duration: short
+    pacing: fast
+  conflict:
+    exists: true
+    type: internal
+    description: Sự hoảng loạn cực độ nội tâm của Phương Chính buộc cơ thể phải phản ứng sinh học trốn chạy dồn dập.
+  dialogue: []
+  visual_priority:
+    must_show:
+    - Toàn cảnh hành lang dọc dài u tối hút sâu vô tận
+    - Bóng dáng Phương Chính đang cắm đầu chạy gấp gáp
+    - Các từ chữ SFX HUFF HUFF HUFF rải rác
+    should_show:
+    - Cận cảnh Phương Chính cúi mặt sầu thảm tay chạm tường có chữ TAP
+    optional_show:
+    - Màu sắc xanh lam u minh đè nặng
+  adaptation_need:
+    needs_panel: true
+    likely_panel_count: 2
+    can_merge_with_previous: false
+    can_merge_with_next: false
+    needs_added_panel: false
+    reason: 'Studio đã rất tinh tế khi cụ thể hóa cụm từ ''thưa dạ trở ra'' ngắn ngủi thành 2 tầng hành vi kịch tính: lặng
+      đi đau khổ chạm tường và điên cuồng cắm đầu chạy trốn.'
+  notes: Chính thức khép màn toàn diện Chương 1 mạn họa.
+  origin:
+    source_model: Gemini
+    cluster: 14
+    layer: beats

@@ -1,0 +1,387 @@
+# CALL 1 — BEAT OUTPUT SCHEMA
+# Định nghĩa cấu trúc YAML output cho Segment → Beat Generation
+# Không chứa data, chỉ structure/template
+
+output_format:
+  type: "yaml_object"
+  description: "Valid YAML object with a top-level beats array containing story beats derived from enriched segments"
+
+fields:
+- name: "beat_id"
+  type: "string"
+  required: true
+  validation: "Must match pattern b\\d{3}"
+
+- name: "order"
+  type: "integer"
+  required: true
+  description: "Linear order in chapter, starting from 1"
+
+- name: "chapter_id"
+  type: "string"
+  required: true
+
+- name: "source"
+  type: "object"
+  required: true
+  fields:
+  - name: "segment_ids"
+    type: "array[string]"
+    required: true
+  - name: "verbatim_text_vi"
+    type: "string"
+    required: true
+    description: "Exact source text used for this beat; empty string for fully added beats"
+  - name: "is_added"
+    type: "boolean"
+    required: true
+  - name: "added_reason"
+    type: "string|null"
+    required: true
+
+- name: "beat_summary"
+  type: "string"
+  required: true
+
+- name: "beat_type"
+  type: "object"
+  required: true
+  fields:
+  - name: "primary"
+    type: "enum"
+    required: true
+    values: [ "establishing", "exposition", "reveal", "reaction", "internal_thought", "emotional_shift", "action", "dialogue", "atmosphere", "character_development", "transition" ]
+  - name: "secondary"
+    type: "array[enum]"
+    required: true
+    values: [ "establishing", "exposition", "reveal", "reaction", "internal_thought", "emotional_shift", "action", "dialogue", "atmosphere", "character_development", "transition" ]
+
+- name: "story_purpose"
+  type: "enum"
+  required: true
+  values: [ "introduce_location", "provide_information", "advance_plot", "show_emotion", "clarify_relation", "foreshadow", "comic_relief" ]
+
+- name: "narrative_mode"
+  type: "enum"
+  required: true
+  values: [ "narration", "internal_monologue", "dialogue", "action", "flashback", "visual_metaphor", "mixed" ]
+
+- name: "characters"
+  type: "array"
+  required: true
+  items:
+    type: "object"
+    fields:
+    - name: "character_id"
+      type: "string"
+      required: true
+    - name: "role_in_beat"
+      type: "enum"
+      required: true
+      values: [ "active", "speaker", "listener", "observer", "background" ]
+    - name: "visual_anchor"
+      type: "string"
+      required: true
+    - name: "goal"
+      type: "string"
+      required: true
+    - name: "emotion_start"
+      type: "string"
+      required: true
+    - name: "emotion_end"
+      type: "string"
+      required: true
+    - name: "visible_emotion"
+      type: "string"
+      required: true
+    - name: "hidden_emotion"
+      type: "string"
+      required: true
+    - name: "action"
+      type: "string"
+      required: true
+    - name: "body_language"
+      type: "string"
+      required: true
+
+- name: "location"
+  type: "object"
+  required: true
+  fields:
+  - name: "name"
+    type: "string"
+    required: true
+  - name: "type"
+    type: "enum"
+    required: true
+    values: [ "interior", "exterior", "abstract", "memory", "metaphorical" ]
+  - name: "spatial_change"
+    type: "boolean"
+    required: true
+  - name: "time_of_day"
+    type: "enum"
+    required: true
+    values: [ "dawn", "morning", "afternoon", "dusk", "night", "timeless", "unknown" ]
+  - name: "weather"
+    type: "enum"
+    required: true
+    values: [ "clear", "rain", "snow", "storm", "unknown" ]
+  - name: "atmosphere"
+    type: "string"
+    required: true
+  - name: "relevant_details"
+    type: "array[string]"
+    required: true
+
+- name: "time"
+  type: "object"
+  required: true
+  fields:
+  - name: "current_time"
+    type: "string"
+    required: true
+  - name: "duration"
+    type: "enum"
+    required: true
+    values: [ "instant", "short", "long" ]
+  - name: "pacing"
+    type: "enum"
+    required: true
+    values: [ "fast", "normal", "slow" ]
+  - name: "is_flashback"
+    type: "boolean"
+    required: true
+
+- name: "conflict"
+  type: "object"
+  required: true
+  fields:
+  - name: "exists"
+    type: "boolean"
+    required: true
+  - name: "type"
+    type: "enum"
+    required: true
+    values: [ "internal", "interpersonal", "external", "informational", "none" ]
+  - name: "description"
+    type: "string|null"
+    required: true
+
+- name: "dialogue"
+  type: "array"
+  required: true
+  items:
+    type: "object"
+    fields:
+    - name: "dialogue_id"
+      type: "string"
+      required: true
+      validation: "Must match pattern dlg\\d{3}"
+    - name: "speaker"
+      type: "string"
+      required: true
+    - name: "listener"
+      type: "array[string]"
+      required: true
+    - name: "text"
+      type: "string"
+      required: true
+    - name: "intent"
+      type: "string"
+      required: true
+    - name: "delivery"
+      type: "enum"
+      required: true
+      values: [ "normal", "whisper", "shout", "internal", "narration_box" ]
+    - name: "should_be_preserved"
+      type: "boolean"
+      required: true
+    - name: "can_be_shortened"
+      type: "boolean"
+      required: true
+    - name: "can_be_split"
+      type: "boolean"
+      required: true
+
+- name: "visual"
+  type: "object"
+  required: true
+  fields:
+  - name: "priority"
+    type: "object"
+    required: true
+    fields:
+    - name: "must_show"
+      type: "array[string]"
+      required: true
+    - name: "should_show"
+      type: "array[string]"
+      required: true
+    - name: "optional_show"
+      type: "array[string]"
+      required: true
+  - name: "shot_mapping"
+    type: "array"
+    required: true
+    items:
+      type: "object"
+      fields:
+      - name: "target"
+        type: "string"
+        required: true
+      - name: "shot_type"
+        type: "enum"
+        required: true
+        values: [ "extreme_close", "close", "medium", "wide", "extreme_wide", "overhead", "low_angle", "silhouette", "pov" ]
+      - name: "angle"
+        type: "enum"
+        required: true
+        values: [ "front", "three_quarter", "side", "back", "high", "low", "overhead", "pov" ]
+  - name: "sfx"
+    type: "array"
+    required: true
+    items:
+      type: "object"
+      fields:
+      - name: "sfx_text"
+        type: "string"
+        required: true
+      - name: "trigger_source"
+        type: "string"
+        required: true
+      - name: "visual_style"
+        type: "enum"
+        required: true
+        values: [ "soft", "sharp", "heavy", "echo", "whisper", "impact" ]
+  - name: "color_palette"
+    type: "string|null"
+    required: true
+  - name: "text_overlay_type"
+    type: "enum"
+    required: true
+    values: [ "none", "narration_box", "thought_bubble", "speech_bubble", "caption", "mixed" ]
+
+- name: "adaptation"
+  type: "object"
+  required: true
+  fields:
+  - name: "needs_panel"
+    type: "boolean"
+    required: true
+  - name: "likely_panel_count"
+    type: "integer"
+    required: true
+    range: [ 1, 6 ]
+  - name: "panel_layout_hint"
+    type: "enum"
+    required: true
+    values: [ "single_splash", "vertical_stack", "horizontal_split", "grid_2x2", "inset", "full_bleed", "sequential_strip" ]
+  - name: "can_merge_with_previous"
+    type: "boolean"
+    required: true
+  - name: "can_merge_with_next"
+    type: "boolean"
+    required: true
+  - name: "merge_condition"
+    type: "string|null"
+    required: true
+  - name: "reason"
+    type: "string"
+    required: true
+
+- name: "cluster"
+  type: "integer"
+  required: true
+
+- name: "notes"
+  type: "string"
+  required: true
+
+constraints:
+- "Output MUST be valid YAML"
+- "Output MUST have exactly one top-level key: beats"
+- "beats MUST be a YAML array of beat objects"
+- "NO markdown code blocks, NO explanations"
+- "Each beat MUST include every required field"
+- "source.verbatim_text_vi MUST be exact source text used for this beat, or empty string for fully added beats"
+- "If source.is_added is true, source.added_reason MUST be non-empty"
+- "If narrative_mode is visual_metaphor, source.is_added MUST be true and location.type MUST be abstract or metaphorical"
+- "visual.shot_mapping targets SHOULD correspond to visual.priority.must_show items"
+- "visual.text_overlay_type MUST follow narrative_mode mapping rules"
+- "adaptation.likely_panel_count MUST be between 1 and 6"
+- "cluster MUST increment when location/focus/time mode changes into a new scene block"
+- "If any dialogue[].delivery is internal, visual.text_overlay_type MUST NOT be speech_bubble; use thought_bubble, caption, or mixed"
+- "When one segment is split into multiple beats, each source.verbatim_text_vi MUST contain only the exact sentences used by that beat, not the full parent segment"
+- "Every moving, expressive, or visually central entity in visual.priority.must_show MUST be declared in characters, including spiritual objects and collective entities"
+
+example:
+  output: |
+    beats:
+    - beat_id: b001
+      order: 1
+      chapter_id: ch01
+      source:
+        segment_ids:
+        - ch01_seg_01
+        verbatim_text_vi: "Trong truyền thuyết, thế giới này tồn tại một con sông thời gian..."
+        is_added: false
+        added_reason: null
+      beat_summary: "Dòng sông thời gian và Xuân Thu Thiền được giới thiệu như một đại cảnh huyền thoại."
+      beat_type:
+        primary: establishing
+        secondary:
+        - exposition
+        - atmosphere
+      story_purpose: introduce_location
+      narrative_mode: narration
+      characters: []
+      location:
+        name: "sông thời gian trong truyền thuyết"
+        type: abstract
+        spatial_change: true
+        time_of_day: timeless
+        weather: unknown
+        atmosphere: "huyền bí, vĩ mô, vượt khỏi đời thường"
+        relevant_details:
+        - "dòng sông ánh sáng"
+        - "Xuân Thu Thiền"
+        - "dòng chảy ngược"
+      time:
+        current_time: "thời đại truyền thuyết"
+        duration: long
+        pacing: slow
+        is_flashback: false
+      conflict:
+        exists: false
+        type: none
+        description: null
+      dialogue: []
+      visual:
+        priority:
+          must_show:
+          - "dòng sông thời gian"
+          - "Xuân Thu Thiền phát sáng"
+          should_show:
+          - "tinh quang cổ xưa"
+          optional_show:
+          - "bụi thời gian"
+        shot_mapping:
+        - target: "dòng sông thời gian"
+          shot_type: extreme_wide
+          angle: overhead
+        - target: "Xuân Thu Thiền phát sáng"
+          shot_type: close
+          angle: front
+        sfx: []
+        color_palette: "xanh ngọc, vàng cổ, trắng ánh sao"
+        text_overlay_type: narration_box
+      adaptation:
+        needs_panel: true
+        likely_panel_count: 2
+        panel_layout_hint: single_splash
+        can_merge_with_previous: false
+        can_merge_with_next: false
+        merge_condition: null
+        reason: "Đây là establishing beat cần mở không gian huyền thoại."
+      cluster: 1
+      notes: ""

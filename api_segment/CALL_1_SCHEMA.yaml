@@ -1,0 +1,42 @@
+# CALL 1 — OUTPUT SCHEMA
+# Định nghĩa cấu trúc JSON output cho Boundary Detection
+# Không chứa data, chỉ structure/template
+
+output_format:
+  type: "json_array"
+  description: "Valid JSON array containing all detected segments"
+
+fields:
+- name: "id"
+  type: "string"
+  description: "Segment ID in format: ch{N}_seg_{XX} (example: ch01_seg_01, ch01_seg_02)"
+  required: true
+  validation: "Must match pattern ch\\d{2}_seg_\\d{2}"
+
+- name: "text_vi"
+  type: "string"
+  description: "The exact raw text of this segment from original chapter, unchanged"
+  required: true
+  validation: "Must be extracted verbatim from source, preserving formatting"
+
+constraints:
+- "Each segment MUST have exactly 2 fields: id + text_vi (no additional fields)"
+- "Each id MUST be unique and follow format ch{chapter_num}_seg_{segment_num}"
+- "All text_vi values MUST cover the entire chapter without gaps"
+- "text_vi MUST preserve original formatting (whitespace, line breaks, etc.)"
+- "Output MUST be a valid JSON array wrapped in [ ]"
+- "NO markdown code blocks, NO explanations, NO comments"
+- "Output MUST be ONLY the JSON array, nothing else"
+
+example:
+  output: |
+    [
+      {
+        "id": "ch01_seg_01",
+        "text_vi": "Trong truyền thuyết, thế giới này tồn tại một con sông thời gian..."
+      },
+      {
+        "id": "ch01_seg_02",
+        "text_vi": "Khi Phương Nguyên tiến lên phía trước..."
+      }
+    ]

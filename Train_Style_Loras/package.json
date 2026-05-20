@@ -1,0 +1,16 @@
+{
+  "name": "train-style-loras-prepper",
+  "version": "1.0.0",
+  "description": "Simple tool to scrape manga images for style LoRA training",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "fs-extra": "^11.1.1",
+    "path": "^0.12.7",
+    "sharp": "^0.34.5"
+  }
+}

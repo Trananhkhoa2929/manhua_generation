@@ -1,0 +1,65 @@
+# IDEs and System files
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environments and Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.cookies
+.luottruyen-cookies
+
+# Node/Web Build Artifacts
+**/node_modules/
+**/.next/
+**/.nuxt/
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# Python Cache & Virtual Environments
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Machine Learning Models, Datasets & Large Files
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.exe
+*.dll
+*.so
+*.dylib
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+**/datasets/
+**/output/
+Train_Style_Loras/manhua_lora_full/
+Train_Style_Loras/.sixth/
+Train_Style_Loras/co-chan-nhan/
+
+# SQLite databases
+*.db
+*.sqlite3
+
+# External Toolkits / Studies
+ai-toolkit-study/
