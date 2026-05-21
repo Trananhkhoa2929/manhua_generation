@@ -38,6 +38,7 @@ env.bak/
 venv.bak/
 
 # Machine Learning Models, Datasets & Large Files
+ai-toolkit-study/
 *.tar.gz
 *.zip
 *.rar
@@ -60,6 +61,3 @@ Train_Style_Loras/co-chan-nhan/
 # SQLite databases
 *.db
 *.sqlite3
-
-# External Toolkits / Studies
-ai-toolkit-study/

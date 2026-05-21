@@ -1,0 +1,70 @@
+characters:
+  phuong_nguyen:
+    display_name: "Phuong Nguyen"
+    prompt_name: "Phuong Nguyen"
+    character_ids:
+      - "Phuong Nguyen"
+      - "Phuong Nguyen gia dinh"
+      - "Phuong Nguyen thieu nien"
+      - "Phuong Nguyên"
+      - "Phương Nguyên"
+    prompt_aliases:
+      - "Fang Yuan"
+      - "FangYuan"
+      - "Fang-Yuan"
+      - "Phuong Nguyen"
+      - "Phuong Nguyên"
+      - "Phương Nguyên"
+    timeline:
+      current:
+        age: "15-year-old male youth"
+        face: "sharp jawline, deep cold black eyes, thin emotionless lips, pale skin"
+        hair: "long straight black hair, half-tied with dark ribbon, loose strands framing face"
+        outfit: "dark gray inner robe, black outer hanfu with wide sleeves, simple dark belt"
+        build: "lean, slightly taller than twin brother, straight posture"
+        expression_default: "cold, calculating, emotionless"
+    negative_traits: "warm expression, genuine smile, western features, blonde hair, muscular build, modern clothing"
+
+  phuong_chinh:
+    display_name: "Phuong Chinh"
+    prompt_name: "Phuong Chinh"
+    character_ids:
+      - "Phuong Chinh"
+      - "Phuong Chính"
+      - "Phương Chính"
+    prompt_aliases:
+      - "Fang Zheng"
+      - "FangZheng"
+      - "Fang-Zheng"
+      - "Phuong Chin"
+      - "Phuong Zheng"
+      - "Phuong Chinh"
+      - "Phuong Chính"
+      - "Phương Chính"
+    timeline:
+      current:
+        age: "15-year-old male youth"
+        face: "identical twin face to Phuong Nguyen but softer features, rounder eyes, warmer gaze"
+        hair: "long black hair, neatly tied, cleaner than brother"
+        outfit: "light teal modest inner robe, gray outer tunic, simple accessories"
+        build: "lean, slightly shorter and thinner than twin brother"
+        expression_default: "nervous, earnest, submissive"
+    negative_traits: "confident expression, arrogant pose, western features, blonde hair, modern clothing"
+
+  xuan_thu_thien:
+    display_name: "Xuan Thu Thien"
+    prompt_name: "Xuan Qiu Cicada"
+    character_ids:
+      - "Xuan Thu Thien"
+      - "Xuân Thu Thiền"
+    prompt_aliases:
+      - "Spring Autumn Cicada"
+      - "Xuan Qiu Cicada"
+    timeline:
+      default:
+        age: "ancient relic, timeless"
+        face: "exquisite cicada anatomy, sharp mystical carved facial features"
+        hair: "none"
+        outfit: "body made of ancient translucent jade, encrusted with faint gold filigree"
+        build: "divine insect form, translucent wings"
+    negative_traits: "human features, realistic bug, modern elements"
