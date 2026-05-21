@@ -1,24 +1,3 @@
-# BEAT → PANEL GENERATION RULES v1.0
-# Bộ quy tắc chuyển Story Beat sang Comic Panel cho Manhua dọc (mobile scroll)
-# Áp dụng sau khi đã có beat YAML, trước khi sinh PANEL SCHEMA
-
----
-
-## TỔNG QUAN KIẾN TRÚC
-
-```
-Beat (story unit)
-  └─► Panel Planning (rules này)
-        └─► Panel YAML (schema đầy đủ)
-              └─► Image Generation Prompt
-                    └─► AI Image Generator
-```
-
-Một beat có thể sinh ra 1–6 panel. Không có tỷ lệ cố định.
-Mục tiêu: Panel phải đủ thông tin để AI image generator vẽ mà KHÔNG cần đọc beat gốc.
-
----
-
 ## GROUP A — PHÂN TÁCH (1 Beat → Nhiều Panel)
 
 ### PANEL-R01 — Action Sequence Decomposition

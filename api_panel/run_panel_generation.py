@@ -122,29 +122,88 @@ def build_prompt(
     rules_text: str,
     schema_text: str,
     beats: list[dict[str, Any]],
+    start_order: int = 1,
+    start_page: int = 1,
+    start_panel_on_page: int = 1,
+    total_beats: int | None = None,
+    is_last_chunk: bool = False,
+    previous_chunk_panels: list[dict[str, Any]] | None = None,
 ) -> str:
     beats_yaml = yaml.safe_dump({"beats": beats}, allow_unicode=True, sort_keys=False, width=120)
-    return f"""
+
+    chapter_id = "ch01"
+    if beats and isinstance(beats, list) and len(beats) > 0:
+        chapter_id = beats[0].get("chapter_id", "ch01")
+
+    start_panel_id = f"{chapter_id}_p{start_order:03d}"
+
+    # --- Build CHUNK CONTEXT block ---
+    chunk_beat_ids = [b.get("beat_id", "?") for b in beats if isinstance(b, dict)]
+    chunk_context_lines = [
+        "=== CHUNK CONTEXT ===",
+        f"Chunk chứa {len(beats)} beats: {', '.join(chunk_beat_ids)}",
+    ]
+    if total_beats is not None:
+        chunk_context_lines.append(f"Tổng toàn chapter: {total_beats} beats.")
+
+    chunk_context_lines.extend([
+        f"start_order: {start_order}",
+        f"start_panel_id: {start_panel_id}",
+        f"start_page: {start_page}",
+        f"start_panel_on_page: {start_panel_on_page}",
+    ])
+
+    if start_order > 1:
+        chunk_context_lines.append(
+            f"Đây là chunk tiếp nối. Panel đầu tiên phải có order={start_order}, panel_id={start_panel_id}."
+        )
+
+    if is_last_chunk:
+        chunk_context_lines.append(
+            "ĐÂY LÀ CHUNK CUỐI CÙNG CỦA CHAPTER. "
+            "Panel cuối cùng trong output PHẢI có panel_role.primary=closing_panel hoặc "
+            "panel_role.secondary chứa closing_panel, và geometry.size_weight >= 4."
+        )
+    else:
+        chunk_context_lines.append(
+            "Đây KHÔNG phải chunk cuối. Không cần closing_panel."
+        )
+
+    chunk_context = "\n".join(chunk_context_lines)
+
+    previous_panels_section = ""
+    if previous_chunk_panels:
+        previous_panels_yaml = yaml.safe_dump({"panels": previous_chunk_panels}, allow_unicode=True, sort_keys=False, width=120)
+        previous_panels_section = f"""
+
+=== CONTEXT: PANELS GENERATED IN THE PREVIOUS CHUNK ===
+Dưới đây là danh sách YAML đầy đủ các panels đã được tạo ra từ chunk trước đó.
+Hãy dùng các panel này làm mẫu/tham chiếu để đảm bảo:
+1. Nhất quán về mô tả ngoại hình nhân vật (characters), bối cảnh (environment), góc máy (camera).
+2. Thứ tự trang (page_number) và order tiếp nối hoàn hảo.
+3. Liên kết logic phân cảnh giữa panel cuối cùng của chunk trước và panel đầu tiên của chunk hiện tại.
+KHÔNG tạo lại các panel này, chỉ dùng chúng làm ngữ cảnh (context) để tiếp tục tạo ra các panel tiếp theo cho các beats hiện tại:
+
+{previous_panels_yaml}"""
+
+    return f"""{chunk_context}
+
+=== SYSTEM PROMPT ===
+
 {system_prompt}
 
----
-
-BEAT TO PANEL RULES:
+=== BEAT TO PANEL RULES ===
 
 {rules_text}
 
----
+=== PANEL OUTPUT SCHEMA ===
 
-PANEL OUTPUT SCHEMA:
+{schema_text}{previous_panels_section}
 
-{schema_text}
+=== BEATS TO CONVERT INTO PANELS ===
 
----
+{beats_yaml}"""
 
-BEATS TO CONVERT INTO PANELS:
-
-{beats_yaml}
-"""
 
 
 def strip_markdown_fence(text: str) -> str:
@@ -202,6 +261,60 @@ def validate_panels(panels: list[dict[str, Any]]) -> None:
             raise ValueError(f"Panel {panel['panel_id']} source_mapping.source_segment_ids cannot be empty")
 
 
+def normalize_chunk_panels(chunk_panels: list[dict[str, Any]], start_order: int) -> list[dict[str, Any]]:
+    id_map = {}
+    for index, panel in enumerate(chunk_panels):
+        if not isinstance(panel, dict):
+            continue
+        old_id = panel.get("panel_id")
+        chapter_id = str(panel.get("chapter_id") or "ch01")
+        new_id = f"{chapter_id}_p{(start_order + index):03d}"
+        if old_id:
+            id_map[old_id] = new_id
+
+    normalized = []
+    for index, panel in enumerate(chunk_panels):
+        if not isinstance(panel, dict):
+            raise ValueError(f"Panel must be an object")
+
+        missing = REQUIRED_PANEL_FIELDS - set(panel)
+        if missing:
+            raise ValueError(f"Panel missing fields: {sorted(missing)}")
+
+        panel_dict = {field: panel[field] for field in REQUIRED_PANEL_FIELD_ORDER}
+        chapter_id = str(panel_dict.get("chapter_id") or "ch01")
+        panel_dict["panel_id"] = f"{chapter_id}_p{(start_order + index):03d}"
+        panel_dict["order"] = start_order + index
+
+        # Translate internal references:
+        # 1. geometry.inset_parent_panel_id
+        geom = panel_dict.get("geometry")
+        if isinstance(geom, dict):
+            parent_id = geom.get("inset_parent_panel_id")
+            if parent_id in id_map:
+                geom["inset_parent_panel_id"] = id_map[parent_id]
+
+        # 2. generation_params.dependency_seed_from
+        igen = panel_dict.get("image_gen")
+        if isinstance(igen, dict):
+            gparams = igen.get("generation_params")
+            if isinstance(gparams, dict):
+                seed_from = gparams.get("dependency_seed_from")
+                if seed_from in id_map:
+                    gparams["dependency_seed_from"] = id_map[seed_from]
+
+            # 3. generation_dependency_order.must_generate_after
+            gdep = igen.get("generation_dependency_order")
+            if isinstance(gdep, dict):
+                must_after = gdep.get("must_generate_after")
+                if isinstance(must_after, list):
+                    gdep["must_generate_after"] = [id_map.get(pid, pid) for pid in must_after]
+
+        normalized.append(panel_dict)
+        
+    return normalized
+
+
 def run_webui(
     beats: list[dict[str, Any]],
     system_prompt: str,
@@ -212,8 +325,25 @@ def run_webui(
     cdp_url: str,
     page_url: str | None,
     timeout_ms: int,
-) -> list[dict[str, Any]]:
-    prompt_text = build_prompt(system_prompt, rules_text, schema_text, beats)
+    start_order: int = 1,
+    start_page: int = 1,
+    start_panel_on_page: int = 1,
+    total_beats: int | None = None,
+    is_last_chunk: bool = False,
+    previous_chunk_panels: list[dict[str, Any]] | None = None,
+) -> str:
+    prompt_text = build_prompt(
+        system_prompt,
+        rules_text,
+        schema_text,
+        beats,
+        start_order=start_order,
+        start_page=start_page,
+        start_panel_on_page=start_panel_on_page,
+        total_beats=total_beats,
+        is_last_chunk=is_last_chunk,
+        previous_chunk_panels=previous_chunk_panels,
+    )
     output_text = send_prompt_to_web_ui(
         prompt_text,
         cdp_url=cdp_url,
@@ -222,9 +352,8 @@ def run_webui(
         webui_app=webui_app,
     )
     raw_output_path.write_text(output_text, encoding="utf-8")
-    panels = extract_panels_from_response(output_text)
-    validate_panels(panels)
-    return panels
+    print(f"OK Raw output saved to: {raw_output_path}")
+    return output_text
 
 
 def main() -> None:
@@ -252,6 +381,12 @@ def main() -> None:
         type=int,
         default=int(os.getenv("WEBUI_TIMEOUT_MS", str(WEBUI_DEFAULT_TIMEOUT_MS))),
     )
+    parser.add_argument(
+        "--start-chunk",
+        type=int,
+        default=1,
+        help="Resume from this chunk number (1-based). Skips earlier chunks.",
+    )
     args = parser.parse_args()
 
     if args.provider == "webui-gemini":
@@ -268,7 +403,6 @@ def main() -> None:
 
     api_dir = Path(__file__).parent
     output_stem = normalize_output_stem(input_path)
-    output_path = input_path.parent / f"{output_stem}_step4_panels.yaml"
     raw_output_path = input_path.parent / f"{output_stem}_step4_panels_raw.txt"
 
     beats = load_beats(input_path)
@@ -276,29 +410,153 @@ def main() -> None:
     rules_text = (api_dir / "BEAT_TO_PANEL_RULES.md").read_text(encoding="utf-8")
     schema_text = (api_dir / "CALL_1_SCHEMA.yaml").read_text(encoding="utf-8")
 
-    try:
-        panels = run_webui(
-            beats=beats,
-            system_prompt=system_prompt,
-            rules_text=rules_text,
-            schema_text=schema_text,
-            raw_output_path=raw_output_path,
-            webui_app=args.webui_app,
-            cdp_url=args.webui_cdp_url,
-            page_url=args.webui_url,
-            timeout_ms=args.webui_timeout_ms,
-        )
-    except Exception as exc:
-        print(f"ERROR Panel generation failed: {exc}")
-        raise
+    chunk_size = 5
+    chunks = [beats[i : i + chunk_size] for i in range(0, len(beats), chunk_size)]
+    total_beats = len(beats)
+    total_chunks = len(chunks)
+    print(f"Loaded {total_beats} beats. Processing in {total_chunks} chunks of {chunk_size} beats each...")
 
-    output_path.write_text(
-        yaml.safe_dump({"panels": panels}, allow_unicode=True, sort_keys=False, width=120),
-        encoding="utf-8",
+    previous_chunk_panels = None
+    last_panel_id_of_previous_chunk = None
+
+    # Estimate start_order/start_page for skipped chunks (rough: ~3 panels per beat)
+    start_order = 1 + (args.start_chunk - 1) * chunk_size * 3
+    start_page = 1 + (args.start_chunk - 1) * 3
+
+    if args.start_chunk > 1:
+        print(f"Resuming from chunk {args.start_chunk} (skipping chunks 1-{args.start_chunk - 1})")
+        repaired_prev_path = input_path.parent / f"{output_stem}_step4_panels_chunk_{args.start_chunk - 1}_repaired.yaml"
+        if repaired_prev_path.exists():
+            print(f"Loading previous chunk {args.start_chunk - 1} panels from {repaired_prev_path.name}...")
+            try:
+                loaded_data = yaml.safe_load(repaired_prev_path.read_text(encoding="utf-8"))
+                if isinstance(loaded_data, dict) and "panels" in loaded_data:
+                    previous_chunk_panels = loaded_data["panels"]
+                    if previous_chunk_panels:
+                        last_panel = previous_chunk_panels[-1]
+                        start_order = last_panel.get("order", 0) + 1
+                        start_page = last_panel.get("page_number", 1) + 1
+                        last_panel_id_of_previous_chunk = last_panel.get("panel_id")
+                        print(f"Loaded {len(previous_chunk_panels)} panels. Next start_order={start_order}, start_page={start_page}")
+            except Exception as e:
+                print(f"WARNING: Could not parse previous chunk repaired file: {e}")
+
+    for chunk_idx, chunk in enumerate(chunks):
+        chunk_num = chunk_idx + 1
+        is_last_chunk = (chunk_idx == total_chunks - 1)
+
+        if chunk_num < args.start_chunk:
+            continue
+
+        print(f"\n--- Chunk {chunk_num}/{total_chunks} ({len(chunk)} beats) {'[LAST]' if is_last_chunk else ''} ---")
+        chunk_raw_path = input_path.parent / f"{output_stem}_step4_panels_raw_chunk_{chunk_num}"
+        # Ensure it has .txt extension
+        if not str(chunk_raw_path).endswith(".txt"):
+            chunk_raw_path = Path(str(chunk_raw_path) + ".txt")
+
+        try:
+            output_text = run_webui(
+                beats=chunk,
+                system_prompt=system_prompt,
+                rules_text=rules_text,
+                schema_text=schema_text,
+                raw_output_path=chunk_raw_path,
+                webui_app=args.webui_app,
+                cdp_url=args.webui_cdp_url,
+                page_url=args.webui_url,
+                timeout_ms=args.webui_timeout_ms,
+                start_order=start_order,
+                start_page=start_page,
+                start_panel_on_page=1,
+                total_beats=total_beats,
+                is_last_chunk=is_last_chunk,
+                previous_chunk_panels=previous_chunk_panels,
+            )
+
+            # Repair/Parse immediately
+            from api_panel.repair_webui_panel_output import parse_chunk_content, normalize_combined_panels
+            print(f"Parsing and repairing Chunk {chunk_num} output immediately...")
+            chunk_panels_raw = parse_chunk_content(output_text, chunk_num)
+            if not chunk_panels_raw:
+                print(f"WARNING: No panels parsed from Chunk {chunk_num} raw output!")
+                chunk_panels_repaired = []
+            else:
+                chunk_panels_repaired = normalize_combined_panels(
+                    [chunk_panels_raw],
+                    start_order=start_order,
+                    start_page=start_page,
+                    previous_panel_id=last_panel_id_of_previous_chunk,
+                )
+                print(f"Successfully repaired {len(chunk_panels_repaired)} panels for Chunk {chunk_num}")
+
+            # Save the repaired chunk panels to its own yaml file
+            chunk_repaired_path = input_path.parent / f"{output_stem}_step4_panels_chunk_{chunk_num}_repaired.yaml"
+            chunk_repaired_path.write_text(
+                yaml.safe_dump({"panels": chunk_panels_repaired}, allow_unicode=True, sort_keys=False, width=120),
+                encoding="utf-8"
+            )
+
+            # Update loop state for next chunk
+            if chunk_panels_repaired:
+                previous_chunk_panels = chunk_panels_repaired
+                last_panel = chunk_panels_repaired[-1]
+                start_order = last_panel.get("order", 0) + 1
+                start_page = last_panel.get("page_number", 1) + 1
+                last_panel_id_of_previous_chunk = last_panel.get("panel_id")
+            else:
+                previous_chunk_panels = None
+                last_panel_id_of_previous_chunk = None
+                start_order += chunk_size * 3
+                start_page += 3
+
+        except Exception as exc:
+            print(f"ERROR Chunk {chunk_num} failed: {exc}")
+            print(f"You can resume later with: --start-chunk {chunk_num}")
+            raise
+
+    # Combine all raw chunk files
+    print(f"\nCombining all raw chunk files...")
+    combined_parts = []
+    for i in range(1, total_chunks + 1):
+        chunk_file = input_path.parent / f"{output_stem}_step4_panels_raw_chunk_{i}.txt"
+        if chunk_file.exists():
+            content = chunk_file.read_text(encoding="utf-8")
+            combined_parts.append(f"=== CHUNK {i} RAW OUTPUT ===\n{content}\n")
+        else:
+            combined_parts.append(f"=== CHUNK {i} RAW OUTPUT ===\n[NOT FOUND]\n")
+
+    raw_output_path.write_text("\n".join(combined_parts), encoding="utf-8")
+    print(f"OK All done. Combined raw output: {raw_output_path}")
+
+    # Combine all repaired chunk files into final unified panels.yaml
+    print(f"\nCombining all repaired chunk files into unified YAML...")
+    all_repaired_panels = []
+    for i in range(1, total_chunks + 1):
+        chunk_repaired_file = input_path.parent / f"{output_stem}_step4_panels_chunk_{i}_repaired.yaml"
+        if chunk_repaired_file.exists():
+            try:
+                content = yaml.safe_load(chunk_repaired_file.read_text(encoding="utf-8"))
+                if isinstance(content, dict) and "panels" in content:
+                    all_repaired_panels.extend(content["panels"])
+            except Exception as e:
+                print(f"WARNING: Could not parse repaired chunk file {chunk_repaired_file.name}: {e}")
+        else:
+            print(f"WARNING: Repaired chunk file {chunk_repaired_file.name} not found.")
+
+    # Set consecutive previous_panel_id / next_panel_id globally across all combined panels
+    n_total = len(all_repaired_panels)
+    for idx, panel in enumerate(all_repaired_panels):
+        cont = panel.get("continuity")
+        if isinstance(cont, dict):
+            cont["previous_panel_id"] = all_repaired_panels[idx - 1]["panel_id"] if idx > 0 else None
+            cont["next_panel_id"] = all_repaired_panels[idx + 1]["panel_id"] if idx + 1 < n_total else None
+
+    final_yaml_path = input_path.parent / f"{output_stem}_step4_panels.yaml"
+    final_yaml_path.write_text(
+        yaml.safe_dump({"panels": all_repaired_panels}, allow_unicode=True, sort_keys=False, width=120),
+        encoding="utf-8"
     )
-    print(f"OK Generated {len(panels)} panels")
-    print(f"OK Raw output saved to: {raw_output_path}")
-    print(f"OK Output saved to: {output_path}")
+    print(f"OK Repaired final unified panels saved to: {final_yaml_path}")
 
 
 if __name__ == "__main__":

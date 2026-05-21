@@ -666,6 +666,9 @@ def send_prompt_to_web_ui(
                 f"Could not find prompt input using selector: {prompt_selector}"
             ) from exc
 
+        # Wait for page to fully stabilize after load
+        time.sleep(5)
+
         previous_response_count = visible_count(page, response_selector)
 
         prompt_box.click(timeout=timeout_ms)
@@ -675,6 +678,9 @@ def send_prompt_to_web_ui(
             page.keyboard.press("Control+A")
             page.keyboard.press("Backspace")
             page.keyboard.insert_text(prompt_text)
+
+        # Wait after filling prompt before submitting
+        time.sleep(10)
 
         submit_button = page.locator(submit_selector).first
         try:

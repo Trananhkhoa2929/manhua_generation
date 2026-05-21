@@ -1,17 +1,3 @@
-# CALL 3 — PANEL OUTPUT SCHEMA v1.0
-# Beat → Panel Generation — Tầng cuối trước AI Image Generation
-# Tối ưu cho Qwen Image 2512 + Manhua dọc mobile scroll
-# Tích hợp BEAT_TO_PANEL_RULES v1.0 + QWEN2512_PROMPT_RULES v1.0
-
-# ============================================================
-# TỔNG QUAN KIẾN TRÚC
-# Beat (story unit)
-#   └─► Panel Planning (BEAT_TO_PANEL_RULES)
-#         └─► Panel YAML (schema này)
-#               └─► image_gen_prompt (field lắp thẳng vào Qwen)
-#                     └─► Qwen Image 2512
-# ============================================================
-
 output_format:
   type: "yaml_object"
   description: >
@@ -20,10 +6,6 @@ output_format:
     Schema được chia thành 10 nhóm field: identity, source_mapping, panel_role,
     geometry, characters, camera, environment, text_elements, image_gen,
     continuity, studio_decision.
-
-# ============================================================
-# FIELD DEFINITIONS
-# ============================================================
 
 fields:
 
